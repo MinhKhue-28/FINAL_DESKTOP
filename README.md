@@ -1,0 +1,27 @@
+# FINAL_DESKTOP
+
+Đồ án WinForms .NET Framework 4.7 quản lý trung tâm Anh ngữ.
+
+## Tổ chức mã nguồn
+
+- `Database/` chứa script SQL Server và dữ liệu mẫu.
+- `FINAL_DESKTOP/Main/` chứa cửa sổ chính và điều hướng.
+- `FINAL_DESKTOP/Common/` chứa các thành phần giao diện dùng chung.
+- `FINAL_DESKTOP/Modules/HocVien/` dùng ADO.NET theo GUI → BLL → DAL. DTO hỗ trợ truyền dữ liệu.
+- `FINAL_DESKTOP/Modules/NhanSu/` dùng LINQ to SQL.
+- Các module nghiệp vụ còn lại dùng Entity Framework làm công nghệ truy cập dữ liệu chính, với model chung trong `FINAL_DESKTOP/Data/EntityFramework/`.
+- `Modules/BaoCao/` chứa màn hình điều hướng và bốn report R01, R02, R04, R05.
+- `Modules/GhiDanh/PhieuThu/` chứa report phiếu thu, mẫu report thứ năm.
+- `Modules/GhiDanh/ThanhToan/VietQR/` dành cho QR thanh toán động. Thu ngân xác nhận thực thu thủ công.
+
+[Xem wireframe FigJam](https://www.figma.com/board/pvm5p8x0BP3ZQsizIA7Hjq/WIREFRAME_DESKTOP?node-id=0-1)
+
+## Làm việc trên GitHub
+
+- `main` giữ bản demo và bản nộp. `develop` dùng để tích hợp.
+- Tạo `feature/<ten-chuc-nang>` hoặc `report/<ten-bao-cao>` từ `develop`, rồi mở Pull Request vào `develop`.
+- Màn hình Báo cáo dùng `feature/bao-cao`. Bốn report con và phiếu thu dùng nhánh riêng.
+- `feature/vietqr-thanh-toan` dành cho phần VietQR.
+- Khi di chuyển file hoặc đổi thư mục, tạo commit riêng và cập nhật đường dẫn trong project. Báo nhóm để cập nhật nhánh trước khi tiếp tục sửa các file đó.
+
+Repo hiện là bộ khung. Mở `FINAL_DESKTOP.sln` trong Visual Studio trên Windows với workload .NET desktop development và bộ tham chiếu .NET Framework 4.7.
