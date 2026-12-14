@@ -1,6 +1,12 @@
 # FINAL_DESKTOP
 
-Đồ án WinForms .NET Framework 4.8 quản lý trung tâm Anh ngữ.
+Đồ án WinForms quản lý trung tâm Anh ngữ.
+
+## Phiên bản dùng chung
+
+Nhóm dùng **.NET Framework 4.8** để phát triển. Bản chung trên [`develop`](https://github.com/MinhKhue-28/FINAL_DESKTOP/tree/develop) đã có Đăng nhập và Điều hướng (`FrmMain`).
+
+Một số nhánh tạo trước vẫn có mã nguồn đặt ở **4.7**. Trước khi làm chức năng, hãy Pull `develop`, quay lại nhánh được giao và merge `develop` vào nhánh đang làm. Bước này đưa cấu hình 4.8 và code dùng chung về cùng nhau. Nếu Visual Studio thiếu bộ công cụ build 4.8, hãy cài **.NET Framework 4.8 Developer Pack**.
 
 ## Bắt đầu làm việc
 
