@@ -15,7 +15,7 @@ namespace FINAL_DESKTOP.Main
             SuspendLayout();
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1280, 720);
-            Name = nameof(FrmMain);
+            this.Name = "FrmMain";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản lý trung tâm Anh ngữ";
             ResumeLayout(false);
