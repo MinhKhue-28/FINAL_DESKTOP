@@ -10,6 +10,11 @@ namespace FINAL_DESKTOP.Main
             InitializeComponent();
         }
 
+        public FrmMain(Data.EntityFramework.TaiKhoan tk) : this()
+        {
+            Text += " - " + tk.HoTen;
+        }
+
         private void InitializeComponent()
         {
             SuspendLayout();

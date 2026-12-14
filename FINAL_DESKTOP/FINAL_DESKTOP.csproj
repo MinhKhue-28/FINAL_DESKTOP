@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
     <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
@@ -7,7 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>FINAL_DESKTOP</RootNamespace>
     <AssemblyName>FINAL_DESKTOP</AssemblyName>
-    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <OutputPath>bin\$(Configuration)\</OutputPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
@@ -18,12 +19,37 @@
     <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\EntityFramework\BaiKiemTra.cs" />
+    <Compile Include="Data\EntityFramework\BuoiHoc.cs" />
+    <Compile Include="Data\EntityFramework\ChiTietKhoaQuanTam.cs" />
+    <Compile Include="Data\EntityFramework\ChungNhan.cs" />
+    <Compile Include="Data\EntityFramework\ChuyenCan.cs" />
+    <Compile Include="Data\EntityFramework\DiemBaiKiemTra.cs" />
+    <Compile Include="Data\EntityFramework\DotDongHocPhi.cs" />
+    <Compile Include="Data\EntityFramework\GhiDanh.cs" />
+    <Compile Include="Data\EntityFramework\GiaoVien.cs" />
+    <Compile Include="Data\EntityFramework\HocVien.cs" />
+    <Compile Include="Data\EntityFramework\KetQuaHocTap.cs" />
+    <Compile Include="Data\EntityFramework\KhachHangTiemNang.cs" />
+    <Compile Include="Data\EntityFramework\KhoaHoc.cs" />
+    <Compile Include="Data\EntityFramework\LopHoc.cs" />
+    <Compile Include="Data\EntityFramework\NhanVien.cs" />
+    <Compile Include="Data\EntityFramework\PhieuThu.cs" />
+    <Compile Include="Data\EntityFramework\PhongHoc.cs" />
+    <Compile Include="Data\EntityFramework\QLTT.Context.cs" />
+    <Compile Include="Data\EntityFramework\TaiKhoan.cs" />
+    <Compile Include="Data\EntityFramework\VaiTro.cs" />
+    <EntityDeploy Include="Data\EntityFramework\QLTT.edmx" />
+    <Compile Include="Common\MatKhau.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
