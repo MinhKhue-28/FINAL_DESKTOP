@@ -2,6 +2,14 @@
 
 Đồ án WinForms .NET Framework 4.8 quản lý trung tâm Anh ngữ.
 
+## Bắt đầu làm việc
+
+Bản dùng chung trên `develop` đã tích hợp Đăng nhập và Điều hướng (`FrmMain`).
+
+1. Sau khi clone, mở `FINAL_DESKTOP.sln` trong Visual Studio, chuyển sang `develop` và bấm **Git → Pull** để lấy bản mới nhất. Bấm **F5** để chạy thử.
+2. Khi làm chức năng riêng, chuyển sang nhánh đã được giao, rồi merge `develop` vào nhánh đang làm để nhận `FrmMain` và code dùng chung mới nhất.
+3. Khi phần việc đã chạy thử, commit và push lên nhánh của mình, rồi mở Pull Request với **base = `develop`** và **compare = nhánh của mình**.
+
 ## Tổ chức mã nguồn
 
 - `Database/` chứa script SQL Server và dữ liệu mẫu.
