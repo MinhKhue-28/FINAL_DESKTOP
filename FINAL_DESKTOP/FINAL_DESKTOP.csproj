@@ -54,6 +54,8 @@
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Main\FrmMain.Designer.cs"><DependentUpon>FrmMain.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Main\FrmMain.resx"><DependentUpon>FrmMain.cs</DependentUpon></EmbeddedResource>
     <None Include="App.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
