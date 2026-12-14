@@ -1,6 +1,6 @@
 # FINAL_DESKTOP
 
-Đồ án WinForms .NET Framework 4.7 quản lý trung tâm Anh ngữ.
+Đồ án WinForms .NET Framework 4.8 quản lý trung tâm Anh ngữ.
 
 ## Tổ chức mã nguồn
 
@@ -24,4 +24,6 @@
 - `feature/vietqr-thanh-toan` dành cho phần VietQR.
 - Khi di chuyển file hoặc đổi thư mục, tạo commit riêng và cập nhật đường dẫn trong project. Báo nhóm để cập nhật nhánh trước khi tiếp tục sửa các file đó.
 
-Repo hiện là bộ khung. Mở `FINAL_DESKTOP.sln` trong Visual Studio trên Windows với workload .NET desktop development và bộ tham chiếu .NET Framework 4.7.
+Mở `FINAL_DESKTOP.sln` trong Visual Studio trên Windows với workload .NET desktop development và bộ tham chiếu .NET Framework 4.8.
+
+Dự án dùng Entity Framework 6.5.2 và SQL Server. Cấu hình mặc định kết nối cơ sở dữ liệu QLTT trên máy cục bộ bằng Windows Authentication. Nếu dùng instance khác, chỉnh data source trong FINAL_DESKTOP/App.config trước khi chạy.
