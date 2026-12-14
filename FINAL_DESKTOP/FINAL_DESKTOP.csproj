@@ -50,6 +50,9 @@
     <Compile Include="Data\EntityFramework\VaiTro.cs" />
     <EntityDeploy Include="Data\EntityFramework\QLTT.edmx" />
     <Compile Include="Common\MatKhau.cs" />
+    <Compile Include="Modules\DangNhap\FrmDangNhap.Designer.cs"><DependentUpon>FrmDangNhap.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Modules\DangNhap\FrmDangNhap.resx"><DependentUpon>FrmDangNhap.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Modules\DangNhap\FrmDangNhap.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
