@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Security.Cryptography;
 using FINAL_DESKTOP.Common;
 using FINAL_DESKTOP.Data.EntityFramework;
 using System.Windows.Forms;
@@ -123,7 +122,7 @@ namespace FINAL_DESKTOP.Main
                         lblLoi.Text = "Mật khẩu hiện tại chưa đúng.";
                         return;
                     }
-                    tk.MatKhauHash = BamMatKhau(txtMoi.Text);
+                    tk.MatKhauHash = MatKhau.BamMatKhau(txtMoi.Text);
                     db.SaveChanges();
                 }
                 DongDoiMatKhau();
@@ -133,22 +132,6 @@ namespace FINAL_DESKTOP.Main
             {
                 System.Diagnostics.Debug.WriteLine(ex);
                 lblLoi.Text = "Không thể lưu mật khẩu. Vui lòng thử lại.";
-            }
-        }
-
-        // băm mk mới
-        private string BamMatKhau(string matKhau)
-        {
-            byte[] salt = new byte[16];
-            using (var rng = RandomNumberGenerator.Create())
-            {
-                rng.GetBytes(salt);
-            }
-
-            using (var bam = new Rfc2898DeriveBytes(matKhau, salt, 600000, HashAlgorithmName.SHA256))
-            {
-                return "PBKDF2-SHA256$600000$" + Convert.ToBase64String(salt)
-                    + "$" + Convert.ToBase64String(bam.GetBytes(32));
             }
         }
 

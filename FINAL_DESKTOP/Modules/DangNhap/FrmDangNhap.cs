@@ -2,6 +2,7 @@
 using System.Linq;
 using FINAL_DESKTOP.Common;
 using FINAL_DESKTOP.Data.EntityFramework;
+using FINAL_DESKTOP.Modules.DangKy;
 using System.Windows.Forms;
 
 namespace FINAL_DESKTOP.Modules.DangNhap
@@ -23,6 +24,18 @@ namespace FINAL_DESKTOP.Modules.DangNhap
         {
             txtMatKhau.UseSystemPasswordChar = !txtMatKhau.UseSystemPasswordChar;
             btnHien.Text = txtMatKhau.UseSystemPasswordChar ? "Hiện" : "Ẩn";
+        }
+
+        private void btnDangKy_Click(object sender, EventArgs e)
+        {
+            Hide();
+            using (FrmDangKy f = new FrmDangKy())
+            {
+                if (f.ShowDialog() == DialogResult.OK && !string.IsNullOrEmpty(f.TenDangNhapDaDangKy))
+                    txtTenDangNhap.Text = f.TenDangNhapDaDangKy;
+            }
+            Show();
+            txtTenDangNhap.Focus();
         }
 
         private void btnDangNhap_Click(object sender, EventArgs e)
