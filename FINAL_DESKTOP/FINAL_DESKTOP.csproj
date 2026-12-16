@@ -60,6 +60,42 @@
     <None Include="App.config" />
     <Compile Include="Main\FrmMain.Designer.cs"><DependentUpon>FrmMain.cs</DependentUpon></Compile>
     <EmbeddedResource Include="Main\FrmMain.resx"><DependentUpon>FrmMain.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Common\GiaoDien.cs" />
+    <Compile Include="Main\FrmMain.TuyenSinh.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\TuyenSinhService.cs" />
+    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.Designer.cs">
+      <DependentUpon>ucTuyenSinh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmKhachHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmKhachHang.Designer.cs">
+      <DependentUpon>FrmKhachHang.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.Designer.cs">
+      <DependentUpon>FrmChuyenHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmGoiYLop.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmGoiYLop.Designer.cs">
+      <DependentUpon>FrmGoiYLop.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmThongKeTuyenSinh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmThongKeTuyenSinh.Designer.cs">
+      <DependentUpon>FrmThongKeTuyenSinh.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
