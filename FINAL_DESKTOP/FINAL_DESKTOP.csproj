@@ -60,6 +60,24 @@
     <None Include="App.config" />
     <Compile Include="Main\FrmMain.Designer.cs"><DependentUpon>FrmMain.cs</DependentUpon></Compile>
     <EmbeddedResource Include="Main\FrmMain.resx"><DependentUpon>FrmMain.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Common\GiaoDien.cs" />
+    <Compile Include="Main\FrmMain.HocTap.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocTap\HocTapService.cs" />
+    <Compile Include="Modules\HocTap\ucHocTap.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\HocTap\ucHocTap.Designer.cs">
+      <DependentUpon>ucHocTap.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocTap\FrmNhanXet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocTap\FrmNhanXet.Designer.cs">
+      <DependentUpon>FrmNhanXet.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
