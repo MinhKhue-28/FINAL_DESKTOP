@@ -295,14 +295,14 @@ namespace FINAL_DESKTOP.Modules.HocTap
             foreach (CotDiem cot in bangDiem.Cot)
             {
                 DataGridViewTextBoxColumn c = GiaoDien.CotChu(dgvDiem, cot.MaBaiKiemTra,
-                    cot.Ten + "\n/" + cot.ThangDiem.ToString("0.#"), 150, !bangDiem.DuocNhapDiem);
+                    cot.Ten + " · thang " + cot.ThangDiem.ToString("0.#"), 160, !bangDiem.DuocNhapDiem);
                 c.Tag = cot;
                 c.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
                 if (bangDiem.DuocNhapDiem) c.DefaultCellStyle.BackColor = GiaoDien.Nen;
             }
             GiaoDien.CotChu(dgvDiem, "TongKet", "Tổng kết", 90).DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             GiaoDien.CotChu(dgvDiem, "XepLoai", "Xếp loại", 100).AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dgvDiem.ColumnHeadersHeight = 46;
+            dgvDiem.ColumnHeadersHeight = 68;   // tiêu đề cột điểm dài, cần 3 dòng
 
             foreach (DongDiem d in bangDiem.Dong)
             {
