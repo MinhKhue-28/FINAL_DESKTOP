@@ -893,6 +893,7 @@
             this.btnHocVien.Text = "Học viên";
             this.btnHocVien.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnHocVien.UseVisualStyleBackColor = false;
+            this.btnHocVien.Click += new System.EventHandler(this.HocVien_Click);
             //
             // icoGiangDay
             //
