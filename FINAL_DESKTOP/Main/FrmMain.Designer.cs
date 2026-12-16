@@ -865,6 +865,7 @@
             this.btnPhongHoc.Text = "Phòng học";
             this.btnPhongHoc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPhongHoc.UseVisualStyleBackColor = false;
+            this.btnPhongHoc.Click += new System.EventHandler(this.PhongHoc_Click);
             //
             // icoHocVien
             //
