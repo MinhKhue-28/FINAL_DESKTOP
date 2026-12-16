@@ -781,6 +781,7 @@
             this.btnHocTap.Text = "Học tập";
             this.btnHocTap.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnHocTap.UseVisualStyleBackColor = false;
+            this.btnHocTap.Click += new System.EventHandler(this.HocTap_Click);
             //
             // icoNhanSu
             //
