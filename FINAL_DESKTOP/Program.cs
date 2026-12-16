@@ -1,6 +1,6 @@
 using System;
 using System.Windows.Forms;
-using FINAL_DESKTOP.Main;
+using FINAL_DESKTOP.Modules.DangNhap;
 
 namespace FINAL_DESKTOP
 {
@@ -11,7 +11,7 @@ namespace FINAL_DESKTOP
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmMain());
+            Application.Run(new FrmDangNhap());
         }
     }
 }
