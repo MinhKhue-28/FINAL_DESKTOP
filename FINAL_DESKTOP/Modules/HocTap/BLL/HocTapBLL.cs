@@ -92,8 +92,8 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
         // Trả về lý do KHÔNG được lưu điểm danh; trả về "" nghĩa là được lưu.
         public string LyDoKhongDuocDiemDanh(ThongTinBuoi buoi, int soHocVien)
         {
-            if (buoi.TrangThai == "Đã hủy") return "Buổi học đã bị hủy, không điểm danh được.";
-            if (soHocVien == 0) return "Lớp chưa có học viên ghi danh hợp lệ.";
+            if (buoi.TrangThai == "Đã hủy") return "Buổi học đã hủy.";
+            if (soHocVien == 0) return "Lớp chưa có học viên.";
             if (buoi.NgayHoc.Date > DateTime.Today) return "Buổi học chưa diễn ra.";
             if (LaQuanLy()) return "";   // Quản lý được sửa bất cứ lúc nào
 
@@ -101,14 +101,14 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
             {
                 // giáo viên phải là người dạy buổi này hoặc phụ trách lớp
                 if (buoi.MaGVDay != maGV && buoi.MaGVPhuTrach != maGV)
-                    return "Bạn không dạy buổi học này.";
+                    return "Bạn không phụ trách buổi học này.";
                 // giáo viên chỉ được sửa trong 24 giờ kể từ lần điểm danh đầu tiên
                 DateTime? lanDau = dal.LayThoiDiemDiemDanhDau(buoi.MaBuoiHoc);
                 if (lanDau != null && lanDau.Value.AddHours(24) < DateTime.Now)
-                    return "Đã quá 24 giờ kể từ lúc điểm danh. Liên hệ Quản lý để sửa.";
+                    return "Đã quá 24 giờ, chỉ Quản lý được sửa điểm danh.";
                 return "";
             }
-            return "Tài khoản của bạn chỉ được xem.";
+            return "Bạn chỉ được xem điểm danh.";
         }
 
         public void LuuDiemDanh(string maBuoi, List<DongDiemDanh> dsDong)
@@ -171,11 +171,11 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
                     double tyLe = 100.0 * dong.CoMat / lichSu.Count;
                     dong.TyLe = Math.Round(tyLe, 1) + "%";
                     if (tyLe < 80)
-                        dong.CanhBao = "Dưới 80%: không đủ điều kiện dự thi cuối khóa";
+                        dong.CanhBao = "Chuyên cần dưới 80%";
                 }
                 if (chuoiDaiNhat >= 3)
                 {
-                    if (dong.CanhBao != "") dong.CanhBao += "; ";
+                    if (dong.CanhBao != "") dong.CanhBao += ", ";
                     dong.CanhBao += "Vắng " + chuoiDaiNhat + " buổi liên tiếp";
                 }
             }
@@ -217,7 +217,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
             if (diem < 0 || diem > cot.ThangDiem)
                 return "Điểm phải từ 0 đến " + cot.ThangDiem.ToString("0.#");
             if (cot.BuocDiem > 0 && diem % cot.BuocDiem != 0)   // % là phép chia lấy dư
-                return "Điểm phải theo bước " + cot.BuocDiem.ToString("0.#");
+                return "Điểm không hợp lệ (bước điểm là " + cot.BuocDiem.ToString("0.#") + ")";
             return "";
         }
 
@@ -247,9 +247,9 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
             // B1. Kiểm tra quyền trên dữ liệu mới nhất trong CSDL
             BangDiemDTO moiNhat = LayBangDiem(bang.Lop.MaLop);
             if (DaChot(moiNhat))
-                throw new ArgumentException("Bảng điểm đã chốt. Liên hệ Quản lý để mở khóa.");
+                throw new ArgumentException("Bảng điểm đã chốt, không thể sửa điểm.");
             if (!DuocNhapDiem(moiNhat))
-                throw new ArgumentException("Chỉ giáo viên phụ trách lớp được nhập điểm.");
+                throw new ArgumentException("Bạn không có quyền nhập điểm lớp này.");
 
             // B2. Kiểm tra từng ô điểm, rồi tính tổng kết + xếp loại cho từng học viên
             foreach (DongDiem dong in bang.Dong)
@@ -273,7 +273,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
         {
             BangDiemDTO bang = LayBangDiem(maLop);
             if (DaChot(bang)) throw new ArgumentException("Bảng điểm đã được chốt.");
-            if (!DuocNhapDiem(bang)) throw new ArgumentException("Chỉ giáo viên phụ trách lớp được chốt bảng điểm.");
+            if (!DuocNhapDiem(bang)) throw new ArgumentException("Bạn không có quyền chốt bảng điểm lớp này.");
             if (bang.Dong.Count == 0) throw new ArgumentException("Lớp chưa có học viên.");
 
             // Phải đủ điểm tất cả học viên, tất cả bài kiểm tra mới chốt được
@@ -289,7 +289,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
             {
                 string danhSach = string.Join("\n", thieu.GetRange(0, Math.Min(10, thieu.Count)));   // hiện tối đa 10 dòng
                 if (thieu.Count > 10) danhSach += "\n...";
-                throw new ArgumentException("Chưa thể chốt. Còn thiếu điểm:\n" + danhSach);
+                throw new ArgumentException("Chưa nhập đủ điểm, không thể chốt bảng điểm:\n" + danhSach);
             }
 
             dal.DoiTrangThaiBangDiem(maLop, "Đã chốt");
@@ -298,7 +298,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
         // ================= UC09 - 9.1 Mở khóa bảng điểm (Quản lý) =================
         public void MoKhoaBangDiem(string maLop)
         {
-            if (!LaQuanLy()) throw new ArgumentException("Chỉ Quản lý được mở khóa bảng điểm.");
+            if (!LaQuanLy()) throw new ArgumentException("Bạn không có quyền mở khóa bảng điểm.");
             BangDiemDTO bang = LayBangDiem(maLop);
             if (!DaChot(bang)) throw new ArgumentException("Bảng điểm chưa được chốt.");
             dal.DoiTrangThaiBangDiem(maLop, "Chưa chốt");
@@ -310,7 +310,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
         {
             NhanXetDTO nx = dal.LayNhanXet(maGhiDanh);
             if (nx == null)
-                throw new ArgumentException("Học viên chưa có kết quả học tập (cần nhập đủ điểm trước).");
+                throw new ArgumentException("Học viên chưa có kết quả học tập.");
             return nx;
         }
 

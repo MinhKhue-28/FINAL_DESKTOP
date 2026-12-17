@@ -42,7 +42,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             if (!bll.XemDuocKetQua())
             {
                 tabHocTap.Visible = false;
-                GiaoDien.BaoLoi("Tài khoản của bạn không có quyền dùng chức năng Học tập.");
+                GiaoDien.BaoLoi("Bạn không có quyền sử dụng chức năng này.");
                 return;
             }
             if (!bll.XemDuocDiemDanh())
@@ -51,10 +51,15 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
                 tabHocTap.TabPages.Remove(tpChuyenCan);
             }
 
-            // B2. Định dạng nút, lưới và tạo cột
+            // B2. Định dạng tiêu đề, nút, lưới và tạo cột
+            GiaoDien.TieuDe(lblTieuDe);
+            lblTongDD.ForeColor = GiaoDien.ChuPhu;
+            lblTongCC.ForeColor = GiaoDien.ChuPhu;
+            lblHuongDanKQ.ForeColor = GiaoDien.ChuPhu;
             GiaoDien.Luoi(dgvDiemDanh);
             GiaoDien.Luoi(dgvChuyenCan);
             GiaoDien.Luoi(dgvDiem);
+            dgvDiem.AlternatingRowsDefaultCellStyle.BackColor = Color.Empty;   // tắt màu xen kẽ để ô nhập điểm giữ màu xanh
             GiaoDien.NutChinh(btnLuuDiemDanh);
             GiaoDien.NutPhu(btnTatCaCoMat);
             GiaoDien.NutChinh(btnLuuDiem);
@@ -183,14 +188,14 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
 
                 string trangThai = "Chưa điểm danh";
                 if (bll.DaDiemDanh(buoi.MaBuoiHoc)) trangThai = "Đã điểm danh";
-                lblThongTinBuoi.Text = buoi.MoTa + " · " + trangThai;
+                lblThongTinBuoi.Text = buoi.MoTa + "   |   " + trangThai;
                 if (duocSua)
                 {
                     lblThongTinBuoi.ForeColor = GiaoDien.ChuDam;
                 }
                 else
                 {
-                    lblThongTinBuoi.Text += " · " + lyDo;
+                    lblThongTinBuoi.Text += "   |   " + lyDo;
                     lblThongTinBuoi.ForeColor = GiaoDien.Loi;
                 }
                 CapNhatTongDiemDanh();
@@ -212,14 +217,14 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
                 if (bll.LaVang(d.TrangThai)) vang++;
                 if (d.TrangThai == HocTapBLL.DiTre) diTre++;
             }
-            lblTongDD.Text = "Sĩ số: " + dsDiemDanh.Count + " · Có mặt: " + (dsDiemDanh.Count - vang)
-                + " (đi trễ " + diTre + ") · Vắng: " + vang;
+            lblTongDD.Text = "Sĩ số: " + dsDiemDanh.Count + "   |   Có mặt: " + (dsDiemDanh.Count - vang)
+                + " (đi trễ: " + diTre + ")   |   Vắng: " + vang;
 
             foreach (DataGridViewRow dong in dgvDiemDanh.Rows)
             {
                 string trangThai = Convert.ToString(dong.Cells["TrangThai"].Value);
                 if (bll.LaVang(trangThai)) dong.DefaultCellStyle.BackColor = GiaoDien.NenCanhBao;
-                else dong.DefaultCellStyle.BackColor = Color.White;
+                else dong.DefaultCellStyle.BackColor = Color.Empty;   // Empty = để lưới tự tô màu xen kẽ
             }
         }
 
@@ -259,7 +264,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             {
                 // Lưới gắn trực tiếp với dsDiemDanh nên dsDiemDanh đã chứa dữ liệu người dùng vừa sửa
                 bll.LuuDiemDanh(buoi.MaBuoiHoc, dsDiemDanh);
-                GiaoDien.ThongBao("Đã lưu điểm danh. Buổi học được ghi nhận Đã diễn ra.");
+                GiaoDien.ThongBao("Lưu điểm danh thành công!");
 
                 // Tải lại danh sách buổi để thấy trạng thái mới, giữ nguyên buổi đang chọn
                 int viTri = cboBuoi.SelectedIndex;
@@ -279,12 +284,12 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
         private void TaoCotChuyenCan()
         {
             GiaoDien.ThemCot(dgvChuyenCan, "MaHV", "Mã HV", 95);
-            GiaoDien.ThemCot(dgvChuyenCan, "HoTen", "Họ tên", 180);
-            GiaoDien.ThemCot(dgvChuyenCan, "SoBuoi", "Đã điểm danh", 105);
-            GiaoDien.ThemCot(dgvChuyenCan, "CoMat", "Có mặt", 75);
-            GiaoDien.ThemCot(dgvChuyenCan, "Vang", "Vắng", 65);
+            GiaoDien.ThemCot(dgvChuyenCan, "HoTen", "Họ tên", 170);
+            GiaoDien.ThemCot(dgvChuyenCan, "SoBuoi", "Đã điểm danh", 125);
+            GiaoDien.ThemCot(dgvChuyenCan, "CoMat", "Có mặt", 85);
+            GiaoDien.ThemCot(dgvChuyenCan, "Vang", "Vắng", 70);
             GiaoDien.ThemCot(dgvChuyenCan, "TyLe", "Tỷ lệ", 75);
-            GiaoDien.ThemCot(dgvChuyenCan, "VangLienTiep", "Vắng liên tiếp", 110);
+            GiaoDien.ThemCot(dgvChuyenCan, "VangLienTiep", "Vắng liên tiếp", 135);
             GiaoDien.ThemCot(dgvChuyenCan, "CanhBao", "Cảnh báo", 200).AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
         }
 
@@ -318,9 +323,9 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
                 }
 
                 if (soCoDuLieu == 0)
-                    lblTongCC.Text = "Lớp chưa có dữ liệu điểm danh để tổng hợp.";
+                    lblTongCC.Text = "Lớp chưa có dữ liệu điểm danh.";
                 else
-                    lblTongCC.Text = ds.Count + " học viên · " + soCanhBao + " học viên cần cảnh báo";
+                    lblTongCC.Text = "Hiển thị " + ds.Count + " học viên, " + soCanhBao + " học viên cần cảnh báo";
             }
             catch (Exception ex)
             {
@@ -365,14 +370,14 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             {
                 CotDiem cotDiem = bangDiem.Cot[i];
                 DataGridViewTextBoxColumn cot = GiaoDien.ThemCot(dgvDiem, "Diem" + i,
-                    cotDiem.Ten + " · thang " + cotDiem.ThangDiem.ToString("0.#"), 160);
+                    cotDiem.Ten + "\nThang điểm " + cotDiem.ThangDiem.ToString("0.#"), 190);
                 cot.ReadOnly = !duocNhap;
                 cot.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
                 if (duocNhap) cot.DefaultCellStyle.BackColor = GiaoDien.Nen;   // ô nền xanh = ô được nhập
             }
             GiaoDien.ThemCot(dgvDiem, "TongKet", "Tổng kết", 90).DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             GiaoDien.ThemCot(dgvDiem, "XepLoai", "Xếp loại", 100).AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dgvDiem.ColumnHeadersHeight = 68;   // tiêu đề cột điểm dài, cần 3 dòng chữ
+            dgvDiem.ColumnHeadersHeight = 58;   // tiêu đề cột điểm dài, cần 2 dòng chữ
 
             // B2. Thêm từng học viên vào lưới
             foreach (DongDiem d in bangDiem.Dong)
@@ -402,11 +407,11 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             btnMoKhoa.Enabled = bll.DuocMoKhoa(bangDiem);
 
             if (bll.DaChot(bangDiem) && bll.LaQuanLy())
-                lblHuongDanKQ.Text = "Bảng điểm đã chốt. Bấm Mở khóa để giáo viên sửa tiếp.";
+                lblHuongDanKQ.Text = "Bảng điểm đã chốt.";
             else if (bll.DaChot(bangDiem))
-                lblHuongDanKQ.Text = "Bảng điểm đã chốt, không sửa được. Liên hệ Quản lý để mở khóa.";
+                lblHuongDanKQ.Text = "Bảng điểm đã chốt. Liên hệ Quản lý nếu cần sửa điểm.";
             else if (duocNhap)
-                lblHuongDanKQ.Text = "Nhập điểm vào ô nền xanh. Tổng kết tự tính theo trọng số khi đủ điểm.";
+                lblHuongDanKQ.Text = "Nhập điểm vào các ô màu xanh.";
             else
                 lblHuongDanKQ.Text = "Chỉ giáo viên phụ trách lớp được nhập điểm.";
         }
@@ -486,7 +491,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             {
                 DocBangDiemTuLuoi();
                 bll.LuuDiem(bangDiem);
-                GiaoDien.ThongBao("Đã lưu điểm.");
+                GiaoDien.ThongBao("Lưu điểm thành công!");
                 TaiBangDiem();
             }
             catch (Exception ex)
@@ -500,13 +505,13 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
         {
             if (bangDiem == null || !dgvDiem.EndEdit()) return;
             string maLop = bangDiem.Lop.MaLop;
-            if (!GiaoDien.XacNhan("Chốt bảng điểm lớp " + maLop + "?\nSau khi chốt, chỉ Quản lý mới mở khóa được.")) return;
+            if (!GiaoDien.XacNhan("Bạn có chắc muốn chốt bảng điểm lớp " + maLop + "? Sau khi chốt sẽ không sửa được điểm.")) return;
             try
             {
                 DocBangDiemTuLuoi();
                 bll.LuuDiem(bangDiem);
                 bll.ChotBangDiem(maLop);
-                GiaoDien.ThongBao("Đã chốt bảng điểm.");
+                GiaoDien.ThongBao("Chốt bảng điểm thành công!");
             }
             catch (Exception ex)
             {
@@ -520,11 +525,11 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
         {
             if (bangDiem == null) return;
             string maLop = bangDiem.Lop.MaLop;
-            if (!GiaoDien.XacNhan("Mở khóa bảng điểm lớp " + maLop + " để giáo viên sửa điểm?")) return;
+            if (!GiaoDien.XacNhan("Bạn có chắc muốn mở khóa bảng điểm lớp " + maLop + "?")) return;
             try
             {
                 bll.MoKhoaBangDiem(maLop);
-                GiaoDien.ThongBao("Đã mở khóa. Bảng điểm chuyển về Chưa chốt.");
+                GiaoDien.ThongBao("Mở khóa bảng điểm thành công!");
             }
             catch (Exception ex)
             {
@@ -538,7 +543,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
         {
             if (bangDiem == null || dgvDiem.CurrentRow == null)
             {
-                GiaoDien.BaoLoi("Chọn một học viên trong bảng điểm.");
+                GiaoDien.BaoLoi("Vui lòng chọn một học viên trong danh sách.");
                 return;
             }
             DongDiem hocVien = bangDiem.Dong[dgvDiem.CurrentRow.Index];
