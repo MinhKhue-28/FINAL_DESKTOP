@@ -158,7 +158,8 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
                 txtEmail.Text = khach.Email;
                 txtLyDo.Text = khach.LyDoTuChoi;
                 cboTrangThai.Text = khach.TrangThai;
-                cboNhanVien.SelectedValue = khach.MaNVPhuTrach ?? "";
+                if (khach.MaNVPhuTrach == null) cboNhanVien.SelectedValue = "";
+                else cboNhanVien.SelectedValue = khach.MaNVPhuTrach;
                 for (int i = 0; i < clbKhoa.Items.Count; i++)
                 {
                     MucChon k = (MucChon)clbKhoa.Items[i];
