@@ -191,6 +191,18 @@ namespace FINAL_DESKTOP.Modules.HocTap.BLL
             if (bang.Lop == null) throw new ArgumentException("Không tìm thấy lớp " + maLop + ".");
             bang.Cot = dal.LayCotDiem(bang.Lop.MaKhoaHoc);
             bang.Dong = dal.LayDongDiem(maLop, bang.Cot);
+
+            // Tính sẵn tổng kết, xếp loại, chuyên cần cho từng học viên để GUI chỉ việc hiện lên
+            List<DongChuyenCan> dsChuyenCan = TongHopChuyenCan(maLop);
+            foreach (DongDiem dong in bang.Dong)
+            {
+                dong.TongKet = TinhTongKet(bang.Cot, dong.Diem);
+                dong.XepLoai = XepLoai(dong.TongKet, bang.Lop.NguongDat);
+                foreach (DongChuyenCan cc in dsChuyenCan)
+                {
+                    if (cc.MaGhiDanh == dong.MaGhiDanh) dong.ChuyenCan = cc.TyLe;
+                }
+            }
             return bang;
         }
 

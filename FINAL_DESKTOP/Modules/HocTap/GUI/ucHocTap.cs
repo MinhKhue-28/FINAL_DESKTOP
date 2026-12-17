@@ -18,7 +18,6 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
     public partial class ucHocTap : UserControl
     {
         HocTapBLL bll;
-        bool dangTai = false;              // = true khi đang đổ dữ liệu vào control, để chặn sự kiện chạy thừa
         List<DongDiemDanh> dsDiemDanh;     // dữ liệu đang hiện trên lưới điểm danh
         BangDiemDTO bangDiem;              // bảng điểm của lớp đang chọn ở tab Kết quả
         NhanXetDTO nhanXet;                // nhận xét của học viên đang chọn ở tab Kết quả
@@ -81,13 +80,10 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             }
         }
 
+        // Gán DataSource xong ComboBox tự chọn lớp đầu tiên -> sự kiện SelectedIndexChanged chạy và tải dữ liệu
         private void DoLopVaoComboBox(ComboBox cbo, List<MucChon> dsLop)
         {
-            dangTai = true;
             cbo.DataSource = new List<MucChon>(dsLop);   // mỗi ComboBox một bản sao để chọn độc lập
-            cbo.SelectedIndex = -1;
-            dangTai = false;
-            if (dsLop.Count > 0) cbo.SelectedIndex = 0;  // chọn lớp đầu tiên -> chạy sự kiện tải dữ liệu
         }
 
         // Mở tab Chuyên cần thì tải lại, vì số liệu có thể vừa đổi sau khi điểm danh
@@ -125,18 +121,14 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
         // Chọn lớp -> đổ danh sách buổi học của lớp
         private void cboLopDD_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (dangTai || cboLopDD.SelectedItem == null) return;
+            if (cboLopDD.SelectedItem == null) return;
             MucChon lop = (MucChon)cboLopDD.SelectedItem;
             try
             {
                 List<BuoiChon> dsBuoi = bll.LayBuoi(lop.Ma);
-                dangTai = true;
+                dgvDiemDanh.DataSource = null;
                 cboBuoi.DisplayMember = "HienThi";
                 cboBuoi.DataSource = dsBuoi;
-                cboBuoi.SelectedIndex = -1;
-                dangTai = false;
-
-                dgvDiemDanh.DataSource = null;
                 if (dsBuoi.Count == 0)
                 {
                     txtTrangThaiDD.Text = "Lớp chưa có lịch học";
@@ -158,7 +150,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
 
         private void cboBuoi_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (!dangTai) TaiDiemDanh();
+            TaiDiemDanh();
         }
 
         // Tải danh sách điểm danh của buổi đang chọn và bật / tắt quyền sửa
@@ -170,9 +162,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             {
                 ThongTinBuoi buoi = bll.LayThongTinBuoi(buoiChon.MaBuoiHoc);
                 dsDiemDanh = bll.LayDiemDanh(buoi);
-                dangTai = true;
                 dgvDiemDanh.DataSource = dsDiemDanh;
-                dangTai = false;
 
                 txtPhong.Text = buoi.Phong;
                 txtGiaoVien.Text = buoi.GiaoVien;
@@ -213,19 +203,6 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             txtCoMat.Text = (dsDiemDanh.Count - vang).ToString();
             txtDiTre.Text = diTre.ToString();
             txtVang.Text = vang.ToString();
-        }
-
-        // ComboBox trong lưới chỉ ghi giá trị khi rời ô. Ép ghi ngay khi vừa chọn để số liệu cập nhật liền.
-        private void dgvDiemDanh_CurrentCellDirtyStateChanged(object sender, EventArgs e)
-        {
-            if (dgvDiemDanh.IsCurrentCellDirty && dgvDiemDanh.CurrentCell is DataGridViewComboBoxCell)
-                dgvDiemDanh.CommitEdit(DataGridViewDataErrorContexts.Commit);
-        }
-
-        private void dgvDiemDanh_CellValueChanged(object sender, DataGridViewCellEventArgs e)
-        {
-            if (dangTai || e.RowIndex < 0) return;
-            if (dgvDiemDanh.Columns[e.ColumnIndex].Name == "TrangThai") DemDiemDanh();
         }
 
         // Đặt nhanh cả lớp "Có mặt", sau đó chỉ cần sửa vài bạn vắng
@@ -283,7 +260,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
 
         private void cboLopCC_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (!dangTai) TaiChuyenCan();
+            TaiChuyenCan();
         }
 
         private void chkChiCanhBao_CheckedChanged(object sender, EventArgs e)
@@ -317,9 +294,16 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
                 txtDuoi80.Text = duoi80.ToString();
                 txtVang3.Text = vang3.ToString();
 
-                // Tick "Chỉ hiện học viên bị cảnh báo" thì lọc bớt
+                // Tick "Chỉ hiện học viên bị cảnh báo" thì chỉ giữ lại học viên có cảnh báo
                 if (chkChiCanhBao.Checked)
-                    ds = ds.FindAll(d => d.CanhBao != "");
+                {
+                    List<DongChuyenCan> dsCanhBao = new List<DongChuyenCan>();
+                    foreach (DongChuyenCan d in ds)
+                    {
+                        if (d.CanhBao != "") dsCanhBao.Add(d);
+                    }
+                    ds = dsCanhBao;
+                }
                 dgvChuyenCan.DataSource = ds;
 
                 // Học viên cần cảnh báo thì hiện chữ đỏ
@@ -343,7 +327,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
 
         private void cboLopKQ_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (!dangTai) TaiBangDiem();
+            TaiBangDiem();
         }
 
         private void TaiBangDiem()
@@ -361,7 +345,6 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             }
             bool duocNhap = bll.DuocNhapDiem(bangDiem);
 
-            dangTai = true;
             dgvDiem.Rows.Clear();
             dgvDiem.Columns.Clear();
 
@@ -379,33 +362,21 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             GiaoDien.ThemCot(dgvDiem, "XepLoai", "Xếp loại", 110);
             GiaoDien.ThemCot(dgvDiem, "ChuyenCan", "Chuyên cần", 90);
 
-            // Tỷ lệ chuyên cần của từng học viên (dùng lại hàm của tab Chuyên cần)
-            Dictionary<string, string> tyLeChuyenCan = new Dictionary<string, string>();
-            try
-            {
-                foreach (DongChuyenCan cc in bll.TongHopChuyenCan(lop.Ma))
-                    tyLeChuyenCan[cc.MaHV] = cc.TyLe;
-            }
-            catch (Exception ex)
-            {
-                GiaoDien.BaoLoi(ex);
-            }
-
-            // B2. Thêm từng học viên vào lưới
+            // B2. Thêm từng học viên vào lưới (tổng kết, xếp loại, chuyên cần BLL đã tính sẵn)
             foreach (DongDiem d in bangDiem.Dong)
             {
                 int i = dgvDiem.Rows.Add();
                 DataGridViewRow dong = dgvDiem.Rows[i];
                 dong.Cells["MaHV"].Value = d.MaHV;
                 dong.Cells["HoTen"].Value = d.HoTen;
-                if (tyLeChuyenCan.ContainsKey(d.MaHV)) dong.Cells["ChuyenCan"].Value = tyLeChuyenCan[d.MaHV];
                 for (int j = 0; j < bangDiem.Cot.Count; j++)
                 {
                     if (d.Diem[j] != null) dong.Cells["Diem" + j].Value = d.Diem[j].Value.ToString("0.#");
                 }
-                HienTongKet(i);
+                if (d.TongKet != null) dong.Cells["TongKet"].Value = d.TongKet.Value.ToString("0.#");
+                dong.Cells["XepLoai"].Value = d.XepLoai;
+                dong.Cells["ChuyenCan"].Value = d.ChuyenCan;
             }
-            dangTai = false;
 
             // B3. Trạng thái bảng điểm và bật / tắt nút theo quyền
             txtTrangThaiBD.Text = bangDiem.Lop.TrangThaiBangDiem;
@@ -417,75 +388,37 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
         }
 
         // Đọc chữ trong ô thành điểm. Ô trống -> null. Chấp nhận cả dấu phẩy (7,5) lẫn dấu chấm (7.5).
-        private decimal? DocDiem(object giaTri)
+        private decimal? DocDiem(object giaTri, string tenHV)
         {
             string chu = Convert.ToString(giaTri).Trim().Replace(',', '.');
             if (chu == "") return null;
             decimal diem;
             if (!decimal.TryParse(chu, NumberStyles.Number, CultureInfo.InvariantCulture, out diem))
-                throw new ArgumentException("Điểm phải là số");
+                throw new ArgumentException(tenHV + ": điểm phải là số.");
             return diem;
-        }
-
-        // Đọc các điểm trên dòng thứ i của lưới
-        private decimal?[] DocDiemCuaDong(int i)
-        {
-            decimal?[] diem = new decimal?[bangDiem.Cot.Count];
-            for (int j = 0; j < bangDiem.Cot.Count; j++)
-                diem[j] = DocDiem(dgvDiem.Rows[i].Cells["Diem" + j].Value);
-            return diem;
-        }
-
-        // Tính lại tổng kết + xếp loại của dòng thứ i (gọi BLL tính, GUI chỉ hiện)
-        private void HienTongKet(int i)
-        {
-            decimal? tongKet = bll.TinhTongKet(bangDiem.Cot, DocDiemCuaDong(i));
-            if (tongKet == null) dgvDiem.Rows[i].Cells["TongKet"].Value = "";
-            else dgvDiem.Rows[i].Cells["TongKet"].Value = tongKet.Value.ToString("0.#");
-            dgvDiem.Rows[i].Cells["XepLoai"].Value = bll.XepLoai(tongKet, bangDiem.Lop.NguongDat);
-        }
-
-        // Kiểm tra điểm ngay khi rời ô: sai thì báo lỗi và giữ con trỏ ở lại ô đó
-        private void dgvDiem_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
-        {
-            string tenCot = dgvDiem.Columns[e.ColumnIndex].Name;
-            if (dangTai || !tenCot.StartsWith("Diem")) return;   // chỉ kiểm tra các cột điểm
-
-            CotDiem cot = bangDiem.Cot[int.Parse(tenCot.Substring(4))];   // "Diem2" -> bài kiểm tra thứ 2
-            string loi = "";
-            try
-            {
-                decimal? diem = DocDiem(e.FormattedValue);
-                if (diem != null) loi = bll.KiemTraDiem(cot, diem.Value);
-            }
-            catch (ArgumentException ex)
-            {
-                loi = ex.Message;
-            }
-            if (loi != "")
-            {
-                e.Cancel = true;
-                MessageBox.Show(dgvDiem.Rows[e.RowIndex].Cells["HoTen"].Value + " - " + cot.Ten + ": " + loi);
-            }
-        }
-
-        // Sửa xong một ô -> tính lại tổng kết dòng đó
-        private void dgvDiem_CellEndEdit(object sender, DataGridViewCellEventArgs e)
-        {
-            if (!dangTai && e.RowIndex >= 0) HienTongKet(e.RowIndex);
         }
 
         // Chép điểm đang hiện trên lưới vào bangDiem.Dong để gửi xuống BLL
+        // (dòng thứ i trên lưới = bangDiem.Dong[i], cột "Diem" + j = bài kiểm tra thứ j).
+        // BLL sẽ kiểm tra điểm có hợp lệ không khi lưu.
         private void DocBangDiemTuLuoi()
         {
             for (int i = 0; i < bangDiem.Dong.Count; i++)
-                bangDiem.Dong[i].Diem = DocDiemCuaDong(i);
+            {
+                for (int j = 0; j < bangDiem.Cot.Count; j++)
+                {
+                    object giaTri = dgvDiem.Rows[i].Cells["Diem" + j].Value;
+                    string tenHV = bangDiem.Dong[i].HoTen;
+                    bangDiem.Dong[i].Diem[j] = DocDiem(giaTri, tenHV);
+                }
+            }
         }
 
         // 9.3 Lưu điểm
         private void btnLuuDiem_Click(object sender, EventArgs e)
         {
-            if (bangDiem == null || !dgvDiem.EndEdit()) return;   // EndEdit = false khi ô đang sửa bị sai
+            if (bangDiem == null) return;
+            dgvDiem.EndEdit();   // ghi nốt ô đang gõ dở
             try
             {
                 DocBangDiemTuLuoi();
@@ -502,7 +435,8 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
         // 9.4 Chốt bảng điểm: lưu các ô vừa sửa rồi mới chốt
         private void btnChotBangDiem_Click(object sender, EventArgs e)
         {
-            if (bangDiem == null || !dgvDiem.EndEdit()) return;
+            if (bangDiem == null) return;
+            dgvDiem.EndEdit();
             string maLop = bangDiem.Lop.MaLop;
             if (!GiaoDien.XacNhan("Bạn có chắc muốn chốt bảng điểm lớp " + maLop + "? Sau khi chốt sẽ không sửa được điểm.")) return;
             try

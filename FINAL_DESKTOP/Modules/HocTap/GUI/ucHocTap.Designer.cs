@@ -319,8 +319,6 @@
             this.dgvDiemDanh.RowHeadersVisible = false;
             this.dgvDiemDanh.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvDiemDanh.Size = new System.Drawing.Size(1040, 498);
-            this.dgvDiemDanh.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiemDanh_CellValueChanged);
-            this.dgvDiemDanh.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvDiemDanh_CurrentCellDirtyStateChanged);
             this.dgvDiemDanh.Name = "dgvDiemDanh";
             // 
             // tpChuyenCan
@@ -577,8 +575,6 @@
             this.dgvDiem.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvDiem.Size = new System.Drawing.Size(1040, 340);
             this.dgvDiem.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiem_CellClick);
-            this.dgvDiem.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiem_CellEndEdit);
-            this.dgvDiem.CellValidating += new System.Windows.Forms.DataGridViewCellValidatingEventHandler(this.dgvDiem_CellValidating);
             this.dgvDiem.Name = "dgvDiem";
             // 
             // grpNhanXet
