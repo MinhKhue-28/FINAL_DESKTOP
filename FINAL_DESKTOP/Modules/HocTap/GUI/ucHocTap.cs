@@ -286,6 +286,11 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             if (!dangTai) TaiChuyenCan();
         }
 
+        private void chkChiCanhBao_CheckedChanged(object sender, EventArgs e)
+        {
+            TaiChuyenCan();
+        }
+
         private void TaiChuyenCan()
         {
             if (cboLopCC.SelectedItem == null) return;
@@ -293,21 +298,36 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             try
             {
                 List<DongChuyenCan> ds = bll.TongHopChuyenCan(lop.Ma);
+
+                // Ô tóm tắt: số buổi đã diễn ra / tổng số buổi, số HV dưới 80%, số HV vắng từ 3 buổi liên tiếp
+                List<BuoiChon> dsBuoi = bll.LayBuoi(lop.Ma);
+                int daDienRa = 0;
+                foreach (BuoiChon b in dsBuoi)
+                {
+                    if (b.TrangThai == "Đã diễn ra") daDienRa++;
+                }
+                int duoi80 = 0;
+                int vang3 = 0;
+                foreach (DongChuyenCan d in ds)
+                {
+                    if (d.CanhBao.Contains("dưới 80%")) duoi80++;
+                    if (d.VangLienTiep >= 3) vang3++;
+                }
+                txtBuoiDaDienRa.Text = daDienRa + " / " + dsBuoi.Count;
+                txtDuoi80.Text = duoi80.ToString();
+                txtVang3.Text = vang3.ToString();
+
+                // Tick "Chỉ hiện học viên bị cảnh báo" thì lọc bớt
+                if (chkChiCanhBao.Checked)
+                    ds = ds.FindAll(d => d.CanhBao != "");
                 dgvChuyenCan.DataSource = ds;
 
                 // Học viên cần cảnh báo thì hiện chữ đỏ
-                int soCanhBao = 0;
                 foreach (DataGridViewRow dong in dgvChuyenCan.Rows)
                 {
                     DongChuyenCan d = (DongChuyenCan)dong.DataBoundItem;
-                    if (d.CanhBao != "")
-                    {
-                        soCanhBao++;
-                        dong.DefaultCellStyle.ForeColor = Color.Red;
-                    }
+                    if (d.CanhBao != "") dong.DefaultCellStyle.ForeColor = Color.Red;
                 }
-                txtSoHV.Text = ds.Count.ToString();
-                txtSoCanhBao.Text = soCanhBao.ToString();
             }
             catch (Exception ex)
             {
@@ -357,6 +377,19 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             }
             GiaoDien.ThemCot(dgvDiem, "TongKet", "Tổng kết", 90);
             GiaoDien.ThemCot(dgvDiem, "XepLoai", "Xếp loại", 110);
+            GiaoDien.ThemCot(dgvDiem, "ChuyenCan", "Chuyên cần", 90);
+
+            // Tỷ lệ chuyên cần của từng học viên (dùng lại hàm của tab Chuyên cần)
+            Dictionary<string, string> tyLeChuyenCan = new Dictionary<string, string>();
+            try
+            {
+                foreach (DongChuyenCan cc in bll.TongHopChuyenCan(lop.Ma))
+                    tyLeChuyenCan[cc.MaHV] = cc.TyLe;
+            }
+            catch (Exception ex)
+            {
+                GiaoDien.BaoLoi(ex);
+            }
 
             // B2. Thêm từng học viên vào lưới
             foreach (DongDiem d in bangDiem.Dong)
@@ -365,6 +398,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
                 DataGridViewRow dong = dgvDiem.Rows[i];
                 dong.Cells["MaHV"].Value = d.MaHV;
                 dong.Cells["HoTen"].Value = d.HoTen;
+                if (tyLeChuyenCan.ContainsKey(d.MaHV)) dong.Cells["ChuyenCan"].Value = tyLeChuyenCan[d.MaHV];
                 for (int j = 0; j < bangDiem.Cot.Count; j++)
                 {
                     if (d.Diem[j] != null) dong.Cells["Diem" + j].Value = d.Diem[j].Value.ToString("0.#");
@@ -375,6 +409,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
 
             // B3. Trạng thái bảng điểm và bật / tắt nút theo quyền
             txtTrangThaiBD.Text = bangDiem.Lop.TrangThaiBangDiem;
+            txtKhoaKQ.Text = bangDiem.Lop.MaKhoaHoc.Trim() + " - đạt từ " + bangDiem.Lop.NguongDat.ToString("0.#");
             btnLuuDiem.Enabled = duocNhap;
             btnChotBangDiem.Enabled = duocNhap;
             btnMoKhoa.Enabled = bll.DuocMoKhoa(bangDiem);
