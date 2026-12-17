@@ -270,10 +270,15 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.BLL
         // Tìm dòng của nhóm (nhân viên / khóa) trong danh sách, chưa có thì thêm mới, rồi cộng 1 khách
         private void CongVaoNhom(List<DongThongKe> ds, string tenNhom, string trangThai)
         {
-            DongThongKe dong = ds.Find(d => d.Nhom == tenNhom);
+            DongThongKe dong = null;
+            foreach (DongThongKe d in ds)
+            {
+                if (d.Nhom == tenNhom) dong = d;
+            }
             if (dong == null)
             {
-                dong = new DongThongKe { Nhom = tenNhom };
+                dong = new DongThongKe();
+                dong.Nhom = tenNhom;
                 ds.Add(dong);
             }
             dong.SoKhach++;

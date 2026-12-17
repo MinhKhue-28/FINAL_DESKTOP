@@ -18,7 +18,9 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                NhanVien nv = db.NhanViens.FirstOrDefault(n => n.MaTaiKhoan == maTaiKhoan);
+                NhanVien nv = (from n in db.NhanViens
+                               where n.MaTaiKhoan == maTaiKhoan
+                               select n).FirstOrDefault();
                 if (nv == null) return null;
                 return nv.MaNV;
             }
@@ -29,17 +31,14 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                // Include: lấy kèm nhân viên và các khóa quan tâm trong cùng một lần truy vấn
-                IQueryable<KhachHangTiemNang> truyVan = db.KhachHangTiemNangs
-                    .Include("NhanVien").Include("ChiTietKhoaQuanTams.KhoaHoc");
-
-                if (tuKhoa != "")
-                    truyVan = truyVan.Where(k => k.HoTen.Contains(tuKhoa) || k.SDT.Contains(tuKhoa) || k.MaKHTN == tuKhoa);
-                if (trangThai != "")
-                    truyVan = truyVan.Where(k => k.TrangThai == trangThai);
+                // tuKhoa rỗng = không tìm theo từ khóa; trangThai rỗng = mọi trạng thái
+                List<KhachHangTiemNang> ds = (from k in db.KhachHangTiemNangs
+                                              where (tuKhoa == "" || k.HoTen.Contains(tuKhoa) || k.SDT.Contains(tuKhoa) || k.MaKHTN == tuKhoa)
+                                                 && (trangThai == "" || k.TrangThai == trangThai)
+                                              select k).ToList();
 
                 List<DongKhach> ketQua = new List<DongKhach>();
-                foreach (KhachHangTiemNang k in truyVan.ToList())
+                foreach (KhachHangTiemNang k in ds)
                 {
                     DongKhach dong = new DongKhach();
                     dong.MaKHTN = k.MaKHTN;
@@ -65,7 +64,9 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
                 }
 
                 // khách mới ghi nhận đứng trên
-                return ketQua.OrderByDescending(d => d.NgayGhiNhan).ThenByDescending(d => d.MaKHTN).ToList();
+                return (from d in ketQua
+                        orderby d.NgayGhiNhan descending, d.MaKHTN descending
+                        select d).ToList();
             }
         }
 
@@ -97,14 +98,20 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                List<NhanVien> ds = db.NhanViens
-                    .Where(n => n.TrangThaiLamViec == "Đang làm việc"
-                             && (n.TaiKhoan.MaVaiTro == "TV" || n.MaNV == maNVHienTai))
-                    .OrderBy(n => n.MaNV).ToList();
+                List<NhanVien> ds = (from n in db.NhanViens
+                                     where n.TrangThaiLamViec == "Đang làm việc"
+                                        && (n.TaiKhoan.MaVaiTro == "TV" || n.MaNV == maNVHienTai)
+                                     orderby n.MaNV
+                                     select n).ToList();
 
                 List<MucChon> ketQua = new List<MucChon>();
                 foreach (NhanVien n in ds)
-                    ketQua.Add(new MucChon { Ma = n.MaNV, Ten = n.MaNV + " - " + n.HoTen });
+                {
+                    MucChon nv = new MucChon();
+                    nv.Ma = n.MaNV;
+                    nv.Ten = n.MaNV + " - " + n.HoTen;
+                    ketQua.Add(nv);
+                }
                 return ketQua;
             }
         }
@@ -114,8 +121,14 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
             using (QLTTEntities db = new QLTTEntities())
             {
                 List<MucChon> ketQua = new List<MucChon>();
-                foreach (KhoaHoc k in db.KhoaHocs.OrderBy(k => k.MaKhoaHoc).ToList())
-                    ketQua.Add(new MucChon { Ma = k.MaKhoaHoc.Trim(), Ten = k.MaKhoaHoc.Trim() + " - " + k.TenKhoaHoc });
+                List<KhoaHoc> ds = (from k in db.KhoaHocs orderby k.MaKhoaHoc select k).ToList();
+                foreach (KhoaHoc k in ds)
+                {
+                    MucChon khoa = new MucChon();
+                    khoa.Ma = k.MaKhoaHoc.Trim();
+                    khoa.Ten = k.MaKhoaHoc.Trim() + " - " + k.TenKhoaHoc;
+                    ketQua.Add(khoa);
+                }
                 return ketQua;
             }
         }
@@ -125,9 +138,10 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                List<KhachHangTiemNang> ds = db.KhachHangTiemNangs
-                    .Where(k => k.MaKHTN != maBoQua && (k.SDT == sdt || (email != "" && k.Email == email)))
-                    .ToList();
+                List<KhachHangTiemNang> ds = (from k in db.KhachHangTiemNangs
+                                              where k.MaKHTN != maBoQua
+                                                 && (k.SDT == sdt || (email != "" && k.Email == email))
+                                              select k).ToList();
 
                 List<string> ketQua = new List<string>();
                 foreach (KhachHangTiemNang k in ds)
@@ -142,13 +156,14 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
             using (QLTTEntities db = new QLTTEntities())
             {
                 KhachHangTiemNang k = new KhachHangTiemNang();
-                k.MaKHTN = TaoMaMoi(db.KhachHangTiemNangs.Select(x => x.MaKHTN).ToList(), "KH", 2);
+                List<string> maDaCo = (from x in db.KhachHangTiemNangs select x.MaKHTN).ToList();
+                k.MaKHTN = TaoMaMoi(maDaCo, "KH", 2);
                 GanThongTin(k, khach);
                 db.KhachHangTiemNangs.Add(k);
 
                 // mỗi khóa quan tâm là một dòng ChiTietKhoaQuanTam, ngày quan tâm = hôm nay
                 foreach (string maKhoa in khach.MaKhoa)
-                    db.ChiTietKhoaQuanTams.Add(new ChiTietKhoaQuanTam { MaKHTN = k.MaKHTN, MaKhoaHoc = maKhoa, NgayQuanTam = DateTime.Today });
+                    ThemKhoaQuanTam(db, k.MaKHTN, maKhoa);
 
                 db.SaveChanges();   // một lần SaveChanges = một giao dịch: lưu hết hoặc không lưu gì
                 return k.MaKHTN;
@@ -165,21 +180,32 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
 
                 // Bỏ những khóa không còn được chọn
                 List<ChiTietKhoaQuanTam> cu = k.ChiTietKhoaQuanTams.ToList();
+                List<string> maKhoaCu = new List<string>();
                 foreach (ChiTietKhoaQuanTam ct in cu)
                 {
+                    maKhoaCu.Add(ct.MaKhoaHoc.Trim());
                     if (!khach.MaKhoa.Contains(ct.MaKhoaHoc.Trim()))
                         db.ChiTietKhoaQuanTams.Remove(ct);
                 }
                 // Thêm những khóa mới được chọn (khóa đã có thì giữ nguyên ngày quan tâm cũ)
                 foreach (string maKhoa in khach.MaKhoa)
                 {
-                    bool daCo = cu.Any(ct => ct.MaKhoaHoc.Trim() == maKhoa);
-                    if (!daCo)
-                        db.ChiTietKhoaQuanTams.Add(new ChiTietKhoaQuanTam { MaKHTN = k.MaKHTN, MaKhoaHoc = maKhoa, NgayQuanTam = DateTime.Today });
+                    if (!maKhoaCu.Contains(maKhoa))
+                        ThemKhoaQuanTam(db, k.MaKHTN, maKhoa);
                 }
 
                 db.SaveChanges();
             }
+        }
+
+        // Mỗi khóa quan tâm là một dòng ChiTietKhoaQuanTam, ngày quan tâm = hôm nay
+        private void ThemKhoaQuanTam(QLTTEntities db, string maKHTN, string maKhoa)
+        {
+            ChiTietKhoaQuanTam ct = new ChiTietKhoaQuanTam();
+            ct.MaKHTN = maKHTN;
+            ct.MaKhoaHoc = maKhoa;
+            ct.NgayQuanTam = DateTime.Today;
+            db.ChiTietKhoaQuanTams.Add(ct);
         }
 
         // Chép các ô trên form vào bản ghi EF (dùng chung cho Thêm và Sửa)
@@ -200,9 +226,15 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                HocVien hv = db.HocViens.FirstOrDefault(h => h.SDT == sdt);
+                HocVien hv = (from h in db.HocViens
+                              where h.SDT == sdt
+                              select h).FirstOrDefault();
                 if (hv == null) return null;
-                return new MucChon { Ma = hv.MaHV, Ten = hv.HoTen };
+
+                MucChon ketQua = new MucChon();
+                ketQua.Ma = hv.MaHV;
+                ketQua.Ten = hv.HoTen;
+                return ketQua;
             }
         }
 
@@ -210,7 +242,12 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
         public bool HoSoDaGanKhach(string maHV)
         {
             using (QLTTEntities db = new QLTTEntities())
-                return db.KhachHangTiemNangs.Any(k => k.MaHV == maHV);
+            {
+                int soKhach = (from k in db.KhachHangTiemNangs
+                               where k.MaHV == maHV
+                               select k).Count();
+                return soKhach > 0;
+            }
         }
 
         // Tạo hồ sơ học viên mới và đổi khách sang "Đã đăng ký" (cùng một lần SaveChanges)
@@ -219,7 +256,8 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
             using (QLTTEntities db = new QLTTEntities())
             {
                 HocVien moi = new HocVien();
-                moi.MaHV = TaoMaMoi(db.HocViens.Select(h => h.MaHV).ToList(), "HV", 6);
+                List<string> maDaCo = (from h in db.HocViens select h.MaHV).ToList();
+                moi.MaHV = TaoMaMoi(maDaCo, "HV", 6);
                 moi.HoTen = hv.HoTen;
                 moi.NgaySinh = hv.NgaySinh;
                 moi.GioiTinh = hv.GioiTinh;
@@ -265,9 +303,11 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                List<LopHoc> dsLop = db.LopHocs
-                    .Where(l => l.TrangThaiLop == "Đang tuyển sinh" && l.KhoaHoc.TrangThaiTuyenSinh == "Đang tuyển sinh")
-                    .OrderBy(l => l.NgayKhaiGiang).ToList();
+                List<LopHoc> dsLop = (from l in db.LopHocs
+                                      where l.TrangThaiLop == "Đang tuyển sinh"
+                                         && l.KhoaHoc.TrangThaiTuyenSinh == "Đang tuyển sinh"
+                                      orderby l.NgayKhaiGiang
+                                      select l).ToList();
 
                 List<LopGoiY> ketQua = new List<LopGoiY>();
                 foreach (LopHoc l in dsLop)
@@ -276,14 +316,17 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
 
                     // Số học viên đang chiếm chỗ: bỏ các ghi danh Chờ duyệt / Từ chối / Đã hủy.
                     // Sức chứa lấy từ KhoaHoc.SiSoToiDa (LopHoc.SiSoDuocDuyet là số học viên đã duyệt, không phải sức chứa).
-                    int daGhiDanh = l.GhiDanhs.Count(g => g.TrangThaiGhiDanh != "Chờ duyệt"
-                                                       && g.TrangThaiGhiDanh != "Từ chối"
-                                                       && g.TrangThaiGhiDanh != "Đã hủy");
+                    int daGhiDanh = (from g in l.GhiDanhs
+                                     where g.TrangThaiGhiDanh != "Chờ duyệt"
+                                        && g.TrangThaiGhiDanh != "Từ chối"
+                                        && g.TrangThaiGhiDanh != "Đã hủy"
+                                     select g).Count();
                     LopGoiY lop = new LopGoiY();
                     lop.MaLop = l.MaLop;
                     lop.KhoaHoc = l.KhoaHoc.TenKhoaHoc;
                     lop.KhaiGiang = l.NgayKhaiGiang;
-                    lop.LichHoc = MoTaLichHoc(l.BuoiHocs.OrderBy(b => b.NgayHoc).ToList());
+                    List<BuoiHoc> dsBuoi = (from b in l.BuoiHocs orderby b.NgayHoc select b).ToList();
+                    lop.LichHoc = MoTaLichHoc(dsBuoi);
                     lop.GiaoVien = l.GiaoVien.HoTen;
                     lop.HocPhi = l.HocPhiApDung;
                     lop.ConCho = l.KhoaHoc.SiSoToiDa - daGhiDanh;
