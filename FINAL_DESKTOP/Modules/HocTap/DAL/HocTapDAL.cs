@@ -18,7 +18,9 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                GiaoVien gv = db.GiaoViens.FirstOrDefault(g => g.MaTaiKhoan == maTaiKhoan);
+                GiaoVien gv = (from g in db.GiaoViens
+                               where g.MaTaiKhoan == maTaiKhoan
+                               select g).FirstOrDefault();
                 if (gv == null) return null;
                 return gv.MaGV;
             }
@@ -29,13 +31,31 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                IQueryable<LopHoc> truyVan = db.LopHocs;
-                if (maGV != null)
-                    truyVan = truyVan.Where(l => l.MaGVPhuTrach == maGV || l.BuoiHocs.Any(b => b.MaGV == maGV));
+                List<LopHoc> ds;
+                if (maGV == null)
+                {
+                    ds = (from l in db.LopHocs
+                          orderby l.NgayKhaiGiang descending
+                          select l).ToList();
+                }
+                else
+                {
+                    // lớp GV phụ trách, hoặc lớp có buổi GV đó dạy thay
+                    ds = (from l in db.LopHocs
+                          where l.MaGVPhuTrach == maGV
+                             || (from b in l.BuoiHocs where b.MaGV == maGV select b).Count() > 0
+                          orderby l.NgayKhaiGiang descending
+                          select l).ToList();
+                }
 
                 List<MucChon> ketQua = new List<MucChon>();
-                foreach (LopHoc l in truyVan.OrderByDescending(l => l.NgayKhaiGiang).ToList())
-                    ketQua.Add(new MucChon { Ma = l.MaLop, Ten = l.MaLop + " - " + l.TenLop + " (" + l.TrangThaiLop + ")" });
+                foreach (LopHoc l in ds)
+                {
+                    MucChon lop = new MucChon();
+                    lop.Ma = l.MaLop;
+                    lop.Ten = l.MaLop + " - " + l.TenLop + " (" + l.TrangThaiLop + ")";
+                    ketQua.Add(lop);
+                }
                 return ketQua;
             }
         }
@@ -45,8 +65,10 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                List<BuoiHoc> ds = db.BuoiHocs.Where(b => b.MaLop == maLop)
-                    .OrderBy(b => b.NgayHoc).ThenBy(b => b.GioBatDau).ToList();
+                List<BuoiHoc> ds = (from b in db.BuoiHocs
+                                    where b.MaLop == maLop
+                                    orderby b.NgayHoc, b.GioBatDau
+                                    select b).ToList();
 
                 List<BuoiChon> ketQua = new List<BuoiChon>();
                 for (int i = 0; i < ds.Count; i++)
@@ -86,12 +108,13 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         // Học viên đang học trong lớp: bỏ các ghi danh Chờ duyệt / Từ chối / Đã hủy
         private List<GhiDanh> LayGhiDanhHopLe(QLTTEntities db, string maLop)
         {
-            return db.GhiDanhs
-                .Where(g => g.MaLop == maLop
-                         && g.TrangThaiGhiDanh != "Chờ duyệt"
-                         && g.TrangThaiGhiDanh != "Từ chối"
-                         && g.TrangThaiGhiDanh != "Đã hủy")
-                .OrderBy(g => g.HocVien.HoTen).ToList();
+            return (from g in db.GhiDanhs
+                    where g.MaLop == maLop
+                       && g.TrangThaiGhiDanh != "Chờ duyệt"
+                       && g.TrangThaiGhiDanh != "Từ chối"
+                       && g.TrangThaiGhiDanh != "Đã hủy"
+                    orderby g.HocVien.HoTen
+                    select g).ToList();
         }
 
         // ===== Điểm danh =====
@@ -111,7 +134,9 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
                     dong.HoTen = g.HocVien.HoTen;
                     dong.TrangThai = "Có mặt";
 
-                    ChuyenCan cc = db.ChuyenCans.FirstOrDefault(c => c.MaBuoiHoc == maBuoi && c.MaGhiDanh == g.MaGhiDanh);
+                    ChuyenCan cc = (from c in db.ChuyenCans
+                                    where c.MaBuoiHoc == maBuoi && c.MaGhiDanh == g.MaGhiDanh
+                                    select c).FirstOrDefault();
                     if (cc != null)   // đã điểm danh trước đó thì lấy lại kết quả cũ
                     {
                         dong.TrangThai = cc.TrangThaiDiemDanh;
@@ -129,9 +154,12 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                List<ChuyenCan> ds = db.ChuyenCans.Where(c => c.MaBuoiHoc == maBuoi).ToList();
+                List<DateTime> ds = (from c in db.ChuyenCans
+                                     where c.MaBuoiHoc == maBuoi
+                                     orderby c.ThoiDiemDiemDanh
+                                     select c.ThoiDiemDiemDanh).ToList();
                 if (ds.Count == 0) return null;
-                return ds.Min(c => c.ThoiDiemDiemDanh);
+                return ds[0];   // đã xếp tăng dần nên phần tử đầu là lần sớm nhất
             }
         }
 
@@ -140,11 +168,13 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                List<string> maDaCo = db.ChuyenCans.Select(c => c.MaDiemDanh).ToList();
+                List<string> maDaCo = (from c in db.ChuyenCans select c.MaDiemDanh).ToList();
                 foreach (DongDiemDanh d in dsDong)
                 {
                     // đã có bản ghi thì sửa, chưa có thì thêm mới
-                    ChuyenCan cc = db.ChuyenCans.FirstOrDefault(c => c.MaBuoiHoc == maBuoi && c.MaGhiDanh == d.MaGhiDanh);
+                    ChuyenCan cc = (from c in db.ChuyenCans
+                                    where c.MaBuoiHoc == maBuoi && c.MaGhiDanh == d.MaGhiDanh
+                                    select c).FirstOrDefault();
                     if (cc == null)
                     {
                         cc = new ChuyenCan();
@@ -177,7 +207,13 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
             {
                 List<DongChuyenCan> ketQua = new List<DongChuyenCan>();
                 foreach (GhiDanh g in LayGhiDanhHopLe(db, maLop))
-                    ketQua.Add(new DongChuyenCan { MaGhiDanh = g.MaGhiDanh, MaHV = g.MaHV, HoTen = g.HocVien.HoTen });
+                {
+                    DongChuyenCan dong = new DongChuyenCan();
+                    dong.MaGhiDanh = g.MaGhiDanh;
+                    dong.MaHV = g.MaHV;
+                    dong.HoTen = g.HocVien.HoTen;
+                    ketQua.Add(dong);
+                }
                 return ketQua;
             }
         }
@@ -187,9 +223,10 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                return db.ChuyenCans.Where(c => c.MaGhiDanh == maGhiDanh)
-                    .OrderBy(c => c.BuoiHoc.NgayHoc).ThenBy(c => c.BuoiHoc.GioBatDau)
-                    .Select(c => c.TrangThaiDiemDanh).ToList();
+                return (from c in db.ChuyenCans
+                        where c.MaGhiDanh == maGhiDanh
+                        orderby c.BuoiHoc.NgayHoc, c.BuoiHoc.GioBatDau
+                        select c.TrangThaiDiemDanh).ToList();
             }
         }
 
@@ -217,9 +254,10 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                List<BaiKiemTra> ds = db.BaiKiemTras
-                    .Where(b => b.MaKhoaHoc == maKhoaHoc && b.TrangThai == "Đang áp dụng")
-                    .OrderBy(b => b.MaBaiKiemTra).ToList();
+                List<BaiKiemTra> ds = (from b in db.BaiKiemTras
+                                       where b.MaKhoaHoc == maKhoaHoc && b.TrangThai == "Đang áp dụng"
+                                       orderby b.MaBaiKiemTra
+                                       select b).ToList();
 
                 List<CotDiem> ketQua = new List<CotDiem>();
                 foreach (BaiKiemTra b in ds)
@@ -236,7 +274,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
             }
         }
 
-        // Mỗi học viên một dòng: điểm từng bài + tổng kết đã lưu
+        // Mỗi học viên một dòng: điểm từng bài (tổng kết do BLL tính)
         public List<DongDiem> LayDongDiem(string maLop, List<CotDiem> dsCot)
         {
             using (QLTTEntities db = new QLTTEntities())
@@ -254,13 +292,6 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
                         DiemBaiKiemTra d = db.DiemBaiKiemTras.Find(g.MaGhiDanh, dsCot[i].MaBaiKiemTra);
                         if (d != null) dong.Diem[i] = d.DiemSo;
                     }
-
-                    KetQuaHocTap kq = db.KetQuaHocTaps.FirstOrDefault(k => k.MaGhiDanh == g.MaGhiDanh);
-                    if (kq != null)
-                    {
-                        dong.TongKet = kq.DiemTongKet;
-                        dong.XepLoai = kq.XepLoai;
-                    }
                     ketQua.Add(dong);
                 }
                 return ketQua;
@@ -272,7 +303,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                List<string> maKetQuaDaCo = db.KetQuaHocTaps.Select(k => k.MaKetQua).ToList();
+                List<string> maKetQuaDaCo = (from k in db.KetQuaHocTaps select k.MaKetQua).ToList();
                 foreach (DongDiem dong in dsDong)
                 {
                     // 1) Điểm từng bài kiểm tra
@@ -303,7 +334,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
                     // 2) Kết quả tổng kết: chỉ lưu khi đã đủ điểm (TongKet khác null)
                     if (dong.TongKet != null)
                     {
-                        KetQuaHocTap kq = db.KetQuaHocTaps.FirstOrDefault(k => k.MaGhiDanh == dong.MaGhiDanh);
+                        KetQuaHocTap kq = LayKetQua(db, dong.MaGhiDanh);
                         if (kq == null)
                         {
                             kq = new KetQuaHocTap();
@@ -342,7 +373,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
             using (QLTTEntities db = new QLTTEntities())
             {
                 GhiDanh g = db.GhiDanhs.Find(maGhiDanh);
-                KetQuaHocTap kq = db.KetQuaHocTaps.FirstOrDefault(k => k.MaGhiDanh == maGhiDanh);
+                KetQuaHocTap kq = LayKetQua(db, maGhiDanh);
                 if (g == null || kq == null) return null;
 
                 NhanXetDTO nx = new NhanXetDTO();
@@ -362,8 +393,14 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
             using (QLTTEntities db = new QLTTEntities())
             {
                 List<MucChon> ketQua = new List<MucChon>();
-                foreach (KhoaHoc k in db.KhoaHocs.OrderBy(k => k.MaKhoaHoc).ToList())
-                    ketQua.Add(new MucChon { Ma = k.MaKhoaHoc.Trim(), Ten = k.MaKhoaHoc.Trim() + " - " + k.TenKhoaHoc });
+                List<KhoaHoc> ds = (from k in db.KhoaHocs orderby k.MaKhoaHoc select k).ToList();
+                foreach (KhoaHoc k in ds)
+                {
+                    MucChon khoa = new MucChon();
+                    khoa.Ma = k.MaKhoaHoc.Trim();
+                    khoa.Ten = k.MaKhoaHoc.Trim() + " - " + k.TenKhoaHoc;
+                    ketQua.Add(khoa);
+                }
                 return ketQua;
             }
         }
@@ -373,7 +410,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
         {
             using (QLTTEntities db = new QLTTEntities())
             {
-                KetQuaHocTap kq = db.KetQuaHocTaps.First(k => k.MaGhiDanh == maGhiDanh);
+                KetQuaHocTap kq = LayKetQua(db, maGhiDanh);
                 if (suaNhanXet)
                 {
                     kq.NhanXetDiemManh = diemManh;
@@ -383,6 +420,14 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
                 kq.NgayCapNhat = DateTime.Today;
                 db.SaveChanges();
             }
+        }
+
+        // Kết quả học tập của một ghi danh (null = chưa có)
+        private KetQuaHocTap LayKetQua(QLTTEntities db, string maGhiDanh)
+        {
+            return (from k in db.KetQuaHocTaps
+                    where k.MaGhiDanh == maGhiDanh
+                    select k).FirstOrDefault();
         }
 
         // Sinh mã kế tiếp theo tiền tố. Ví dụ: DD99 -> DD100, KQ13 -> KQ14

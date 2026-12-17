@@ -99,6 +99,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DTO
         public decimal?[] Diem { get; set; }
         public decimal? TongKet { get; set; }
         public string XepLoai { get; set; }
+        public string ChuyenCan { get; set; }   // tỷ lệ chuyên cần, ví dụ "75%"
     }
 
     // Cả bảng điểm của một lớp: thông tin lớp + các cột + các dòng
