@@ -22,7 +22,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DTO
     {
         public string MaBuoiHoc { get; set; }
         public string TrangThai { get; set; }   // Chưa diễn ra / Đã diễn ra / Đã hủy
-        public string HienThi { get; set; }     // "Buổi 3 · 04/08/2026 · 18:00-20:00 · Đã diễn ra"
+        public string HienThi { get; set; }     // "Buổi 3 - 04/08/2026 (18:00-20:00) - Đã diễn ra"
 
         public override string ToString()
         {
@@ -39,7 +39,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DTO
         public string TrangThai { get; set; }
         public string MaGVDay { get; set; }         // giáo viên dạy buổi này (có thể là GV dạy thay)
         public string MaGVPhuTrach { get; set; }    // giáo viên phụ trách lớp
-        public string MoTa { get; set; }            // "Phòng P101 · GV dạy: ... · Trạng thái: ..."
+        public string MoTa { get; set; }            // "Phòng: Hải Đường   |   Giáo viên: Tạ Hoài Phương"
     }
 
     // Một dòng trong lưới điểm danh
@@ -112,8 +112,8 @@ namespace FINAL_DESKTOP.Modules.HocTap.DTO
     public class NhanXetDTO
     {
         public string MaGhiDanh { get; set; }
-        public string HocVien { get; set; }        // "HV000001 - Nguyễn Văn A · Lớp L01"
-        public string KetQua { get; set; }         // "Điểm tổng kết: 7.5 · Xếp loại: Đạt"
+        public string HocVien { get; set; }        // "HV000014 - Đoàn Thiên Ý (lớp L04)"
+        public string KetQua { get; set; }         // "Điểm tổng kết: 5.9   |   Xếp loại: Đạt"
         public string MaGVPhuTrach { get; set; }
         public string DiemManh { get; set; }
         public string DiemYeu { get; set; }

@@ -55,8 +55,8 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
                     BuoiChon buoi = new BuoiChon();
                     buoi.MaBuoiHoc = b.MaBuoiHoc;
                     buoi.TrangThai = b.TrangThaiBuoiHoc;
-                    buoi.HienThi = "Buổi " + (i + 1) + " · " + b.NgayHoc.ToString("dd/MM/yyyy") + " · "
-                        + b.GioBatDau.ToString(@"hh\:mm") + "-" + b.GioKetThuc.ToString(@"hh\:mm") + " · " + b.TrangThaiBuoiHoc;
+                    buoi.HienThi = "Buổi " + (i + 1) + " - " + b.NgayHoc.ToString("dd/MM/yyyy") + " ("
+                        + b.GioBatDau.ToString(@"hh\:mm") + "-" + b.GioKetThuc.ToString(@"hh\:mm") + ") - " + b.TrangThaiBuoiHoc;
                     ketQua.Add(buoi);
                 }
                 return ketQua;
@@ -77,7 +77,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
                 tt.TrangThai = b.TrangThaiBuoiHoc;
                 tt.MaGVDay = b.MaGV;
                 tt.MaGVPhuTrach = b.LopHoc.MaGVPhuTrach;
-                tt.MoTa = "Phòng " + b.PhongHoc.TenPhong + " · GV dạy: " + b.GiaoVien.HoTen + " · Trạng thái: " + b.TrangThaiBuoiHoc;
+                tt.MoTa = "Phòng: " + b.PhongHoc.TenPhong + "   |   Giáo viên: " + b.GiaoVien.HoTen;
                 return tt;
             }
         }
@@ -346,8 +346,8 @@ namespace FINAL_DESKTOP.Modules.HocTap.DAL
 
                 NhanXetDTO nx = new NhanXetDTO();
                 nx.MaGhiDanh = maGhiDanh;
-                nx.HocVien = g.MaHV + " - " + g.HocVien.HoTen + " · Lớp " + g.MaLop;
-                nx.KetQua = "Điểm tổng kết: " + kq.DiemTongKet.ToString("0.#") + " · Xếp loại: " + kq.XepLoai;
+                nx.HocVien = g.MaHV + " - " + g.HocVien.HoTen + " (lớp " + g.MaLop + ")";
+                nx.KetQua = "Điểm tổng kết: " + kq.DiemTongKet.ToString("0.#") + "   |   Xếp loại: " + kq.XepLoai;
                 nx.MaGVPhuTrach = g.LopHoc.MaGVPhuTrach;
                 nx.DiemManh = kq.NhanXetDiemManh;
                 nx.DiemYeu = kq.NhanXetDiemYeu;

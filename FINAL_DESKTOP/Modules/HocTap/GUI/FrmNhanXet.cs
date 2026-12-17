@@ -68,6 +68,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
                 string maKhoa = "";
                 if (cboKhoaDeXuat.SelectedValue != null) maKhoa = cboKhoaDeXuat.SelectedValue.ToString();
                 bll.LuuNhanXet(nx.MaGhiDanh, txtDiemManh.Text, txtDiemYeu.Text, maKhoa);
+                GiaoDien.ThongBao("Lưu nhận xét thành công!");
                 DialogResult = DialogResult.OK;
             }
             catch (Exception ex)

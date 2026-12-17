@@ -63,7 +63,7 @@
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(117, 37);
             this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "HỌC TẬP";
+            this.lblTieuDe.Text = "Học tập";
             //
             // tabHocTap
             //
@@ -326,7 +326,7 @@
             this.btnNhanXet.Name = "btnNhanXet";
             this.btnNhanXet.Size = new System.Drawing.Size(200, 40);
             this.btnNhanXet.TabIndex = 5;
-            this.btnNhanXet.Text = "Nhận xét / Đề xuất khóa";
+            this.btnNhanXet.Text = "Nhận xét học viên";
             this.btnNhanXet.Click += new System.EventHandler(this.btnNhanXet_Click);
             //
             // btnMoKhoa
