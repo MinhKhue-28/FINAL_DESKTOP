@@ -36,13 +36,15 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             {
                 foreach (Control c in Controls)
                     c.Visible = (c == lblTieuDe);
-                GiaoDien.BaoLoi("Chỉ Nhân viên tư vấn và Quản lý được dùng chức năng Tuyển sinh.");
+                GiaoDien.BaoLoi("Bạn không có quyền sử dụng chức năng này.");
                 return;
             }
 
-            // Định dạng nút và lưới
+            // Định dạng tiêu đề, nút và lưới
+            GiaoDien.TieuDe(lblTieuDe);
+            lblTong.ForeColor = GiaoDien.ChuPhu;
             GiaoDien.Luoi(dgvKhach);
-            GiaoDien.NutPhu(btnTim);
+            GiaoDien.NutChinh(btnTim);
             GiaoDien.NutChinh(btnThem);
             GiaoDien.NutPhu(btnThongKe);
             GiaoDien.NutPhu(btnGoiY);
@@ -52,17 +54,17 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
 
             // Tạo cột cho lưới: tên thuộc tính trong DongKhach -> tiêu đề cột
             GiaoDien.ThemCot(dgvKhach, "MaKHTN", "Mã", 60);
-            GiaoDien.ThemCot(dgvKhach, "HoTen", "Họ tên", 170);
+            GiaoDien.ThemCot(dgvKhach, "HoTen", "Họ tên", 165);
             GiaoDien.ThemCot(dgvKhach, "SDT", "SĐT", 105);
-            GiaoDien.ThemCot(dgvKhach, "KhoaQuanTam", "Khóa quan tâm", 150);
-            GiaoDien.ThemCot(dgvKhach, "NgayGhiNhan", "Ngày ghi nhận", 115).DefaultCellStyle.Format = "dd/MM/yyyy";
+            GiaoDien.ThemCot(dgvKhach, "KhoaQuanTam", "Khóa quan tâm", 140);
+            GiaoDien.ThemCot(dgvKhach, "NgayGhiNhan", "Ngày ghi nhận", 135).DefaultCellStyle.Format = "dd/MM/yyyy";
             GiaoDien.ThemCot(dgvKhach, "NhanVien", "NV phụ trách", 150);
             GiaoDien.ThemCot(dgvKhach, "TrangThai", "Trạng thái", 105);
             GiaoDien.ThemCot(dgvKhach, "MaHV", "Mã HV", 90).AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
 
             // ComboBox lọc trạng thái
             dangTai = true;
-            cboTrangThai.Items.Add("(Tất cả)");
+            cboTrangThai.Items.Add("Tất cả trạng thái");
             cboTrangThai.Items.Add(TuyenSinhBLL.Moi);
             cboTrangThai.Items.Add(TuyenSinhBLL.DaTuVan);
             cboTrangThai.Items.Add(TuyenSinhBLL.TuChoi);
@@ -85,7 +87,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
                 dgvKhach.DataSource = ds;
 
                 if (ds.Count == 0) lblTong.Text = "Không tìm thấy khách hàng phù hợp.";
-                else lblTong.Text = ds.Count + " khách hàng";
+                else lblTong.Text = "Hiển thị " + ds.Count + " khách hàng";
 
                 // chọn lại khách vừa thêm / vừa sửa
                 foreach (DataGridViewRow dong in dgvKhach.Rows)

@@ -42,7 +42,7 @@
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(305, 37);
             this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "TƯ VẤN TUYỂN SINH";
+            this.lblTieuDe.Text = "Tư vấn tuyển sinh";
             //
             // lblTimKiem
             //

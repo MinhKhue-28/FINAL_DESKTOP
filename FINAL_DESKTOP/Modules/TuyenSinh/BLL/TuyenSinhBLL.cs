@@ -108,31 +108,31 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.BLL
 
             // B2. Kiểm tra dữ liệu nhập
             if (khach.HoTen == "")
-                throw new ArgumentException("Nhập họ tên khách hàng.");
+                throw new ArgumentException("Vui lòng nhập họ tên khách hàng.");
             if (!SDTHopLe(khach.SDT))
-                throw new ArgumentException("Số điện thoại gồm 10 chữ số và bắt đầu bằng 0.");
+                throw new ArgumentException("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.");
             if (khach.Email != null && !EmailHopLe(khach.Email))
                 throw new ArgumentException("Email không đúng định dạng.");
             if (khach.MaKhoa.Count == 0)
-                throw new ArgumentException("Chọn ít nhất một khóa học khách quan tâm.");
+                throw new ArgumentException("Vui lòng chọn ít nhất một khóa học quan tâm.");
             if (string.IsNullOrEmpty(khach.MaNVPhuTrach))
-                throw new ArgumentException("Chọn nhân viên phụ trách.");
+                throw new ArgumentException("Vui lòng chọn nhân viên phụ trách.");
             if (khach.TrangThai == TuChoi && khach.LyDoTuChoi == "")
-                throw new ArgumentException("Khách từ chối: nhập lý do từ chối.");
+                throw new ArgumentException("Vui lòng nhập lý do từ chối.");
 
             // B3. Luật trạng thái "Đã đăng ký": chỉ có được qua nút Chuyển học viên (vì phải lập hồ sơ)
             if (string.IsNullOrEmpty(khach.MaKHTN))
             {
                 if (khach.TrangThai == DaDangKy)
-                    throw new ArgumentException("Khách mới chưa thể ở trạng thái Đã đăng ký. Dùng nút Chuyển học viên.");
+                    throw new ArgumentException("Khách hàng mới không thể chọn trạng thái Đã đăng ký.");
                 return dal.ThemKhach(khach);
             }
 
             KhachDTO cu = LayKhach(khach.MaKHTN);
             if (cu.MaHV != null && khach.TrangThai != DaDangKy)
-                throw new ArgumentException("Khách đã thành học viên " + cu.MaHV + ", không đổi trạng thái được.");
+                throw new ArgumentException("Khách hàng đã là học viên " + cu.MaHV + ", không thể đổi trạng thái.");
             if (cu.MaHV == null && khach.TrangThai == DaDangKy)
-                throw new ArgumentException("Muốn chuyển sang Đã đăng ký, dùng nút Chuyển học viên để lập hồ sơ.");
+                throw new ArgumentException("Vui lòng dùng chức năng Chuyển học viên để chuyển sang Đã đăng ký.");
             dal.SuaKhach(khach);
             return khach.MaKHTN;
         }
@@ -154,10 +154,10 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.BLL
         private void KiemTraKhachTruocKhiChuyen(string maKHTN)
         {
             if (maNV == null)
-                throw new ArgumentException("Chỉ nhân viên mới lập được hồ sơ học viên.");
+                throw new ArgumentException("Bạn không có quyền lập hồ sơ học viên.");
             KhachDTO khach = LayKhach(maKHTN);
             if (khach.MaHV != null)
-                throw new ArgumentException("Khách đã được liên kết với hồ sơ học viên " + khach.MaHV + ".");
+                throw new ArgumentException("Khách hàng đã có hồ sơ học viên " + khach.MaHV + ".");
         }
 
         // Cách 1: tạo hồ sơ học viên mới. Trả về mã học viên mới.
@@ -178,17 +178,17 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.BLL
 
             // Kiểm tra (giống ràng buộc CHECK của bảng HocVien)
             if (hv.HoTen == "")
-                throw new ArgumentException("Nhập họ tên học viên.");
+                throw new ArgumentException("Vui lòng nhập họ tên học viên.");
             if (!SDTHopLe(hv.SDT))
-                throw new ArgumentException("Số điện thoại học viên gồm 10 chữ số, bắt đầu bằng 0.");
+                throw new ArgumentException("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.");
             if (!EmailHopLe(hv.Email))
-                throw new ArgumentException("Hồ sơ học viên bắt buộc có email hợp lệ.");
+                throw new ArgumentException("Email không đúng định dạng.");
             if (hv.NgaySinh.Date >= DateTime.Today)
-                throw new ArgumentException("Ngày sinh phải trước ngày hôm nay.");
+                throw new ArgumentException("Ngày sinh phải nhỏ hơn ngày hiện tại.");
             if (DuoiMuoiTam(hv.NgaySinh))
             {
                 if (hv.TenPH == null || hv.SDTPH == null || !SDTHopLe(hv.SDTPH) || hv.QuanHePH == null)
-                    throw new ArgumentException("Học viên dưới 18 tuổi: nhập đủ tên, SĐT (10 số) và quan hệ của phụ huynh.");
+                    throw new ArgumentException("Dưới 18 tuổi bắt buộc đủ thông tin phụ huynh.");
             }
             hv.NgaySinh = hv.NgaySinh.Date;
 
@@ -200,7 +200,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.BLL
         {
             KiemTraKhachTruocKhiChuyen(maKHTN);
             if (dal.HoSoDaGanKhach(maHV))
-                throw new ArgumentException("Hồ sơ " + maHV + " đã gắn với một khách hàng tiềm năng khác.");
+                throw new ArgumentException("Hồ sơ học viên " + maHV + " đã gắn với khách hàng khác.");
             dal.LienKetHocVien(maKHTN, maHV);
         }
 
@@ -229,9 +229,9 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.BLL
         public ThongKeTuyenSinh ThongKe(DateTime tuNgay, DateTime denNgay)
         {
             if (!XemDuocThongKe())
-                throw new ArgumentException("Chỉ Quản lý được xem thống kê chuyển đổi.");
+                throw new ArgumentException("Bạn không có quyền xem báo cáo này.");
             if (tuNgay.Date > denNgay.Date)
-                throw new ArgumentException("Từ ngày phải trước hoặc bằng Đến ngày.");
+                throw new ArgumentException("Từ ngày không được lớn hơn Đến ngày.");
 
             // B1. Lọc khách có ngày ghi nhận trong khoảng [tuNgay, denNgay]
             List<DongKhach> dsKhach = new List<DongKhach>();

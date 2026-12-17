@@ -4,20 +4,26 @@ using System.Windows.Forms;
 
 namespace FINAL_DESKTOP.Common
 {
-    // Màu, nút, lưới và hộp thông báo dùng chung (theo tab "Thống nhất" trong Docs nhóm).
-    // Gọi một dòng GiaoDien.NutChinh(btnLuu) thay vì chỉnh tay từng thuộc tính trên Designer.
+    // Màu, nút, lưới và hộp thông báo dùng chung.
+    // Lấy theo tab "Thống nhất" trong Docs nhóm và màn hình Học viên, FrmMain đã code.
     internal static class GiaoDien
     {
-        public static readonly Color XanhDam = Color.FromArgb(33, 62, 115);      // #213e73 - màu chủ đạo
-        public static readonly Color XanhHover = Color.FromArgb(49, 87, 143);
-        public static readonly Color XanhNhat = Color.FromArgb(234, 240, 255);
-        public static readonly Color Nen = Color.FromArgb(242, 246, 253);
-        public static readonly Color Vien = Color.FromArgb(212, 222, 239);
-        public static readonly Color ChuDam = Color.FromArgb(23, 47, 86);
-        public static readonly Color Loi = Color.FromArgb(166, 38, 60);
-        public static readonly Color NenCanhBao = Color.FromArgb(253, 236, 238);
+        public static readonly Color XanhDam = Color.FromArgb(33, 62, 115);        // #213e73 màu chính
+        public static readonly Color XanhHover = Color.FromArgb(49, 87, 143);      // #31578f
+        public static readonly Color XanhNhat = Color.FromArgb(234, 240, 255);     // #eaf0ff
+        public static readonly Color ChuNutPhu = Color.FromArgb(35, 72, 172);      // #2348ac
+        public static readonly Color VienNutPhu = Color.FromArgb(197, 212, 243);   // #c5d4f3
+        public static readonly Color HoverNutPhu = Color.FromArgb(219, 229, 252);  // #dbe5fc
+        public static readonly Color ChuDam = Color.FromArgb(23, 41, 83);          // #172953 chữ thường
+        public static readonly Color ChuPhu = Color.FromArgb(90, 108, 138);        // #5a6c8a chữ phụ, dòng tổng
+        public static readonly Color KeLuoi = Color.FromArgb(221, 229, 241);       // #dde5f1
+        public static readonly Color DongChon = Color.FromArgb(227, 236, 252);     // #e3ecfc
+        public static readonly Color DongXenKe = Color.FromArgb(248, 250, 253);    // #f8fafd
+        public static readonly Color Nen = Color.FromArgb(242, 246, 253);          // #f2f6fd ô được nhập
+        public static readonly Color Loi = Color.FromArgb(176, 39, 55);            // #b02737 chữ báo lỗi
+        public static readonly Color NenCanhBao = Color.FromArgb(252, 236, 238);   // #fcecee
 
-        // Nút chính: nền xanh đậm, chữ trắng (Lưu, Thêm...)
+        // Nút chính: nền xanh đậm, chữ trắng (Lưu, Thêm, Tìm...)
         public static void NutChinh(Button nut)
         {
             nut.FlatStyle = FlatStyle.Flat;
@@ -29,36 +35,48 @@ namespace FINAL_DESKTOP.Common
             nut.Cursor = Cursors.Hand;
         }
 
-        // Nút phụ: nền trắng, viền xanh (Hủy, Tìm...)
+        // Nút phụ: nền xanh nhạt, chữ xanh (Cập nhật, Hủy, Đóng...)
         public static void NutPhu(Button nut)
         {
             nut.FlatStyle = FlatStyle.Flat;
-            nut.FlatAppearance.BorderColor = XanhDam;
-            nut.FlatAppearance.MouseOverBackColor = XanhNhat;
-            nut.BackColor = Color.White;
-            nut.ForeColor = XanhDam;
-            nut.Font = new Font("Segoe UI", 10F);
+            nut.FlatAppearance.BorderColor = VienNutPhu;
+            nut.FlatAppearance.MouseOverBackColor = HoverNutPhu;
+            nut.BackColor = XanhNhat;
+            nut.ForeColor = ChuNutPhu;
+            nut.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             nut.Cursor = Cursors.Hand;
         }
 
-        // Kiểu chung cho DataGridView: tiêu đề xanh đậm, không cho người dùng thêm / xóa dòng
+        // Tiêu đề màn hình: Segoe UI 15 đậm, xanh đậm
+        public static void TieuDe(Label lbl)
+        {
+            lbl.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            lbl.ForeColor = XanhDam;
+        }
+
+        // Kiểu chung cho DataGridView: tiêu đề xanh đậm, chỉ kẻ ngang, dòng xen kẽ
         public static void Luoi(DataGridView luoi)
         {
             luoi.BackgroundColor = Color.White;
             luoi.BorderStyle = BorderStyle.FixedSingle;
-            luoi.GridColor = Vien;
+            luoi.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            luoi.GridColor = KeLuoi;
             luoi.EnableHeadersVisualStyles = false;
             luoi.ColumnHeadersDefaultCellStyle.BackColor = XanhDam;
             luoi.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            luoi.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            luoi.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             luoi.ColumnHeadersDefaultCellStyle.SelectionBackColor = XanhDam;
+            luoi.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
+            luoi.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             luoi.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            luoi.ColumnHeadersHeight = 34;
-            luoi.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+            luoi.ColumnHeadersHeight = 40;
+            luoi.DefaultCellStyle.Font = new Font("Segoe UI", 10F);
             luoi.DefaultCellStyle.ForeColor = ChuDam;
-            luoi.DefaultCellStyle.SelectionBackColor = XanhNhat;
+            luoi.DefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
+            luoi.DefaultCellStyle.SelectionBackColor = DongChon;
             luoi.DefaultCellStyle.SelectionForeColor = ChuDam;
-            luoi.RowTemplate.Height = 30;
+            luoi.AlternatingRowsDefaultCellStyle.BackColor = DongXenKe;
+            luoi.RowTemplate.Height = 36;
             luoi.RowHeadersVisible = false;
             luoi.AllowUserToAddRows = false;
             luoi.AllowUserToDeleteRows = false;
@@ -88,13 +106,18 @@ namespace FINAL_DESKTOP.Common
 
         // Hiện lỗi bắt được trong try-catch:
         // - ArgumentException do BLL ném ra (vi phạm luật) -> hiện đúng câu BLL viết
-        // - lỗi khác (mất kết nối SQL Server...) -> báo lỗi CSDL
+        // - lỗi khác (mất kết nối SQL Server...) -> báo lỗi kết nối, chi tiết ghi ra cửa sổ Output
         public static void BaoLoi(Exception ex)
         {
             if (ex is ArgumentException)
+            {
                 BaoLoi(ex.Message);
+            }
             else
-                BaoLoi("Không làm việc được với cơ sở dữ liệu.\n" + ex.GetBaseException().Message);
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                BaoLoi("Không thể kết nối cơ sở dữ liệu. Vui lòng thử lại.");
+            }
         }
 
         public static void ThongBao(string noiDung)

@@ -32,7 +32,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             GiaoDien.NutPhu(btnHuy);
 
             // Điền sẵn thông tin từ khách hàng tiềm năng
-            lblKhach.Text = "Khách " + khach.MaKHTN + " · Khóa quan tâm: " + khach.KhoaQuanTam;
+            lblKhach.Text = "Khách hàng: " + khach.MaKHTN + " - " + khach.HoTen + " (quan tâm " + khach.KhoaQuanTam + ")";
             txtHoTen.Text = khach.HoTen;
             txtSDT.Text = khach.SDT;
             txtEmail.Text = khach.Email;
@@ -50,7 +50,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             }
             if (hoSoCu != null)
             {
-                chkLienKet.Text = "Đã có hồ sơ " + hoSoCu.Ma + " - " + hoSoCu.Ten + " cùng SĐT. Liên kết hồ sơ này";
+                chkLienKet.Text = "Dùng hồ sơ đã có cùng SĐT: " + hoSoCu.Ma + " - " + hoSoCu.Ten;
                 chkLienKet.Visible = true;
                 chkLienKet.Checked = true;
             }
@@ -81,12 +81,11 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
         {
             try
             {
-                string maHV;
                 if (chkLienKet.Checked)
                 {
                     // Cách 2: liên kết hồ sơ đã có
                     bll.LienKetHocVien(khach.MaKHTN, hoSoCu.Ma);
-                    maHV = hoSoCu.Ma;
+                    GiaoDien.ThongBao("Liên kết hồ sơ học viên " + hoSoCu.Ma + " thành công!");
                 }
                 else
                 {
@@ -107,11 +106,9 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
                         hv.SDTPH = txtSDTPH.Text;
                         hv.QuanHePH = txtQuanHePH.Text;
                     }
-                    maHV = bll.TaoHocVienMoi(khach.MaKHTN, hv);
+                    string maHV = bll.TaoHocVienMoi(khach.MaKHTN, hv);
+                    GiaoDien.ThongBao("Tạo hồ sơ học viên " + maHV + " thành công!");
                 }
-
-                GiaoDien.ThongBao("Đã chuyển khách " + khach.HoTen + " thành học viên " + maHV
-                    + ".\nTrạng thái tư vấn: Đã đăng ký.");
                 DialogResult = DialogResult.OK;
             }
             catch (Exception ex)

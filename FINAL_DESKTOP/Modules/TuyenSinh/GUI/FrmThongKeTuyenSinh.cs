@@ -51,9 +51,9 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             try
             {
                 ThongKeTuyenSinh tk = bll.ThongKe(dtpTu.Value, dtpDen.Value);
-                lblTongQuan.Text = "Tổng " + tk.Tong + " khách  ·  Mới " + tk.Moi
-                    + "  ·  Đã tư vấn " + tk.DaTuVan + "  ·  Đã đăng ký " + tk.DaDangKy
-                    + "  ·  Từ chối " + tk.TuChoi + "  ·  Tỷ lệ chuyển đổi " + tk.TyLe;
+                lblTongQuan.Text = "Tổng: " + tk.Tong + " khách   |   Mới: " + tk.Moi
+                    + "   |   Đã tư vấn: " + tk.DaTuVan + "   |   Đã đăng ký: " + tk.DaDangKy
+                    + "   |   Từ chối: " + tk.TuChoi + "   |   Tỷ lệ chuyển đổi: " + tk.TyLe;
                 dgvNhanVien.DataSource = tk.TheoNhanVien;
                 dgvKhoa.DataSource = tk.TheoKhoa;
             }
