@@ -17,402 +17,716 @@
 
         private void InitializeComponent()
         {
-            this.lblTieuDe = new System.Windows.Forms.Label();
             this.tabHocTap = new System.Windows.Forms.TabControl();
             this.tpDiemDanh = new System.Windows.Forms.TabPage();
+            this.grpBuoiHoc = new System.Windows.Forms.GroupBox();
             this.lblLopDD = new System.Windows.Forms.Label();
             this.cboLopDD = new System.Windows.Forms.ComboBox();
             this.lblBuoi = new System.Windows.Forms.Label();
             this.cboBuoi = new System.Windows.Forms.ComboBox();
-            this.lblThongTinBuoi = new System.Windows.Forms.Label();
-            this.dgvDiemDanh = new System.Windows.Forms.DataGridView();
-            this.lblTongDD = new System.Windows.Forms.Label();
-            this.btnTatCaCoMat = new System.Windows.Forms.Button();
+            this.lblPhong = new System.Windows.Forms.Label();
+            this.txtPhong = new System.Windows.Forms.TextBox();
+            this.lblGiaoVien = new System.Windows.Forms.Label();
+            this.txtGiaoVien = new System.Windows.Forms.TextBox();
+            this.lblTrangThaiDD = new System.Windows.Forms.Label();
+            this.txtTrangThaiDD = new System.Windows.Forms.TextBox();
+            this.lblSiSo = new System.Windows.Forms.Label();
+            this.txtSiSo = new System.Windows.Forms.TextBox();
+            this.lblCoMat = new System.Windows.Forms.Label();
+            this.txtCoMat = new System.Windows.Forms.TextBox();
+            this.lblDiTre = new System.Windows.Forms.Label();
+            this.txtDiTre = new System.Windows.Forms.TextBox();
+            this.lblVang = new System.Windows.Forms.Label();
+            this.txtVang = new System.Windows.Forms.TextBox();
             this.btnLuuDiemDanh = new System.Windows.Forms.Button();
+            this.btnTatCaCoMat = new System.Windows.Forms.Button();
+            this.dgvDiemDanh = new System.Windows.Forms.DataGridView();
             this.tpChuyenCan = new System.Windows.Forms.TabPage();
+            this.grpChuyenCan = new System.Windows.Forms.GroupBox();
             this.lblLopCC = new System.Windows.Forms.Label();
             this.cboLopCC = new System.Windows.Forms.ComboBox();
-            this.lblQuyTacCC = new System.Windows.Forms.Label();
+            this.lblSoHV = new System.Windows.Forms.Label();
+            this.txtSoHV = new System.Windows.Forms.TextBox();
+            this.lblSoCanhBao = new System.Windows.Forms.Label();
+            this.txtSoCanhBao = new System.Windows.Forms.TextBox();
             this.dgvChuyenCan = new System.Windows.Forms.DataGridView();
-            this.lblTongCC = new System.Windows.Forms.Label();
             this.tpKetQua = new System.Windows.Forms.TabPage();
+            this.grpBangDiem = new System.Windows.Forms.GroupBox();
             this.lblLopKQ = new System.Windows.Forms.Label();
             this.cboLopKQ = new System.Windows.Forms.ComboBox();
             this.lblTrangThaiBD = new System.Windows.Forms.Label();
-            this.dgvDiem = new System.Windows.Forms.DataGridView();
-            this.lblHuongDanKQ = new System.Windows.Forms.Label();
-            this.btnNhanXet = new System.Windows.Forms.Button();
-            this.btnMoKhoa = new System.Windows.Forms.Button();
-            this.btnChotBangDiem = new System.Windows.Forms.Button();
+            this.txtTrangThaiBD = new System.Windows.Forms.TextBox();
             this.btnLuuDiem = new System.Windows.Forms.Button();
+            this.btnChotBangDiem = new System.Windows.Forms.Button();
+            this.btnMoKhoa = new System.Windows.Forms.Button();
+            this.dgvDiem = new System.Windows.Forms.DataGridView();
+            this.grpNhanXet = new System.Windows.Forms.GroupBox();
+            this.lblHocVienNX = new System.Windows.Forms.Label();
+            this.txtHocVienNX = new System.Windows.Forms.TextBox();
+            this.lblKetQuaNX = new System.Windows.Forms.Label();
+            this.txtKetQuaNX = new System.Windows.Forms.TextBox();
+            this.lblDiemManh = new System.Windows.Forms.Label();
+            this.txtDiemManh = new System.Windows.Forms.TextBox();
+            this.lblDiemYeu = new System.Windows.Forms.Label();
+            this.txtDiemYeu = new System.Windows.Forms.TextBox();
+            this.lblKhoaDeXuat = new System.Windows.Forms.Label();
+            this.cboKhoaDeXuat = new System.Windows.Forms.ComboBox();
+            this.btnLuuNhanXet = new System.Windows.Forms.Button();
             this.tabHocTap.SuspendLayout();
             this.tpDiemDanh.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDiemDanh)).BeginInit();
+            this.grpBuoiHoc.SuspendLayout();
             this.tpChuyenCan.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvChuyenCan)).BeginInit();
+            this.grpChuyenCan.SuspendLayout();
             this.tpKetQua.SuspendLayout();
+            this.grpBangDiem.SuspendLayout();
+            this.grpNhanXet.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDiemDanh)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvChuyenCan)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiem)).BeginInit();
             this.SuspendLayout();
-            //
-            // lblTieuDe
-            //
-            this.lblTieuDe.AutoSize = true;
-            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
-            this.lblTieuDe.Location = new System.Drawing.Point(16, 10);
-            this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.Size = new System.Drawing.Size(117, 37);
-            this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "Học tập";
-            //
+            // 
             // tabHocTap
-            //
-            this.tabHocTap.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
+            // 
             this.tabHocTap.Controls.Add(this.tpDiemDanh);
             this.tabHocTap.Controls.Add(this.tpChuyenCan);
             this.tabHocTap.Controls.Add(this.tpKetQua);
-            this.tabHocTap.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.tabHocTap.Location = new System.Drawing.Point(16, 54);
-            this.tabHocTap.Name = "tabHocTap";
-            this.tabHocTap.Padding = new System.Drawing.Point(14, 5);
+            this.tabHocTap.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tabHocTap.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tabHocTap.Location = new System.Drawing.Point(0, 0);
             this.tabHocTap.SelectedIndex = 0;
-            this.tabHocTap.Size = new System.Drawing.Size(968, 560);
-            this.tabHocTap.TabIndex = 1;
+            this.tabHocTap.Size = new System.Drawing.Size(1060, 720);
             this.tabHocTap.SelectedIndexChanged += new System.EventHandler(this.tabHocTap_SelectedIndexChanged);
-            //
+            this.tabHocTap.Name = "tabHocTap";
+            // 
             // tpDiemDanh
-            //
-            this.tpDiemDanh.BackColor = System.Drawing.Color.White;
-            this.tpDiemDanh.Controls.Add(this.lblLopDD);
-            this.tpDiemDanh.Controls.Add(this.cboLopDD);
-            this.tpDiemDanh.Controls.Add(this.lblBuoi);
-            this.tpDiemDanh.Controls.Add(this.cboBuoi);
-            this.tpDiemDanh.Controls.Add(this.lblThongTinBuoi);
-            this.tpDiemDanh.Controls.Add(this.dgvDiemDanh);
-            this.tpDiemDanh.Controls.Add(this.lblTongDD);
-            this.tpDiemDanh.Controls.Add(this.btnTatCaCoMat);
+            // 
+            this.tpDiemDanh.Controls.Add(this.grpBuoiHoc);
             this.tpDiemDanh.Controls.Add(this.btnLuuDiemDanh);
-            this.tpDiemDanh.Location = new System.Drawing.Point(4, 35);
-            this.tpDiemDanh.Name = "tpDiemDanh";
+            this.tpDiemDanh.Controls.Add(this.btnTatCaCoMat);
+            this.tpDiemDanh.Controls.Add(this.dgvDiemDanh);
+            this.tpDiemDanh.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tpDiemDanh.Location = new System.Drawing.Point(4, 26);
             this.tpDiemDanh.Padding = new System.Windows.Forms.Padding(3);
-            this.tpDiemDanh.Size = new System.Drawing.Size(960, 521);
-            this.tpDiemDanh.TabIndex = 0;
+            this.tpDiemDanh.Size = new System.Drawing.Size(1052, 690);
             this.tpDiemDanh.Text = "Điểm danh";
-            //
+            this.tpDiemDanh.UseVisualStyleBackColor = true;
+            this.tpDiemDanh.Name = "tpDiemDanh";
+            // 
+            // grpBuoiHoc
+            // 
+            this.grpBuoiHoc.Controls.Add(this.lblLopDD);
+            this.grpBuoiHoc.Controls.Add(this.cboLopDD);
+            this.grpBuoiHoc.Controls.Add(this.lblBuoi);
+            this.grpBuoiHoc.Controls.Add(this.cboBuoi);
+            this.grpBuoiHoc.Controls.Add(this.lblPhong);
+            this.grpBuoiHoc.Controls.Add(this.txtPhong);
+            this.grpBuoiHoc.Controls.Add(this.lblGiaoVien);
+            this.grpBuoiHoc.Controls.Add(this.txtGiaoVien);
+            this.grpBuoiHoc.Controls.Add(this.lblTrangThaiDD);
+            this.grpBuoiHoc.Controls.Add(this.txtTrangThaiDD);
+            this.grpBuoiHoc.Controls.Add(this.lblSiSo);
+            this.grpBuoiHoc.Controls.Add(this.txtSiSo);
+            this.grpBuoiHoc.Controls.Add(this.lblCoMat);
+            this.grpBuoiHoc.Controls.Add(this.txtCoMat);
+            this.grpBuoiHoc.Controls.Add(this.lblDiTre);
+            this.grpBuoiHoc.Controls.Add(this.txtDiTre);
+            this.grpBuoiHoc.Controls.Add(this.lblVang);
+            this.grpBuoiHoc.Controls.Add(this.txtVang);
+            this.grpBuoiHoc.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpBuoiHoc.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpBuoiHoc.ForeColor = System.Drawing.Color.Black;
+            this.grpBuoiHoc.Location = new System.Drawing.Point(6, 6);
+            this.grpBuoiHoc.Size = new System.Drawing.Size(1040, 130);
+            this.grpBuoiHoc.TabStop = false;
+            this.grpBuoiHoc.Text = "Thông tin buổi học";
+            this.grpBuoiHoc.Name = "grpBuoiHoc";
+            // 
             // lblLopDD
-            //
+            // 
             this.lblLopDD.AutoSize = true;
-            this.lblLopDD.Location = new System.Drawing.Point(12, 17);
+            this.lblLopDD.Location = new System.Drawing.Point(12, 31);
+            this.lblLopDD.Text = "Lớp:";
             this.lblLopDD.Name = "lblLopDD";
-            this.lblLopDD.Size = new System.Drawing.Size(32, 23);
-            this.lblLopDD.TabIndex = 0;
-            this.lblLopDD.Text = "Lớp";
-            //
+            // 
             // cboLopDD
-            //
+            // 
             this.cboLopDD.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboLopDD.Location = new System.Drawing.Point(56, 13);
-            this.cboLopDD.Name = "cboLopDD";
-            this.cboLopDD.Size = new System.Drawing.Size(330, 31);
-            this.cboLopDD.TabIndex = 1;
+            this.cboLopDD.FormattingEnabled = true;
+            this.cboLopDD.Location = new System.Drawing.Point(100, 28);
+            this.cboLopDD.Size = new System.Drawing.Size(330, 25);
             this.cboLopDD.SelectedIndexChanged += new System.EventHandler(this.cboLopDD_SelectedIndexChanged);
-            //
+            this.cboLopDD.Name = "cboLopDD";
+            // 
             // lblBuoi
-            //
+            // 
             this.lblBuoi.AutoSize = true;
-            this.lblBuoi.Location = new System.Drawing.Point(404, 17);
+            this.lblBuoi.Location = new System.Drawing.Point(455, 31);
+            this.lblBuoi.Text = "Buổi học:";
             this.lblBuoi.Name = "lblBuoi";
-            this.lblBuoi.Size = new System.Drawing.Size(42, 23);
-            this.lblBuoi.TabIndex = 2;
-            this.lblBuoi.Text = "Buổi";
-            //
+            // 
             // cboBuoi
-            //
+            // 
             this.cboBuoi.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboBuoi.Location = new System.Drawing.Point(456, 13);
-            this.cboBuoi.Name = "cboBuoi";
-            this.cboBuoi.Size = new System.Drawing.Size(490, 31);
-            this.cboBuoi.TabIndex = 3;
+            this.cboBuoi.FormattingEnabled = true;
+            this.cboBuoi.Location = new System.Drawing.Point(530, 28);
+            this.cboBuoi.Size = new System.Drawing.Size(495, 25);
             this.cboBuoi.SelectedIndexChanged += new System.EventHandler(this.cboBuoi_SelectedIndexChanged);
-            //
-            // lblThongTinBuoi
-            //
-            this.lblThongTinBuoi.AutoSize = true;
-            this.lblThongTinBuoi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(47)))), ((int)(((byte)(86)))));
-            this.lblThongTinBuoi.Location = new System.Drawing.Point(12, 54);
-            this.lblThongTinBuoi.Name = "lblThongTinBuoi";
-            this.lblThongTinBuoi.Size = new System.Drawing.Size(0, 23);
-            this.lblThongTinBuoi.TabIndex = 4;
-            //
-            // dgvDiemDanh
-            //
-            this.dgvDiemDanh.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvDiemDanh.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
-            this.dgvDiemDanh.Location = new System.Drawing.Point(12, 84);
-            this.dgvDiemDanh.Name = "dgvDiemDanh";
-            this.dgvDiemDanh.Size = new System.Drawing.Size(934, 374);
-            this.dgvDiemDanh.TabIndex = 5;
-            this.dgvDiemDanh.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvDiemDanh_CurrentCellDirtyStateChanged);
-            this.dgvDiemDanh.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiemDanh_CellValueChanged);
-            //
-            // lblTongDD
-            //
-            this.lblTongDD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblTongDD.AutoSize = true;
-            this.lblTongDD.Location = new System.Drawing.Point(12, 476);
-            this.lblTongDD.Name = "lblTongDD";
-            this.lblTongDD.Size = new System.Drawing.Size(0, 23);
-            this.lblTongDD.TabIndex = 6;
-            //
-            // btnTatCaCoMat
-            //
-            this.btnTatCaCoMat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnTatCaCoMat.Location = new System.Drawing.Point(666, 468);
-            this.btnTatCaCoMat.Name = "btnTatCaCoMat";
-            this.btnTatCaCoMat.Size = new System.Drawing.Size(150, 40);
-            this.btnTatCaCoMat.TabIndex = 7;
-            this.btnTatCaCoMat.Text = "Tất cả có mặt";
-            this.btnTatCaCoMat.Click += new System.EventHandler(this.btnTatCaCoMat_Click);
-            //
+            this.cboBuoi.Name = "cboBuoi";
+            // 
+            // lblPhong
+            // 
+            this.lblPhong.AutoSize = true;
+            this.lblPhong.Location = new System.Drawing.Point(12, 65);
+            this.lblPhong.Text = "Phòng:";
+            this.lblPhong.Name = "lblPhong";
+            // 
+            // txtPhong
+            // 
+            this.txtPhong.Location = new System.Drawing.Point(100, 62);
+            this.txtPhong.ReadOnly = true;
+            this.txtPhong.Size = new System.Drawing.Size(150, 25);
+            this.txtPhong.Name = "txtPhong";
+            // 
+            // lblGiaoVien
+            // 
+            this.lblGiaoVien.AutoSize = true;
+            this.lblGiaoVien.Location = new System.Drawing.Point(270, 65);
+            this.lblGiaoVien.Text = "Giáo viên:";
+            this.lblGiaoVien.Name = "lblGiaoVien";
+            // 
+            // txtGiaoVien
+            // 
+            this.txtGiaoVien.Location = new System.Drawing.Point(345, 62);
+            this.txtGiaoVien.ReadOnly = true;
+            this.txtGiaoVien.Size = new System.Drawing.Size(200, 25);
+            this.txtGiaoVien.Name = "txtGiaoVien";
+            // 
+            // lblTrangThaiDD
+            // 
+            this.lblTrangThaiDD.AutoSize = true;
+            this.lblTrangThaiDD.Location = new System.Drawing.Point(565, 65);
+            this.lblTrangThaiDD.Text = "Trạng thái:";
+            this.lblTrangThaiDD.Name = "lblTrangThaiDD";
+            // 
+            // txtTrangThaiDD
+            // 
+            this.txtTrangThaiDD.Location = new System.Drawing.Point(645, 62);
+            this.txtTrangThaiDD.ReadOnly = true;
+            this.txtTrangThaiDD.Size = new System.Drawing.Size(380, 25);
+            this.txtTrangThaiDD.Name = "txtTrangThaiDD";
+            // 
+            // lblSiSo
+            // 
+            this.lblSiSo.AutoSize = true;
+            this.lblSiSo.Location = new System.Drawing.Point(12, 99);
+            this.lblSiSo.Text = "Sĩ số:";
+            this.lblSiSo.Name = "lblSiSo";
+            // 
+            // txtSiSo
+            // 
+            this.txtSiSo.Location = new System.Drawing.Point(100, 96);
+            this.txtSiSo.ReadOnly = true;
+            this.txtSiSo.Size = new System.Drawing.Size(60, 25);
+            this.txtSiSo.Name = "txtSiSo";
+            // 
+            // lblCoMat
+            // 
+            this.lblCoMat.AutoSize = true;
+            this.lblCoMat.Location = new System.Drawing.Point(185, 99);
+            this.lblCoMat.Text = "Có mặt:";
+            this.lblCoMat.Name = "lblCoMat";
+            // 
+            // txtCoMat
+            // 
+            this.txtCoMat.Location = new System.Drawing.Point(245, 96);
+            this.txtCoMat.ReadOnly = true;
+            this.txtCoMat.Size = new System.Drawing.Size(60, 25);
+            this.txtCoMat.Name = "txtCoMat";
+            // 
+            // lblDiTre
+            // 
+            this.lblDiTre.AutoSize = true;
+            this.lblDiTre.Location = new System.Drawing.Point(330, 99);
+            this.lblDiTre.Text = "Đi trễ:";
+            this.lblDiTre.Name = "lblDiTre";
+            // 
+            // txtDiTre
+            // 
+            this.txtDiTre.Location = new System.Drawing.Point(385, 96);
+            this.txtDiTre.ReadOnly = true;
+            this.txtDiTre.Size = new System.Drawing.Size(60, 25);
+            this.txtDiTre.Name = "txtDiTre";
+            // 
+            // lblVang
+            // 
+            this.lblVang.AutoSize = true;
+            this.lblVang.Location = new System.Drawing.Point(470, 99);
+            this.lblVang.Text = "Vắng:";
+            this.lblVang.Name = "lblVang";
+            // 
+            // txtVang
+            // 
+            this.txtVang.Location = new System.Drawing.Point(520, 96);
+            this.txtVang.ReadOnly = true;
+            this.txtVang.Size = new System.Drawing.Size(60, 25);
+            this.txtVang.Name = "txtVang";
+            // 
             // btnLuuDiemDanh
-            //
-            this.btnLuuDiemDanh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLuuDiemDanh.Location = new System.Drawing.Point(826, 468);
-            this.btnLuuDiemDanh.Name = "btnLuuDiemDanh";
-            this.btnLuuDiemDanh.Size = new System.Drawing.Size(120, 40);
-            this.btnLuuDiemDanh.TabIndex = 8;
+            // 
+            this.btnLuuDiemDanh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.btnLuuDiemDanh.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLuuDiemDanh.ForeColor = System.Drawing.Color.White;
+            this.btnLuuDiemDanh.Location = new System.Drawing.Point(6, 144);
+            this.btnLuuDiemDanh.Size = new System.Drawing.Size(104, 34);
             this.btnLuuDiemDanh.Text = "Lưu";
+            this.btnLuuDiemDanh.UseVisualStyleBackColor = false;
             this.btnLuuDiemDanh.Click += new System.EventHandler(this.btnLuuDiemDanh_Click);
-            //
+            this.btnLuuDiemDanh.Name = "btnLuuDiemDanh";
+            // 
+            // btnTatCaCoMat
+            // 
+            this.btnTatCaCoMat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.btnTatCaCoMat.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTatCaCoMat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.btnTatCaCoMat.Location = new System.Drawing.Point(116, 144);
+            this.btnTatCaCoMat.Size = new System.Drawing.Size(140, 34);
+            this.btnTatCaCoMat.Text = "Tất cả có mặt";
+            this.btnTatCaCoMat.UseVisualStyleBackColor = false;
+            this.btnTatCaCoMat.Click += new System.EventHandler(this.btnTatCaCoMat_Click);
+            this.btnTatCaCoMat.Name = "btnTatCaCoMat";
+            // 
+            // dgvDiemDanh
+            // 
+            this.dgvDiemDanh.AllowUserToAddRows = false;
+            this.dgvDiemDanh.AllowUserToDeleteRows = false;
+            this.dgvDiemDanh.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvDiemDanh.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvDiemDanh.BackgroundColor = System.Drawing.Color.White;
+            this.dgvDiemDanh.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.dgvDiemDanh.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.dgvDiemDanh.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.dgvDiemDanh.ColumnHeadersDefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.dgvDiemDanh.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDiemDanh.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvDiemDanh.EnableHeadersVisualStyles = false;
+            this.dgvDiemDanh.Location = new System.Drawing.Point(6, 186);
+            this.dgvDiemDanh.MultiSelect = false;
+            this.dgvDiemDanh.RowHeadersVisible = false;
+            this.dgvDiemDanh.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvDiemDanh.Size = new System.Drawing.Size(1040, 498);
+            this.dgvDiemDanh.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiemDanh_CellValueChanged);
+            this.dgvDiemDanh.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvDiemDanh_CurrentCellDirtyStateChanged);
+            this.dgvDiemDanh.Name = "dgvDiemDanh";
+            // 
             // tpChuyenCan
-            //
-            this.tpChuyenCan.BackColor = System.Drawing.Color.White;
-            this.tpChuyenCan.Controls.Add(this.lblLopCC);
-            this.tpChuyenCan.Controls.Add(this.cboLopCC);
-            this.tpChuyenCan.Controls.Add(this.lblQuyTacCC);
+            // 
+            this.tpChuyenCan.Controls.Add(this.grpChuyenCan);
             this.tpChuyenCan.Controls.Add(this.dgvChuyenCan);
-            this.tpChuyenCan.Controls.Add(this.lblTongCC);
-            this.tpChuyenCan.Location = new System.Drawing.Point(4, 35);
-            this.tpChuyenCan.Name = "tpChuyenCan";
+            this.tpChuyenCan.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tpChuyenCan.Location = new System.Drawing.Point(4, 26);
             this.tpChuyenCan.Padding = new System.Windows.Forms.Padding(3);
-            this.tpChuyenCan.Size = new System.Drawing.Size(960, 521);
-            this.tpChuyenCan.TabIndex = 1;
+            this.tpChuyenCan.Size = new System.Drawing.Size(1052, 690);
             this.tpChuyenCan.Text = "Theo dõi chuyên cần";
-            //
+            this.tpChuyenCan.UseVisualStyleBackColor = true;
+            this.tpChuyenCan.Name = "tpChuyenCan";
+            // 
+            // grpChuyenCan
+            // 
+            this.grpChuyenCan.Controls.Add(this.lblLopCC);
+            this.grpChuyenCan.Controls.Add(this.cboLopCC);
+            this.grpChuyenCan.Controls.Add(this.lblSoHV);
+            this.grpChuyenCan.Controls.Add(this.txtSoHV);
+            this.grpChuyenCan.Controls.Add(this.lblSoCanhBao);
+            this.grpChuyenCan.Controls.Add(this.txtSoCanhBao);
+            this.grpChuyenCan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpChuyenCan.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpChuyenCan.ForeColor = System.Drawing.Color.Black;
+            this.grpChuyenCan.Location = new System.Drawing.Point(6, 6);
+            this.grpChuyenCan.Size = new System.Drawing.Size(1040, 70);
+            this.grpChuyenCan.TabStop = false;
+            this.grpChuyenCan.Text = "Chuyên cần của lớp";
+            this.grpChuyenCan.Name = "grpChuyenCan";
+            // 
             // lblLopCC
-            //
+            // 
             this.lblLopCC.AutoSize = true;
-            this.lblLopCC.Location = new System.Drawing.Point(12, 17);
+            this.lblLopCC.Location = new System.Drawing.Point(12, 31);
+            this.lblLopCC.Text = "Lớp:";
             this.lblLopCC.Name = "lblLopCC";
-            this.lblLopCC.Size = new System.Drawing.Size(32, 23);
-            this.lblLopCC.TabIndex = 0;
-            this.lblLopCC.Text = "Lớp";
-            //
+            // 
             // cboLopCC
-            //
+            // 
             this.cboLopCC.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboLopCC.Location = new System.Drawing.Point(56, 13);
-            this.cboLopCC.Name = "cboLopCC";
-            this.cboLopCC.Size = new System.Drawing.Size(330, 31);
-            this.cboLopCC.TabIndex = 1;
+            this.cboLopCC.FormattingEnabled = true;
+            this.cboLopCC.Location = new System.Drawing.Point(100, 28);
+            this.cboLopCC.Size = new System.Drawing.Size(330, 25);
             this.cboLopCC.SelectedIndexChanged += new System.EventHandler(this.cboLopCC_SelectedIndexChanged);
-            //
-            // lblQuyTacCC
-            //
-            this.lblQuyTacCC.AutoSize = true;
-            this.lblQuyTacCC.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(38)))), ((int)(((byte)(60)))));
-            this.lblQuyTacCC.Location = new System.Drawing.Point(404, 17);
-            this.lblQuyTacCC.Name = "lblQuyTacCC";
-            this.lblQuyTacCC.Size = new System.Drawing.Size(446, 23);
-            this.lblQuyTacCC.TabIndex = 2;
-            this.lblQuyTacCC.Text = "Cảnh báo khi tỷ lệ dưới 80% hoặc vắng 3 buổi liên tiếp";
-            //
+            this.cboLopCC.Name = "cboLopCC";
+            // 
+            // lblSoHV
+            // 
+            this.lblSoHV.AutoSize = true;
+            this.lblSoHV.Location = new System.Drawing.Point(455, 31);
+            this.lblSoHV.Text = "Số học viên:";
+            this.lblSoHV.Name = "lblSoHV";
+            // 
+            // txtSoHV
+            // 
+            this.txtSoHV.Location = new System.Drawing.Point(545, 28);
+            this.txtSoHV.ReadOnly = true;
+            this.txtSoHV.Size = new System.Drawing.Size(60, 25);
+            this.txtSoHV.Name = "txtSoHV";
+            // 
+            // lblSoCanhBao
+            // 
+            this.lblSoCanhBao.AutoSize = true;
+            this.lblSoCanhBao.Location = new System.Drawing.Point(630, 31);
+            this.lblSoCanhBao.Text = "Cần cảnh báo:";
+            this.lblSoCanhBao.Name = "lblSoCanhBao";
+            // 
+            // txtSoCanhBao
+            // 
+            this.txtSoCanhBao.Location = new System.Drawing.Point(730, 28);
+            this.txtSoCanhBao.ReadOnly = true;
+            this.txtSoCanhBao.Size = new System.Drawing.Size(60, 25);
+            this.txtSoCanhBao.Name = "txtSoCanhBao";
+            // 
             // dgvChuyenCan
-            //
-            this.dgvChuyenCan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvChuyenCan.Location = new System.Drawing.Point(12, 56);
-            this.dgvChuyenCan.Name = "dgvChuyenCan";
+            // 
+            this.dgvChuyenCan.AllowUserToAddRows = false;
+            this.dgvChuyenCan.AllowUserToDeleteRows = false;
+            this.dgvChuyenCan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvChuyenCan.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvChuyenCan.BackgroundColor = System.Drawing.Color.White;
+            this.dgvChuyenCan.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.dgvChuyenCan.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.dgvChuyenCan.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.dgvChuyenCan.ColumnHeadersDefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.dgvChuyenCan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvChuyenCan.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvChuyenCan.EnableHeadersVisualStyles = false;
+            this.dgvChuyenCan.Location = new System.Drawing.Point(6, 84);
+            this.dgvChuyenCan.MultiSelect = false;
             this.dgvChuyenCan.ReadOnly = true;
-            this.dgvChuyenCan.Size = new System.Drawing.Size(934, 410);
-            this.dgvChuyenCan.TabIndex = 3;
-            //
-            // lblTongCC
-            //
-            this.lblTongCC.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblTongCC.AutoSize = true;
-            this.lblTongCC.Location = new System.Drawing.Point(12, 478);
-            this.lblTongCC.Name = "lblTongCC";
-            this.lblTongCC.Size = new System.Drawing.Size(0, 23);
-            this.lblTongCC.TabIndex = 4;
-            //
+            this.dgvChuyenCan.RowHeadersVisible = false;
+            this.dgvChuyenCan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvChuyenCan.Size = new System.Drawing.Size(1040, 600);
+            this.dgvChuyenCan.Name = "dgvChuyenCan";
+            // 
             // tpKetQua
-            //
-            this.tpKetQua.BackColor = System.Drawing.Color.White;
-            this.tpKetQua.Controls.Add(this.lblLopKQ);
-            this.tpKetQua.Controls.Add(this.cboLopKQ);
-            this.tpKetQua.Controls.Add(this.lblTrangThaiBD);
-            this.tpKetQua.Controls.Add(this.dgvDiem);
-            this.tpKetQua.Controls.Add(this.lblHuongDanKQ);
-            this.tpKetQua.Controls.Add(this.btnNhanXet);
-            this.tpKetQua.Controls.Add(this.btnMoKhoa);
-            this.tpKetQua.Controls.Add(this.btnChotBangDiem);
+            // 
+            this.tpKetQua.Controls.Add(this.grpBangDiem);
             this.tpKetQua.Controls.Add(this.btnLuuDiem);
-            this.tpKetQua.Location = new System.Drawing.Point(4, 35);
-            this.tpKetQua.Name = "tpKetQua";
+            this.tpKetQua.Controls.Add(this.btnChotBangDiem);
+            this.tpKetQua.Controls.Add(this.btnMoKhoa);
+            this.tpKetQua.Controls.Add(this.dgvDiem);
+            this.tpKetQua.Controls.Add(this.grpNhanXet);
+            this.tpKetQua.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tpKetQua.Location = new System.Drawing.Point(4, 26);
             this.tpKetQua.Padding = new System.Windows.Forms.Padding(3);
-            this.tpKetQua.Size = new System.Drawing.Size(960, 521);
-            this.tpKetQua.TabIndex = 2;
+            this.tpKetQua.Size = new System.Drawing.Size(1052, 690);
             this.tpKetQua.Text = "Kết quả học tập";
-            //
+            this.tpKetQua.UseVisualStyleBackColor = true;
+            this.tpKetQua.Name = "tpKetQua";
+            // 
+            // grpBangDiem
+            // 
+            this.grpBangDiem.Controls.Add(this.lblLopKQ);
+            this.grpBangDiem.Controls.Add(this.cboLopKQ);
+            this.grpBangDiem.Controls.Add(this.lblTrangThaiBD);
+            this.grpBangDiem.Controls.Add(this.txtTrangThaiBD);
+            this.grpBangDiem.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpBangDiem.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpBangDiem.ForeColor = System.Drawing.Color.Black;
+            this.grpBangDiem.Location = new System.Drawing.Point(6, 6);
+            this.grpBangDiem.Size = new System.Drawing.Size(1040, 70);
+            this.grpBangDiem.TabStop = false;
+            this.grpBangDiem.Text = "Bảng điểm";
+            this.grpBangDiem.Name = "grpBangDiem";
+            // 
             // lblLopKQ
-            //
+            // 
             this.lblLopKQ.AutoSize = true;
-            this.lblLopKQ.Location = new System.Drawing.Point(12, 17);
+            this.lblLopKQ.Location = new System.Drawing.Point(12, 31);
+            this.lblLopKQ.Text = "Lớp:";
             this.lblLopKQ.Name = "lblLopKQ";
-            this.lblLopKQ.Size = new System.Drawing.Size(32, 23);
-            this.lblLopKQ.TabIndex = 0;
-            this.lblLopKQ.Text = "Lớp";
-            //
+            // 
             // cboLopKQ
-            //
+            // 
             this.cboLopKQ.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboLopKQ.Location = new System.Drawing.Point(56, 13);
-            this.cboLopKQ.Name = "cboLopKQ";
-            this.cboLopKQ.Size = new System.Drawing.Size(330, 31);
-            this.cboLopKQ.TabIndex = 1;
+            this.cboLopKQ.FormattingEnabled = true;
+            this.cboLopKQ.Location = new System.Drawing.Point(100, 28);
+            this.cboLopKQ.Size = new System.Drawing.Size(330, 25);
             this.cboLopKQ.SelectedIndexChanged += new System.EventHandler(this.cboLopKQ_SelectedIndexChanged);
-            //
+            this.cboLopKQ.Name = "cboLopKQ";
+            // 
             // lblTrangThaiBD
-            //
+            // 
             this.lblTrangThaiBD.AutoSize = true;
-            this.lblTrangThaiBD.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblTrangThaiBD.Location = new System.Drawing.Point(404, 17);
+            this.lblTrangThaiBD.Location = new System.Drawing.Point(455, 31);
+            this.lblTrangThaiBD.Text = "Trạng thái bảng điểm:";
             this.lblTrangThaiBD.Name = "lblTrangThaiBD";
-            this.lblTrangThaiBD.Size = new System.Drawing.Size(0, 23);
-            this.lblTrangThaiBD.TabIndex = 2;
-            //
-            // dgvDiem
-            //
-            this.dgvDiem.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvDiem.Location = new System.Drawing.Point(12, 56);
-            this.dgvDiem.Name = "dgvDiem";
-            this.dgvDiem.Size = new System.Drawing.Size(934, 372);
-            this.dgvDiem.TabIndex = 3;
-            this.dgvDiem.CellValidating += new System.Windows.Forms.DataGridViewCellValidatingEventHandler(this.dgvDiem_CellValidating);
-            this.dgvDiem.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiem_CellEndEdit);
-            //
-            // lblHuongDanKQ
-            //
-            this.lblHuongDanKQ.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblHuongDanKQ.AutoSize = true;
-            this.lblHuongDanKQ.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(47)))), ((int)(((byte)(86)))));
-            this.lblHuongDanKQ.Location = new System.Drawing.Point(12, 438);
-            this.lblHuongDanKQ.Name = "lblHuongDanKQ";
-            this.lblHuongDanKQ.Size = new System.Drawing.Size(0, 23);
-            this.lblHuongDanKQ.TabIndex = 4;
-            //
-            // btnNhanXet
-            //
-            this.btnNhanXet.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnNhanXet.Location = new System.Drawing.Point(12, 468);
-            this.btnNhanXet.Name = "btnNhanXet";
-            this.btnNhanXet.Size = new System.Drawing.Size(200, 40);
-            this.btnNhanXet.TabIndex = 5;
-            this.btnNhanXet.Text = "Nhận xét học viên";
-            this.btnNhanXet.Click += new System.EventHandler(this.btnNhanXet_Click);
-            //
-            // btnMoKhoa
-            //
-            this.btnMoKhoa.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnMoKhoa.Location = new System.Drawing.Point(506, 468);
-            this.btnMoKhoa.Name = "btnMoKhoa";
-            this.btnMoKhoa.Size = new System.Drawing.Size(150, 40);
-            this.btnMoKhoa.TabIndex = 6;
-            this.btnMoKhoa.Text = "Mở khóa bảng điểm";
-            this.btnMoKhoa.Click += new System.EventHandler(this.btnMoKhoa_Click);
-            //
-            // btnChotBangDiem
-            //
-            this.btnChotBangDiem.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnChotBangDiem.Location = new System.Drawing.Point(666, 468);
-            this.btnChotBangDiem.Name = "btnChotBangDiem";
-            this.btnChotBangDiem.Size = new System.Drawing.Size(150, 40);
-            this.btnChotBangDiem.TabIndex = 7;
-            this.btnChotBangDiem.Text = "Chốt bảng điểm";
-            this.btnChotBangDiem.Click += new System.EventHandler(this.btnChotBangDiem_Click);
-            //
+            // 
+            // txtTrangThaiBD
+            // 
+            this.txtTrangThaiBD.Location = new System.Drawing.Point(605, 28);
+            this.txtTrangThaiBD.ReadOnly = true;
+            this.txtTrangThaiBD.Size = new System.Drawing.Size(150, 25);
+            this.txtTrangThaiBD.Name = "txtTrangThaiBD";
+            // 
             // btnLuuDiem
-            //
-            this.btnLuuDiem.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLuuDiem.Location = new System.Drawing.Point(826, 468);
-            this.btnLuuDiem.Name = "btnLuuDiem";
-            this.btnLuuDiem.Size = new System.Drawing.Size(120, 40);
-            this.btnLuuDiem.TabIndex = 8;
+            // 
+            this.btnLuuDiem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.btnLuuDiem.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLuuDiem.ForeColor = System.Drawing.Color.White;
+            this.btnLuuDiem.Location = new System.Drawing.Point(6, 84);
+            this.btnLuuDiem.Size = new System.Drawing.Size(104, 34);
             this.btnLuuDiem.Text = "Lưu điểm";
+            this.btnLuuDiem.UseVisualStyleBackColor = false;
             this.btnLuuDiem.Click += new System.EventHandler(this.btnLuuDiem_Click);
-            //
+            this.btnLuuDiem.Name = "btnLuuDiem";
+            // 
+            // btnChotBangDiem
+            // 
+            this.btnChotBangDiem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.btnChotBangDiem.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnChotBangDiem.ForeColor = System.Drawing.Color.White;
+            this.btnChotBangDiem.Location = new System.Drawing.Point(116, 84);
+            this.btnChotBangDiem.Size = new System.Drawing.Size(140, 34);
+            this.btnChotBangDiem.Text = "Chốt bảng điểm";
+            this.btnChotBangDiem.UseVisualStyleBackColor = false;
+            this.btnChotBangDiem.Click += new System.EventHandler(this.btnChotBangDiem_Click);
+            this.btnChotBangDiem.Name = "btnChotBangDiem";
+            // 
+            // btnMoKhoa
+            // 
+            this.btnMoKhoa.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.btnMoKhoa.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMoKhoa.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.btnMoKhoa.Location = new System.Drawing.Point(262, 84);
+            this.btnMoKhoa.Size = new System.Drawing.Size(104, 34);
+            this.btnMoKhoa.Text = "Mở khóa";
+            this.btnMoKhoa.UseVisualStyleBackColor = false;
+            this.btnMoKhoa.Click += new System.EventHandler(this.btnMoKhoa_Click);
+            this.btnMoKhoa.Name = "btnMoKhoa";
+            // 
+            // dgvDiem
+            // 
+            this.dgvDiem.AllowUserToAddRows = false;
+            this.dgvDiem.AllowUserToDeleteRows = false;
+            this.dgvDiem.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvDiem.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvDiem.BackgroundColor = System.Drawing.Color.White;
+            this.dgvDiem.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.dgvDiem.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.dgvDiem.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.dgvDiem.ColumnHeadersDefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.dgvDiem.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDiem.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            this.dgvDiem.EnableHeadersVisualStyles = false;
+            this.dgvDiem.Location = new System.Drawing.Point(6, 126);
+            this.dgvDiem.MultiSelect = false;
+            this.dgvDiem.RowHeadersVisible = false;
+            this.dgvDiem.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvDiem.Size = new System.Drawing.Size(1040, 340);
+            this.dgvDiem.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiem_CellClick);
+            this.dgvDiem.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiem_CellEndEdit);
+            this.dgvDiem.CellValidating += new System.Windows.Forms.DataGridViewCellValidatingEventHandler(this.dgvDiem_CellValidating);
+            this.dgvDiem.Name = "dgvDiem";
+            // 
+            // grpNhanXet
+            // 
+            this.grpNhanXet.Controls.Add(this.lblHocVienNX);
+            this.grpNhanXet.Controls.Add(this.txtHocVienNX);
+            this.grpNhanXet.Controls.Add(this.lblKetQuaNX);
+            this.grpNhanXet.Controls.Add(this.txtKetQuaNX);
+            this.grpNhanXet.Controls.Add(this.lblDiemManh);
+            this.grpNhanXet.Controls.Add(this.txtDiemManh);
+            this.grpNhanXet.Controls.Add(this.lblDiemYeu);
+            this.grpNhanXet.Controls.Add(this.txtDiemYeu);
+            this.grpNhanXet.Controls.Add(this.lblKhoaDeXuat);
+            this.grpNhanXet.Controls.Add(this.cboKhoaDeXuat);
+            this.grpNhanXet.Controls.Add(this.btnLuuNhanXet);
+            this.grpNhanXet.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpNhanXet.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpNhanXet.ForeColor = System.Drawing.Color.Black;
+            this.grpNhanXet.Location = new System.Drawing.Point(6, 474);
+            this.grpNhanXet.Size = new System.Drawing.Size(1040, 210);
+            this.grpNhanXet.TabStop = false;
+            this.grpNhanXet.Text = "Nhận xét học viên";
+            this.grpNhanXet.Name = "grpNhanXet";
+            // 
+            // lblHocVienNX
+            // 
+            this.lblHocVienNX.AutoSize = true;
+            this.lblHocVienNX.Location = new System.Drawing.Point(12, 31);
+            this.lblHocVienNX.Text = "Học viên:";
+            this.lblHocVienNX.Name = "lblHocVienNX";
+            // 
+            // txtHocVienNX
+            // 
+            this.txtHocVienNX.Location = new System.Drawing.Point(110, 28);
+            this.txtHocVienNX.ReadOnly = true;
+            this.txtHocVienNX.Size = new System.Drawing.Size(400, 25);
+            this.txtHocVienNX.Name = "txtHocVienNX";
+            // 
+            // lblKetQuaNX
+            // 
+            this.lblKetQuaNX.AutoSize = true;
+            this.lblKetQuaNX.Location = new System.Drawing.Point(530, 31);
+            this.lblKetQuaNX.Text = "Kết quả:";
+            this.lblKetQuaNX.Name = "lblKetQuaNX";
+            // 
+            // txtKetQuaNX
+            // 
+            this.txtKetQuaNX.Location = new System.Drawing.Point(620, 28);
+            this.txtKetQuaNX.ReadOnly = true;
+            this.txtKetQuaNX.Size = new System.Drawing.Size(200, 25);
+            this.txtKetQuaNX.Name = "txtKetQuaNX";
+            // 
+            // lblDiemManh
+            // 
+            this.lblDiemManh.AutoSize = true;
+            this.lblDiemManh.Location = new System.Drawing.Point(12, 65);
+            this.lblDiemManh.Text = "Điểm mạnh:";
+            this.lblDiemManh.Name = "lblDiemManh";
+            // 
+            // txtDiemManh
+            // 
+            this.txtDiemManh.Location = new System.Drawing.Point(110, 62);
+            this.txtDiemManh.Multiline = true;
+            this.txtDiemManh.Size = new System.Drawing.Size(400, 70);
+            this.txtDiemManh.Name = "txtDiemManh";
+            // 
+            // lblDiemYeu
+            // 
+            this.lblDiemYeu.AutoSize = true;
+            this.lblDiemYeu.Location = new System.Drawing.Point(530, 65);
+            this.lblDiemYeu.Text = "Điểm yếu:";
+            this.lblDiemYeu.Name = "lblDiemYeu";
+            // 
+            // txtDiemYeu
+            // 
+            this.txtDiemYeu.Location = new System.Drawing.Point(620, 62);
+            this.txtDiemYeu.Multiline = true;
+            this.txtDiemYeu.Size = new System.Drawing.Size(405, 70);
+            this.txtDiemYeu.Name = "txtDiemYeu";
+            // 
+            // lblKhoaDeXuat
+            // 
+            this.lblKhoaDeXuat.AutoSize = true;
+            this.lblKhoaDeXuat.Location = new System.Drawing.Point(12, 153);
+            this.lblKhoaDeXuat.Text = "Đề xuất khóa:";
+            this.lblKhoaDeXuat.Name = "lblKhoaDeXuat";
+            // 
+            // cboKhoaDeXuat
+            // 
+            this.cboKhoaDeXuat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboKhoaDeXuat.FormattingEnabled = true;
+            this.cboKhoaDeXuat.Location = new System.Drawing.Point(110, 150);
+            this.cboKhoaDeXuat.Size = new System.Drawing.Size(400, 25);
+            this.cboKhoaDeXuat.Name = "cboKhoaDeXuat";
+            // 
+            // btnLuuNhanXet
+            // 
+            this.btnLuuNhanXet.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.btnLuuNhanXet.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLuuNhanXet.ForeColor = System.Drawing.Color.White;
+            this.btnLuuNhanXet.Location = new System.Drawing.Point(530, 145);
+            this.btnLuuNhanXet.Size = new System.Drawing.Size(140, 34);
+            this.btnLuuNhanXet.Text = "Lưu nhận xét";
+            this.btnLuuNhanXet.UseVisualStyleBackColor = false;
+            this.btnLuuNhanXet.Click += new System.EventHandler(this.btnLuuNhanXet_Click);
+            this.btnLuuNhanXet.Name = "btnLuuNhanXet";
+            // 
             // ucHocTap
-            //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.lblTieuDe);
             this.Controls.Add(this.tabHocTap);
-            this.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "ucHocTap";
-            this.Size = new System.Drawing.Size(1000, 625);
+            this.Size = new System.Drawing.Size(1060, 720);
             this.Load += new System.EventHandler(this.ucHocTap_Load);
-            this.tabHocTap.ResumeLayout(false);
-            this.tpDiemDanh.ResumeLayout(false);
-            this.tpDiemDanh.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiemDanh)).EndInit();
-            this.tpChuyenCan.ResumeLayout(false);
-            this.tpChuyenCan.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvChuyenCan)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDiem)).EndInit();
+            this.grpNhanXet.ResumeLayout(false);
+            this.grpNhanXet.PerformLayout();
+            this.grpBangDiem.ResumeLayout(false);
+            this.grpBangDiem.PerformLayout();
             this.tpKetQua.ResumeLayout(false);
             this.tpKetQua.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvDiem)).EndInit();
+            this.grpChuyenCan.ResumeLayout(false);
+            this.grpChuyenCan.PerformLayout();
+            this.tpChuyenCan.ResumeLayout(false);
+            this.tpChuyenCan.PerformLayout();
+            this.grpBuoiHoc.ResumeLayout(false);
+            this.grpBuoiHoc.PerformLayout();
+            this.tpDiemDanh.ResumeLayout(false);
+            this.tpDiemDanh.PerformLayout();
+            this.tabHocTap.ResumeLayout(false);
             this.ResumeLayout(false);
-            this.PerformLayout();
+
         }
 
         #endregion
 
-        private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.TabControl tabHocTap;
         private System.Windows.Forms.TabPage tpDiemDanh;
+        private System.Windows.Forms.GroupBox grpBuoiHoc;
         private System.Windows.Forms.Label lblLopDD;
         private System.Windows.Forms.ComboBox cboLopDD;
         private System.Windows.Forms.Label lblBuoi;
         private System.Windows.Forms.ComboBox cboBuoi;
-        private System.Windows.Forms.Label lblThongTinBuoi;
-        private System.Windows.Forms.DataGridView dgvDiemDanh;
-        private System.Windows.Forms.Label lblTongDD;
-        private System.Windows.Forms.Button btnTatCaCoMat;
+        private System.Windows.Forms.Label lblPhong;
+        private System.Windows.Forms.TextBox txtPhong;
+        private System.Windows.Forms.Label lblGiaoVien;
+        private System.Windows.Forms.TextBox txtGiaoVien;
+        private System.Windows.Forms.Label lblTrangThaiDD;
+        private System.Windows.Forms.TextBox txtTrangThaiDD;
+        private System.Windows.Forms.Label lblSiSo;
+        private System.Windows.Forms.TextBox txtSiSo;
+        private System.Windows.Forms.Label lblCoMat;
+        private System.Windows.Forms.TextBox txtCoMat;
+        private System.Windows.Forms.Label lblDiTre;
+        private System.Windows.Forms.TextBox txtDiTre;
+        private System.Windows.Forms.Label lblVang;
+        private System.Windows.Forms.TextBox txtVang;
         private System.Windows.Forms.Button btnLuuDiemDanh;
+        private System.Windows.Forms.Button btnTatCaCoMat;
+        private System.Windows.Forms.DataGridView dgvDiemDanh;
         private System.Windows.Forms.TabPage tpChuyenCan;
+        private System.Windows.Forms.GroupBox grpChuyenCan;
         private System.Windows.Forms.Label lblLopCC;
         private System.Windows.Forms.ComboBox cboLopCC;
-        private System.Windows.Forms.Label lblQuyTacCC;
+        private System.Windows.Forms.Label lblSoHV;
+        private System.Windows.Forms.TextBox txtSoHV;
+        private System.Windows.Forms.Label lblSoCanhBao;
+        private System.Windows.Forms.TextBox txtSoCanhBao;
         private System.Windows.Forms.DataGridView dgvChuyenCan;
-        private System.Windows.Forms.Label lblTongCC;
         private System.Windows.Forms.TabPage tpKetQua;
+        private System.Windows.Forms.GroupBox grpBangDiem;
         private System.Windows.Forms.Label lblLopKQ;
         private System.Windows.Forms.ComboBox cboLopKQ;
         private System.Windows.Forms.Label lblTrangThaiBD;
-        private System.Windows.Forms.DataGridView dgvDiem;
-        private System.Windows.Forms.Label lblHuongDanKQ;
-        private System.Windows.Forms.Button btnNhanXet;
-        private System.Windows.Forms.Button btnMoKhoa;
-        private System.Windows.Forms.Button btnChotBangDiem;
+        private System.Windows.Forms.TextBox txtTrangThaiBD;
         private System.Windows.Forms.Button btnLuuDiem;
+        private System.Windows.Forms.Button btnChotBangDiem;
+        private System.Windows.Forms.Button btnMoKhoa;
+        private System.Windows.Forms.DataGridView dgvDiem;
+        private System.Windows.Forms.GroupBox grpNhanXet;
+        private System.Windows.Forms.Label lblHocVienNX;
+        private System.Windows.Forms.TextBox txtHocVienNX;
+        private System.Windows.Forms.Label lblKetQuaNX;
+        private System.Windows.Forms.TextBox txtKetQuaNX;
+        private System.Windows.Forms.Label lblDiemManh;
+        private System.Windows.Forms.TextBox txtDiemManh;
+        private System.Windows.Forms.Label lblDiemYeu;
+        private System.Windows.Forms.TextBox txtDiemYeu;
+        private System.Windows.Forms.Label lblKhoaDeXuat;
+        private System.Windows.Forms.ComboBox cboKhoaDeXuat;
+        private System.Windows.Forms.Button btnLuuNhanXet;
     }
 }
