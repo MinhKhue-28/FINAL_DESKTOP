@@ -112,14 +112,14 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             }
             if (!bll.SDTHopLe(sdt))
             {
-                lblTrung.Text = "Số điện thoại gồm 10 chữ số và bắt đầu bằng 0.";
+                lblTrung.Text = "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.";
                 return;
             }
             try
             {
                 List<string> trung = bll.TimTrung(sdt, txtEmail.Text, maKHTN);
                 if (trung.Count == 0) lblTrung.Text = "";
-                else lblTrung.Text = "Trùng thông tin với: " + string.Join("; ", trung);
+                else lblTrung.Text = "SĐT hoặc email đã có ở khách: " + string.Join("; ", trung);
             }
             catch (Exception ex)
             {
@@ -147,13 +147,15 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
                 List<string> trung = bll.TimTrung(khach.SDT, khach.Email, maKHTN);
                 if (trung.Count > 0)
                 {
-                    bool vanLuu = GiaoDien.XacNhan("Đã có khách trùng số điện thoại hoặc email:\n"
-                        + string.Join("\n", trung) + "\n\nVẫn lưu khách này?");
+                    bool vanLuu = GiaoDien.XacNhan("Số điện thoại hoặc email đã có ở khách:\n"
+                        + string.Join("\n", trung) + "\n\nBạn có chắc muốn lưu?");
                     if (!vanLuu) return;
                 }
 
                 // B3. BLL kiểm tra luật rồi lưu; sai luật sẽ ném lỗi và nhảy xuống catch
                 MaDaLuu = bll.LuuKhach(khach);
+                if (maKHTN == "") GiaoDien.ThongBao("Thêm khách hàng thành công!");
+                else GiaoDien.ThongBao("Cập nhật khách hàng thành công!");
                 DialogResult = DialogResult.OK;   // đóng form, báo cho màn hình chính tải lại
             }
             catch (Exception ex)

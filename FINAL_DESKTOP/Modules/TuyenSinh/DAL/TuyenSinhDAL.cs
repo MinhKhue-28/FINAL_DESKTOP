@@ -274,7 +274,8 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
                 {
                     if (maKhoa.Count > 0 && !maKhoa.Contains(l.MaKhoaHoc.Trim())) continue;
 
-                    // số học viên đang chiếm chỗ: bỏ các ghi danh Chờ duyệt / Từ chối / Đã hủy
+                    // Số học viên đang chiếm chỗ: bỏ các ghi danh Chờ duyệt / Từ chối / Đã hủy.
+                    // Sức chứa lấy từ KhoaHoc.SiSoToiDa (LopHoc.SiSoDuocDuyet là số học viên đã duyệt, không phải sức chứa).
                     int daGhiDanh = l.GhiDanhs.Count(g => g.TrangThaiGhiDanh != "Chờ duyệt"
                                                        && g.TrangThaiGhiDanh != "Từ chối"
                                                        && g.TrangThaiGhiDanh != "Đã hủy");
@@ -285,7 +286,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
                     lop.LichHoc = MoTaLichHoc(l.BuoiHocs.OrderBy(b => b.NgayHoc).ToList());
                     lop.GiaoVien = l.GiaoVien.HoTen;
                     lop.HocPhi = l.HocPhiApDung;
-                    lop.ConCho = l.SiSoDuocDuyet - daGhiDanh;
+                    lop.ConCho = l.KhoaHoc.SiSoToiDa - daGhiDanh;
                     if (lop.ConCho < 0) lop.ConCho = 0;
                     ketQua.Add(lop);
                 }
@@ -293,7 +294,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
             }
         }
 
-        // Ví dụ kết quả: "T2, T4 · 18:00-20:00"
+        // Ví dụ kết quả: "T2, T4 (18:00-20:00)"
         private string MoTaLichHoc(List<BuoiHoc> buoi)
         {
             if (buoi.Count == 0) return "Chưa xếp lịch";
@@ -304,8 +305,8 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.DAL
                 string thu = tenThu[(int)b.NgayHoc.DayOfWeek];
                 if (!cacThu.Contains(thu)) cacThu.Add(thu);
             }
-            return string.Join(", ", cacThu) + " · "
-                + buoi[0].GioBatDau.ToString(@"hh\:mm") + "-" + buoi[0].GioKetThuc.ToString(@"hh\:mm");
+            return string.Join(", ", cacThu) + " ("
+                + buoi[0].GioBatDau.ToString(@"hh\:mm") + "-" + buoi[0].GioKetThuc.ToString(@"hh\:mm") + ")";
         }
 
         // Sinh mã kế tiếp theo tiền tố. Ví dụ: KH39 -> KH40, HV000036 -> HV000037

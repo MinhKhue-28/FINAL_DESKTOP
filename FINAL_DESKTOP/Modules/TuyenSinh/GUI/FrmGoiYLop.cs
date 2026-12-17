@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Windows.Forms;
 using FINAL_DESKTOP.Common;
 using FINAL_DESKTOP.Modules.TuyenSinh.BLL;
@@ -22,7 +23,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
         {
             this.bll = bll;
             this.maKhoa = maKhoa;
-            lblKhach.Text = "Khách: " + tenKhach;
+            lblKhach.Text = "Khách hàng: " + tenKhach;
         }
 
         private void FrmGoiYLop_Load(object sender, EventArgs e)
@@ -30,12 +31,16 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             if (bll == null) return;   // đang mở trong Designer
             GiaoDien.Luoi(dgvLop);
             GiaoDien.NutPhu(btnDong);
+            lblTong.ForeColor = GiaoDien.ChuPhu;
             GiaoDien.ThemCot(dgvLop, "MaLop", "Lớp", 60);
-            GiaoDien.ThemCot(dgvLop, "KhoaHoc", "Khóa học", 200);
-            GiaoDien.ThemCot(dgvLop, "KhaiGiang", "Khai giảng", 100).DefaultCellStyle.Format = "dd/MM/yyyy";
-            GiaoDien.ThemCot(dgvLop, "LichHoc", "Lịch học", 170);
-            GiaoDien.ThemCot(dgvLop, "GiaoVien", "Giáo viên", 140);
-            GiaoDien.ThemCot(dgvLop, "HocPhi", "Học phí", 100).DefaultCellStyle.Format = "#,0 đ";
+            GiaoDien.ThemCot(dgvLop, "KhoaHoc", "Khóa học", 170);
+            GiaoDien.ThemCot(dgvLop, "KhaiGiang", "Khai giảng", 115).DefaultCellStyle.Format = "dd/MM/yyyy";
+            GiaoDien.ThemCot(dgvLop, "LichHoc", "Lịch học", 160);
+            GiaoDien.ThemCot(dgvLop, "GiaoVien", "Giáo viên", 160);
+            // Học phí hiện kiểu Việt Nam: 1.800.000 đ
+            DataGridViewTextBoxColumn cotHocPhi = GiaoDien.ThemCot(dgvLop, "HocPhi", "Học phí", 105);
+            cotHocPhi.DefaultCellStyle.Format = "#,0 đ";
+            cotHocPhi.DefaultCellStyle.FormatProvider = new CultureInfo("vi-VN");
             GiaoDien.ThemCot(dgvLop, "ConCho", "Còn chỗ", 70).AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             TaiLop(null, null);
         }
@@ -53,9 +58,9 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
                 dgvLop.DataSource = ds;
 
                 if (ds.Count == 0)
-                    lblTong.Text = "Hiện chưa có lớp phù hợp. Ghi nhận nhu cầu và hẹn liên hệ khi mở lớp mới.";
+                    lblTong.Text = "Không có lớp phù hợp.";
                 else
-                    lblTong.Text = ds.Count + " lớp phù hợp";
+                    lblTong.Text = "Hiển thị " + ds.Count + " lớp";
             }
             catch (Exception ex)
             {
