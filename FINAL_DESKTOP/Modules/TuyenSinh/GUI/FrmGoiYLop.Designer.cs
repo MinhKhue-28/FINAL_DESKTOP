@@ -1,4 +1,4 @@
-﻿namespace FINAL_DESKTOP.Modules.TuyenSinh
+﻿namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
 {
     partial class FrmGoiYLop
     {
