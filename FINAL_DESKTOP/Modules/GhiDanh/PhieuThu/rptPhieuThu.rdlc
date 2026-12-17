@@ -1,0 +1,742 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="dsPhieuThu">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>8d3f2a51-6c1e-4b8e-9a77-2f1c5e0b9d41</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSetPhieuThu">
+      <Query>
+        <DataSourceName>dsPhieuThu</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="SoBienLai">
+          <DataField>SoBienLai</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="NgayThu">
+          <DataField>NgayThu</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="MaHV">
+          <DataField>MaHV</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="HoTen">
+          <DataField>HoTen</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="MaGhiDanh">
+          <DataField>MaGhiDanh</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="MaLop">
+          <DataField>MaLop</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="TenLop">
+          <DataField>TenLop</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="TenKhoaHoc">
+          <DataField>TenKhoaHoc</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DotDong">
+          <DataField>DotDong</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="SoTien">
+          <DataField>SoTien</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="BangChu">
+          <DataField>BangChu</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PhuongThucThanhToan">
+          <DataField>PhuongThucThanhToan</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="MaGiaoDich">
+          <DataField>MaGiaoDich</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="GhiChu">
+          <DataField>GhiChu</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="NhanVienThu">
+          <DataField>NhanVienThu</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>dsPhieuThu</rd:DataSetName>
+        <rd:SchemaPath>dsPhieuThu.xsd</rd:SchemaPath>
+        <rd:TableName>PhieuThu</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="txtTenTrungTam">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>TRUNG TÂM ANH NGỮ</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0cm</Top>
+            <Left>0cm</Left>
+            <Height>0.8cm</Height>
+            <Width>18cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtDiaChi">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Địa chỉ: ....................................   |   Điện thoại: ....................</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><Color>#666666</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.8cm</Top>
+            <Left>0cm</Left>
+            <Height>0.6cm</Height>
+            <Width>18cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Line Name="lnKe">
+            <Top>1.6cm</Top>
+            <Left>1cm</Left>
+            <Height>0cm</Height>
+            <Width>16cm</Width>
+            <Style><Border><Color>#213E73</Color><Style>Solid</Style><Width>1.5pt</Width></Border></Style>
+          </Line>
+          <Textbox Name="txtTieuDe">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>PHIẾU THU HỌC PHÍ</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>18pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.9cm</Top>
+            <Left>0cm</Left>
+            <Height>1cm</Height>
+            <Width>18cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtSoBienLai">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=&quot;Số biên lai: &quot; &amp; First(Fields!SoBienLai.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.1cm</Top>
+            <Left>1cm</Left>
+            <Height>0.6cm</Height>
+            <Width>8cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtNgayThu">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=&quot;Ngày thu: &quot; &amp; Format(First(Fields!NgayThu.Value, &quot;DataSetPhieuThu&quot;), &quot;dd/MM/yyyy&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.1cm</Top>
+            <Left>9cm</Left>
+            <Height>0.6cm</Height>
+            <Width>8cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblHocVien">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Học viên:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtHocVien">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!MaHV.Value, &quot;DataSetPhieuThu&quot;) &amp; &quot; – &quot; &amp; First(Fields!HoTen.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblMaGhiDanh">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Mã ghi danh:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.75cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtMaGhiDanh">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!MaGhiDanh.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.75cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblLop">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Lớp:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.5cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtLop">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!MaLop.Value, &quot;DataSetPhieuThu&quot;) &amp; &quot; – &quot; &amp; First(Fields!TenLop.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.5cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblKhoaHoc">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Khóa học:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.25cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtKhoaHoc">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!TenKhoaHoc.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.25cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblDotDong">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Đợt đóng:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>7cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtDotDong">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!DotDong.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>7cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblSoTien">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Số tiền thu lần này:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>7.75cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtSoTien">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Format(First(Fields!SoTien.Value, &quot;DataSetPhieuThu&quot;), &quot;#,##0&quot;) &amp; &quot; đồng&quot;</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>7.75cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblBangChu">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Bằng chữ:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>8.5cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtBangChu">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!BangChu.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>8.5cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblPhuongThuc">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Phương thức thanh toán:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>9.25cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtPhuongThuc">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PhuongThucThanhToan.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>9.25cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblMaGiaoDich">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Mã giao dịch:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>10cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtMaGiaoDich">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!MaGiaoDich.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>10cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="lblGhiChu">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Ghi chú:</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#213E73</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>10.75cm</Top>
+            <Left>1cm</Left>
+            <Height>0.75cm</Height>
+            <Width>5.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><BackgroundColor>#EAF0FC</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtGhiChu">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!GhiChu.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>10.75cm</Top>
+            <Left>6.5cm</Left>
+            <Height>0.75cm</Height>
+            <Width>10.5cm</Width>
+            <Style><Border><Color>Black</Color><Style>Solid</Style><Width>1pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtNguoiNop">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Người nộp tiền</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>12.3cm</Top>
+            <Left>1cm</Left>
+            <Height>0.6cm</Height>
+            <Width>7cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtKyNguoiNop">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>(Ký, ghi rõ họ tên)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>8pt</FontSize><FontStyle>Italic</FontStyle><Color>#666666</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>12.9cm</Top>
+            <Left>1cm</Left>
+            <Height>0.5cm</Height>
+            <Width>7cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtTenNguoiNop">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!HoTen.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>14.6cm</Top>
+            <Left>1cm</Left>
+            <Height>0.6cm</Height>
+            <Width>7cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtNhanVienThu">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Nhân viên thu</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>12.3cm</Top>
+            <Left>10cm</Left>
+            <Height>0.6cm</Height>
+            <Width>7cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtKyNhanVien">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>(Ký, ghi rõ họ tên)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>8pt</FontSize><FontStyle>Italic</FontStyle><Color>#666666</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>12.9cm</Top>
+            <Left>10cm</Left>
+            <Height>0.5cm</Height>
+            <Width>7cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+          <Textbox Name="txtTenNhanVien">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!NhanVienThu.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>14.6cm</Top>
+            <Left>10cm</Left>
+            <Height>0.6cm</Height>
+            <Width>7cm</Width>
+            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+          </Textbox>
+        </ReportItems>
+        <Height>15.5cm</Height>
+        <Style />
+      </Body>
+      <Width>18cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>21cm</PageWidth>
+        <LeftMargin>1.5cm</LeftMargin>
+        <RightMargin>1.5cm</RightMargin>
+        <TopMargin>1.5cm</TopMargin>
+        <BottomMargin>1.5cm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Language>vi-VN</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>3b6e0c2d-91a4-4f57-8c2e-6a0d7e5f1b23</rd:ReportID>
+</Report>
