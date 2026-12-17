@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Windows.Forms;
 using FINAL_DESKTOP.Common;
 using FINAL_DESKTOP.Data.EntityFramework;
@@ -8,12 +9,14 @@ using FINAL_DESKTOP.Modules.TuyenSinh.DTO;
 
 namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
 {
-    // Màn hình chính module Tuyển sinh (UC10): danh sách khách hàng tiềm năng + các nút thao tác.
+    // Màn hình Tuyển sinh (UC10), gồm 3 tab:
+    //   Khách hàng tiềm năng: 10.2 Thêm khách, 10.3 Sửa thông tin / trạng thái tư vấn, chuyển thành học viên
+    //   Gợi ý lớp:            10.4 Gợi ý lớp đang tuyển sinh
+    //   Thống kê:             10.1 Báo cáo chuyển đổi (chỉ Quản lý)
     // GUI chỉ lấy dữ liệu từ control, gọi BLL và hiện kết quả. Không truy vấn CSDL trực tiếp.
     public partial class ucTuyenSinh : UserControl
     {
         TuyenSinhBLL bll;
-        bool dangTai = false;   // = true khi đang đổ dữ liệu vào control, để chặn sự kiện chạy thừa
 
         // Constructor rỗng để mở được trong Designer
         public ucTuyenSinh()
@@ -34,68 +37,35 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             // Phân quyền: chỉ Nhân viên tư vấn và Quản lý được dùng
             if (!bll.DuocDung())
             {
-                foreach (Control c in Controls)
-                    c.Visible = (c == lblTieuDe);
-                GiaoDien.BaoLoi("Bạn không có quyền sử dụng chức năng này.");
+                tabTuyenSinh.Visible = false;
+                MessageBox.Show("Bạn không có quyền sử dụng chức năng này.");
                 return;
             }
+            // Tab Thống kê chỉ dành cho Quản lý
+            if (!bll.XemDuocThongKe())
+                tabTuyenSinh.TabPages.Remove(tpThongKe);
 
-            // Định dạng tiêu đề, nút và lưới
-            GiaoDien.TieuDe(lblTieuDe);
-            lblTong.ForeColor = GiaoDien.ChuPhu;
-            GiaoDien.Luoi(dgvKhach);
-            GiaoDien.NutChinh(btnTim);
-            GiaoDien.NutChinh(btnThem);
-            GiaoDien.NutPhu(btnThongKe);
-            GiaoDien.NutPhu(btnGoiY);
-            GiaoDien.NutPhu(btnCapNhat);
-            GiaoDien.NutChinh(btnChuyenHV);
-            btnThongKe.Visible = bll.XemDuocThongKe();   // nút báo cáo chỉ hiện với Quản lý
-
-            // Tạo cột cho lưới: tên thuộc tính trong DongKhach -> tiêu đề cột
-            GiaoDien.ThemCot(dgvKhach, "MaKHTN", "Mã", 60);
-            GiaoDien.ThemCot(dgvKhach, "HoTen", "Họ tên", 165);
-            GiaoDien.ThemCot(dgvKhach, "SDT", "SĐT", 105);
-            GiaoDien.ThemCot(dgvKhach, "KhoaQuanTam", "Khóa quan tâm", 140);
-            GiaoDien.ThemCot(dgvKhach, "NgayGhiNhan", "Ngày ghi nhận", 135).DefaultCellStyle.Format = "dd/MM/yyyy";
-            GiaoDien.ThemCot(dgvKhach, "NhanVien", "NV phụ trách", 150);
-            GiaoDien.ThemCot(dgvKhach, "TrangThai", "Trạng thái", 105);
-            GiaoDien.ThemCot(dgvKhach, "MaHV", "Mã HV", 90).AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-
-            // ComboBox lọc trạng thái
-            dangTai = true;
-            cboTrangThai.Items.Add("Tất cả trạng thái");
-            cboTrangThai.Items.Add(TuyenSinhBLL.Moi);
-            cboTrangThai.Items.Add(TuyenSinhBLL.DaTuVan);
-            cboTrangThai.Items.Add(TuyenSinhBLL.TuChoi);
-            cboTrangThai.Items.Add(TuyenSinhBLL.DaDangKy);
-            cboTrangThai.SelectedIndex = 0;
-            dangTai = false;
-
-            TaiDanhSach("");
-        }
-
-        // Tải lại lưới theo ô tìm kiếm + trạng thái đang chọn; maCanChon = khách cần chọn lại sau khi tải
-        private void TaiDanhSach(string maCanChon)
-        {
             try
             {
-                string trangThai = "";
-                if (cboTrangThai.SelectedIndex > 0) trangThai = cboTrangThai.Text;
+                // ComboBox nhân viên phụ trách
+                cboNhanVien.DisplayMember = "Ten";
+                cboNhanVien.ValueMember = "Ma";
+                cboNhanVien.DataSource = bll.LayNhanVienTuVan();
 
-                List<DongKhach> ds = bll.TimKhach(txtTimKiem.Text, trangThai);
-                dgvKhach.DataSource = ds;
+                // Danh sách khóa học: dùng cho ô Khóa quan tâm và tab Gợi ý lớp
+                List<MucChon> dsKhoa = bll.LayKhoaHoc();
+                foreach (MucChon k in dsKhoa)
+                    clbKhoa.Items.Add(k);
+                cboKhoaGoiY.Items.Add(new MucChon { Ma = "", Ten = "Tất cả khóa học" });
+                foreach (MucChon k in dsKhoa)
+                    cboKhoaGoiY.Items.Add(k);
+                cboKhoaGoiY.SelectedIndex = 0;
 
-                if (ds.Count == 0) lblTong.Text = "Không tìm thấy khách hàng phù hợp.";
-                else lblTong.Text = "Hiển thị " + ds.Count + " khách hàng";
+                cboLocTrangThai.SelectedIndex = 0;
+                dtpTuNgay.Value = new DateTime(DateTime.Today.Year, 1, 1);
 
-                // chọn lại khách vừa thêm / vừa sửa
-                foreach (DataGridViewRow dong in dgvKhach.Rows)
-                {
-                    if (dong.Cells["MaKHTN"].Value.ToString() == maCanChon)
-                        dgvKhach.CurrentCell = dong.Cells["HoTen"];
-                }
-                dgvKhach_SelectionChanged(null, null);
+                LamMoi();
+                Load_Khach();
             }
             catch (Exception ex)
             {
@@ -103,18 +73,191 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             }
         }
 
-        // Khách đang được chọn trên lưới (null nếu chưa chọn)
-        private DongKhach KhachDangChon()
+        // =====================================================================
+        //                       TAB 1: KHÁCH HÀNG TIỀM NĂNG
+        // =====================================================================
+
+        // Tải danh sách khách theo ô tìm kiếm và trạng thái đang lọc
+        private void Load_Khach()
         {
-            if (dgvKhach.CurrentRow == null) return null;
-            return (DongKhach)dgvKhach.CurrentRow.DataBoundItem;
+            string trangThai = "";
+            if (cboLocTrangThai.SelectedIndex > 0) trangThai = cboLocTrangThai.Text;
+
+            dgvKhach.DataSource = bll.TimKhach(txtTimKiem.Text, trangThai);
+
+            // Đặt tiêu đề cột theo tên thuộc tính trong DongKhach
+            dgvKhach.Columns["MaKHTN"].HeaderText = "Mã KH";
+            dgvKhach.Columns["HoTen"].HeaderText = "Họ tên";
+            dgvKhach.Columns["SDT"].HeaderText = "SĐT";
+            dgvKhach.Columns["KhoaQuanTam"].HeaderText = "Khóa quan tâm";
+            dgvKhach.Columns["NgayGhiNhan"].HeaderText = "Ngày ghi nhận";
+            dgvKhach.Columns["NgayGhiNhan"].DefaultCellStyle.Format = "dd/MM/yyyy";
+            dgvKhach.Columns["NhanVien"].HeaderText = "NV phụ trách";
+            dgvKhach.Columns["TrangThai"].HeaderText = "Trạng thái";
+            dgvKhach.Columns["MaHV"].HeaderText = "Mã HV";
+            dgvKhach.Columns["Email"].Visible = false;
+            if (dgvKhach.Columns.Contains("TenKhoa")) dgvKhach.Columns["TenKhoa"].Visible = false;
         }
 
-        // Nút Tìm và đổi ComboBox trạng thái đều gọi hàm này (Designer gắn sẵn cả hai)
+        // Xóa trắng các ô nhập để thêm khách mới
+        private void LamMoi()
+        {
+            txtMaKH.Text = "";
+            txtMaHV.Text = "";
+            txtHoTen.Text = "";
+            txtSDT.Text = "";
+            txtEmail.Text = "";
+            txtLyDo.Text = "";
+            cboTrangThai.Text = TuyenSinhBLL.Moi;
+            cboNhanVien.SelectedValue = bll.MaNVHienTai();   // mặc định người đang nhập phụ trách
+            if (cboNhanVien.SelectedValue == null) cboNhanVien.SelectedIndex = -1;
+            for (int i = 0; i < clbKhoa.Items.Count; i++)
+                clbKhoa.SetItemChecked(i, false);
+            txtHoTen.Focus();
+        }
+
+        // Đọc dữ liệu trên các ô nhập vào KhachDTO để gửi xuống BLL
+        private KhachDTO DocThongTin()
+        {
+            KhachDTO khach = new KhachDTO();
+            khach.MaKHTN = txtMaKH.Text;
+            khach.HoTen = txtHoTen.Text;
+            khach.SDT = txtSDT.Text;
+            khach.Email = txtEmail.Text;
+            khach.TrangThai = cboTrangThai.Text;
+            khach.LyDoTuChoi = txtLyDo.Text;
+            if (cboNhanVien.SelectedValue != null) khach.MaNVPhuTrach = cboNhanVien.SelectedValue.ToString();
+            if (txtMaHV.Text != "") khach.MaHV = txtMaHV.Text;
+            foreach (MucChon k in clbKhoa.CheckedItems)
+                khach.MaKhoa.Add(k.Ma);
+            return khach;
+        }
+
+        // Trùng SĐT / email chỉ cảnh báo, người dùng vẫn được chọn lưu tiếp
+        private bool XacNhanTrung(KhachDTO khach)
+        {
+            List<string> trung = bll.TimTrung(khach.SDT, khach.Email, khach.MaKHTN);
+            if (trung.Count == 0) return true;
+            return GiaoDien.XacNhan("Số điện thoại hoặc email đã có ở khách:\n"
+                + string.Join("\n", trung) + "\n\nBạn có chắc muốn lưu?");
+        }
+
+        // Bấm vào một dòng: đổ thông tin khách lên các ô nhập
+        private void dgvKhach_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            try
+            {
+                string ma = dgvKhach.Rows[e.RowIndex].Cells["MaKHTN"].Value.ToString();
+                KhachDTO khach = bll.LayKhach(ma);
+
+                txtMaKH.Text = khach.MaKHTN;
+                txtMaHV.Text = khach.MaHV;
+                txtHoTen.Text = khach.HoTen;
+                txtSDT.Text = khach.SDT;
+                txtEmail.Text = khach.Email;
+                txtLyDo.Text = khach.LyDoTuChoi;
+                cboTrangThai.Text = khach.TrangThai;
+                cboNhanVien.SelectedValue = khach.MaNVPhuTrach ?? "";
+                for (int i = 0; i < clbKhoa.Items.Count; i++)
+                {
+                    MucChon k = (MucChon)clbKhoa.Items[i];
+                    clbKhoa.SetItemChecked(i, khach.MaKhoa.Contains(k.Ma));
+                }
+            }
+            catch (Exception ex)
+            {
+                GiaoDien.BaoLoi(ex);
+            }
+        }
+
+        // Chỉ khi chọn "Từ chối" mới cho nhập lý do
+        private void cboTrangThai_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtLyDo.Enabled = (cboTrangThai.Text == TuyenSinhBLL.TuChoi);
+        }
+
+        // 10.2 Thêm khách mới
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                KhachDTO khach = DocThongTin();
+                khach.MaKHTN = "";   // thêm mới: mã do DAL tự tạo
+                khach.MaHV = null;
+                if (!XacNhanTrung(khach)) return;
+
+                string ma = bll.LuuKhach(khach);   // BLL kiểm tra luật, sai sẽ ném lỗi xuống catch
+                MessageBox.Show("Thêm khách hàng thành công!");
+                Load_Khach();
+                txtMaKH.Text = ma;
+            }
+            catch (Exception ex)
+            {
+                GiaoDien.BaoLoi(ex);
+            }
+        }
+
+        // 10.3 Sửa thông tin / trạng thái tư vấn của khách đang chọn
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            if (txtMaKH.Text == "")
+            {
+                MessageBox.Show("Vui lòng chọn một khách hàng trong danh sách.");
+                return;
+            }
+            try
+            {
+                KhachDTO khach = DocThongTin();
+                if (!XacNhanTrung(khach)) return;
+
+                bll.LuuKhach(khach);
+                MessageBox.Show("Sửa khách hàng thành công!");
+                Load_Khach();
+            }
+            catch (Exception ex)
+            {
+                GiaoDien.BaoLoi(ex);
+            }
+        }
+
+        private void btnLamMoi_Click(object sender, EventArgs e)
+        {
+            LamMoi();
+        }
+
+        // 10.3 Khách đồng ý đăng ký -> lập hồ sơ học viên (mở form nhập hồ sơ)
+        private void btnChuyenHV_Click(object sender, EventArgs e)
+        {
+            if (txtMaKH.Text == "" || dgvKhach.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn một khách hàng trong danh sách.");
+                return;
+            }
+            DongKhach k = (DongKhach)dgvKhach.CurrentRow.DataBoundItem;
+            if (k.MaHV != null)
+            {
+                MessageBox.Show("Khách hàng đã có hồ sơ học viên " + k.MaHV + ".");
+                return;
+            }
+            FrmChuyenHocVien f = new FrmChuyenHocVien(bll, k);
+            if (f.ShowDialog(this) == DialogResult.OK)
+            {
+                Load_Khach();
+                LamMoi();
+            }
+        }
+
         private void btnTim_Click(object sender, EventArgs e)
         {
-            if (dangTai) return;
-            TaiDanhSach("");
+            try
+            {
+                Load_Khach();
+            }
+            catch (Exception ex)
+            {
+                GiaoDien.BaoLoi(ex);
+            }
         }
 
         // Nhấn Enter trong ô tìm kiếm = bấm Tìm
@@ -123,64 +266,53 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-                TaiDanhSach("");
+                btnTim_Click(sender, e);
             }
         }
 
-        // Bật / tắt nút theo khách đang chọn
-        private void dgvKhach_SelectionChanged(object sender, EventArgs e)
+        // =====================================================================
+        //                       TAB 2: GỢI Ý LỚP
+        // =====================================================================
+
+        // Khi mở tab Gợi ý lớp: nếu đang chọn khách thì chọn sẵn khóa đầu tiên khách quan tâm
+        private void tabTuyenSinh_SelectedIndexChanged(object sender, EventArgs e)
         {
-            DongKhach k = KhachDangChon();
-            btnCapNhat.Enabled = (k != null);
-            btnGoiY.Enabled = (k != null);
-            // chỉ chuyển được khách chưa là học viên và không từ chối
-            btnChuyenHV.Enabled = (k != null && k.MaHV == null && k.TrangThai != TuyenSinhBLL.TuChoi);
+            if (tabTuyenSinh.SelectedTab != tpGoiY) return;
+            if (clbKhoa.CheckedItems.Count > 0)
+                cboKhoaGoiY.SelectedItem = clbKhoa.CheckedItems[0];
+            btnXemLop_Click(sender, e);
         }
 
-        // 10.2 Thêm khách mới
-        private void btnThem_Click(object sender, EventArgs e)
+        // 10.4 Gợi ý lớp đang tuyển sinh theo khóa học
+        private void btnXemLop_Click(object sender, EventArgs e)
         {
-            FrmKhachHang f = new FrmKhachHang(bll, "");
-            if (f.ShowDialog(this) == DialogResult.OK)
-                TaiDanhSach(f.MaDaLuu);
-        }
-
-        // 10.3 Cập nhật thông tin / trạng thái tư vấn
-        private void btnCapNhat_Click(object sender, EventArgs e)
-        {
-            DongKhach k = KhachDangChon();
-            if (k == null) return;
-            FrmKhachHang f = new FrmKhachHang(bll, k.MaKHTN);
-            if (f.ShowDialog(this) == DialogResult.OK)
-                TaiDanhSach(k.MaKHTN);
-        }
-
-        // Nhấp đúp một dòng = bấm Cập nhật
-        private void dgvKhach_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0) btnCapNhat_Click(sender, e);
-        }
-
-        // 10.3 Khách đồng ý đăng ký -> chuyển thành học viên
-        private void btnChuyenHV_Click(object sender, EventArgs e)
-        {
-            DongKhach k = KhachDangChon();
-            if (k == null) return;
-            FrmChuyenHocVien f = new FrmChuyenHocVien(bll, k);
-            if (f.ShowDialog(this) == DialogResult.OK)
-                TaiDanhSach(k.MaKHTN);
-        }
-
-        // 10.4 Gợi ý lớp theo các khóa khách quan tâm
-        private void btnGoiY_Click(object sender, EventArgs e)
-        {
-            DongKhach k = KhachDangChon();
-            if (k == null) return;
             try
             {
-                List<string> maKhoa = bll.LayKhach(k.MaKHTN).MaKhoa;
-                FrmGoiYLop f = new FrmGoiYLop(bll, k.HoTen, maKhoa);
-                f.ShowDialog(this);
+                List<string> maKhoa = new List<string>();
+                MucChon khoa = (MucChon)cboKhoaGoiY.SelectedItem;
+                if (khoa.Ma == "")
+                {
+                    foreach (MucChon k in clbKhoa.Items) maKhoa.Add(k.Ma);   // tất cả khóa
+                }
+                else
+                {
+                    maKhoa.Add(khoa.Ma);
+                }
+
+                dgvLop.DataSource = bll.GoiYLop(maKhoa, chkConCho.Checked);
+                dgvLop.Columns["MaLop"].HeaderText = "Lớp";
+                dgvLop.Columns["KhoaHoc"].HeaderText = "Khóa học";
+                dgvLop.Columns["KhaiGiang"].HeaderText = "Khai giảng";
+                dgvLop.Columns["KhaiGiang"].DefaultCellStyle.Format = "dd/MM/yyyy";
+                dgvLop.Columns["LichHoc"].HeaderText = "Lịch học";
+                dgvLop.Columns["GiaoVien"].HeaderText = "Giáo viên";
+                dgvLop.Columns["HocPhi"].HeaderText = "Học phí";
+                dgvLop.Columns["HocPhi"].DefaultCellStyle.Format = "#,0 đ";
+                dgvLop.Columns["HocPhi"].DefaultCellStyle.FormatProvider = new CultureInfo("vi-VN");   // 1.800.000 đ
+                dgvLop.Columns["ConCho"].HeaderText = "Còn chỗ";
+            dgvLop.Columns["KhoaHoc"].FillWeight = 150;
+
+                if (dgvLop.Rows.Count == 0) MessageBox.Show("Không có lớp phù hợp.");
             }
             catch (Exception ex)
             {
@@ -188,11 +320,43 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
             }
         }
 
-        // 10.1 Báo cáo chuyển đổi (chỉ Quản lý thấy nút này)
-        private void btnThongKe_Click(object sender, EventArgs e)
+        // =====================================================================
+        //                       TAB 3: THỐNG KÊ (Quản lý)
+        // =====================================================================
+
+        // 10.1 Báo cáo chuyển đổi trong khoảng thời gian
+        private void btnXemTK_Click(object sender, EventArgs e)
         {
-            FrmThongKeTuyenSinh f = new FrmThongKeTuyenSinh(bll);
-            f.ShowDialog(this);
+            try
+            {
+                ThongKeTuyenSinh tk = bll.ThongKe(dtpTuNgay.Value.Date, dtpDenNgay.Value.Date);
+                txtTong.Text = tk.Tong.ToString();
+                txtMoi.Text = tk.Moi.ToString();
+                txtDaTuVan.Text = tk.DaTuVan.ToString();
+                txtDaDangKy.Text = tk.DaDangKy.ToString();
+                txtTuChoi.Text = tk.TuChoi.ToString();
+                txtTyLe.Text = tk.TyLe;
+
+                dgvTheoNV.DataSource = tk.TheoNhanVien;
+                DatTieuDeThongKe(dgvTheoNV, "Nhân viên");
+                dgvTheoKhoa.DataSource = tk.TheoKhoa;
+                DatTieuDeThongKe(dgvTheoKhoa, "Khóa học");
+            }
+            catch (Exception ex)
+            {
+                GiaoDien.BaoLoi(ex);
+            }
+        }
+
+        // Hai lưới thống kê dùng chung DongThongKe nên đặt tiêu đề giống nhau
+        private void DatTieuDeThongKe(DataGridView dgv, string tenNhom)
+        {
+            dgv.Columns["Nhom"].HeaderText = tenNhom;
+            dgv.Columns["Nhom"].FillWeight = 170;   // cột tên rộng hơn các cột số
+            dgv.Columns["SoKhach"].HeaderText = "Số khách";
+            dgv.Columns["DaDangKy"].HeaderText = "Đã đăng ký";
+            dgv.Columns["TuChoi"].HeaderText = "Từ chối";
+            dgv.Columns["TyLe"].HeaderText = "Tỷ lệ";
         }
     }
 }
