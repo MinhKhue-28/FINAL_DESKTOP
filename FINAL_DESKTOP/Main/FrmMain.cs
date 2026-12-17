@@ -12,13 +12,13 @@ namespace FINAL_DESKTOP.Main
 
         private void InitializeComponent()
         {
-            SuspendLayout();
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1280, 720);
-            Name = nameof(FrmMain);
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Quản lý trung tâm Anh ngữ";
-            ResumeLayout(false);
+            this.SuspendLayout();
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1280, 720);
+            this.Name = "FrmMain";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Quản lý trung tâm Anh ngữ";
+            this.ResumeLayout(false);
         }
     }
 }

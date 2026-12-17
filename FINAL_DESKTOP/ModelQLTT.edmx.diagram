@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e37f7309ed694a3ba9da6f9d8636ad9a" Name="Diagram1">
+        <EntityTypeShape EntityType="QLTTModel.BaiKiemTra" Width="1.5" PointX="3" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.BuoiHoc" Width="1.5" PointX="10.25" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.ChiTietKhoaQuanTam" Width="1.5" PointX="3" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.ChungNhan" Width="1.5" PointX="15.5" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.ChuyenCan" Width="1.5" PointX="18.5" PointY="12.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.DiemBaiKiemTra" Width="1.5" PointX="5.25" PointY="12.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.DotDongHocPhi" Width="1.5" PointX="15.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.GhiDanh" Width="1.5" PointX="13.25" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.GiaoVien" Width="1.5" PointX="5.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.HocVien" Width="1.5" PointX="1.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.KetQuaHocTap" Width="1.5" PointX="3" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.KhachHangTiemNang" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.KhoaHoc" Width="1.5" PointX="0.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.LopHoc" Width="1.5" PointX="8" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.NhanVien" Width="1.5" PointX="1.5" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.PhieuThu" Width="1.5" PointX="17.75" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.PhongHoc" Width="1.5" PointX="8" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.TaiKhoan" Width="1.5" PointX="1.5" PointY="26" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLTTModel.VaiTro" Width="1.5" PointX="1.5" PointY="31.125" IsExpanded="true" />
+        <AssociationConnector Association="QLTTModel.FK__BaiKiemTr__MaKho__22751F6C" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__DiemBaiKi__MaBai__29221CFB" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__BuoiHoc__MaBuoiH__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__BuoiHoc__MaGV__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__BuoiHoc__MaLop__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__BuoiHoc__MaPhong__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__ChuyenCan__MaBuo__1DB06A4F" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__ChiTietKh__MaKho__778AC167" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__ChiTietKh__MaKHT__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__ChungNhan__MaGhi__3587F3E0" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__ChuyenCan__MaGhi__1CBC4616" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__DiemBaiKi__MaGhi__282DF8C2" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__DiemBaiKi__MaNgu__2B0A656D" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__DotDongHo__MaGhi__0A9D95DB" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__PhieuThu__MaDotD__10566F31" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__GhiDanh__MaHV__7B5B524B" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__GhiDanh__MaLop__7C4F7684" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__GhiDanh__MaNguoi__00200768" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__GhiDanh__MaNVLap__7D439ABD" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__KetQuaHoc__MaGhi__2EDAF651" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__GiaoVien__MaTaiK__48CFD27E" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__LopHoc__MaGVPhuT__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__HocVien__MaNVLap__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__KhachHangT__MaHV__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__KetQuaHoc__MaKho__30C33EC3" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__KhachHang__MaNVP__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__LopHoc__MaKhoaHo__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__NhanVien__MaTaiK__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__PhieuThu__MaNVTh__123EB7A3" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__PhieuThu__MaPhie__14270015" ManuallyRouted="false" />
+        <AssociationConnector Association="QLTTModel.FK__TaiKhoan__MaVaiT__3B75D760" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
