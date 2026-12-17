@@ -39,7 +39,8 @@ namespace FINAL_DESKTOP.Modules.HocTap.DTO
         public string TrangThai { get; set; }
         public string MaGVDay { get; set; }         // giáo viên dạy buổi này (có thể là GV dạy thay)
         public string MaGVPhuTrach { get; set; }    // giáo viên phụ trách lớp
-        public string MoTa { get; set; }            // "Phòng: Hải Đường   |   Giáo viên: Tạ Hoài Phương"
+        public string Phong { get; set; }           // tên phòng học
+        public string GiaoVien { get; set; }        // họ tên giáo viên dạy buổi này
     }
 
     // Một dòng trong lưới điểm danh
@@ -113,7 +114,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.DTO
     {
         public string MaGhiDanh { get; set; }
         public string HocVien { get; set; }        // "HV000014 - Đoàn Thiên Ý (lớp L04)"
-        public string KetQua { get; set; }         // "Điểm tổng kết: 5.9   |   Xếp loại: Đạt"
+        public string KetQua { get; set; }         // "5.9 - Đạt" (điểm tổng kết - xếp loại)
         public string MaGVPhuTrach { get; set; }
         public string DiemManh { get; set; }
         public string DiemYeu { get; set; }
