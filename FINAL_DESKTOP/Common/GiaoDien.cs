@@ -1,12 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 
 namespace FINAL_DESKTOP.Common
 {
-    // Màu, chữ và kiểu control dùng chung cho các module (theo tab "Thống nhất" trong Docs nhóm)
+    // Màu, nút, lưới và hộp thông báo dùng chung (theo tab "Thống nhất" trong Docs nhóm).
+    // Gọi một dòng GiaoDien.NutChinh(btnLuu) thay vì chỉnh tay từng thuộc tính trên Designer.
     internal static class GiaoDien
     {
         public static readonly Color XanhDam = Color.FromArgb(33, 62, 115);      // #213e73 - màu chủ đạo
@@ -18,6 +17,7 @@ namespace FINAL_DESKTOP.Common
         public static readonly Color Loi = Color.FromArgb(166, 38, 60);
         public static readonly Color NenCanhBao = Color.FromArgb(253, 236, 238);
 
+        // Nút chính: nền xanh đậm, chữ trắng (Lưu, Thêm...)
         public static void NutChinh(Button nut)
         {
             nut.FlatStyle = FlatStyle.Flat;
@@ -29,6 +29,7 @@ namespace FINAL_DESKTOP.Common
             nut.Cursor = Cursors.Hand;
         }
 
+        // Nút phụ: nền trắng, viền xanh (Hủy, Tìm...)
         public static void NutPhu(Button nut)
         {
             nut.FlatStyle = FlatStyle.Flat;
@@ -40,6 +41,7 @@ namespace FINAL_DESKTOP.Common
             nut.Cursor = Cursors.Hand;
         }
 
+        // Kiểu chung cho DataGridView: tiêu đề xanh đậm, không cho người dùng thêm / xóa dòng
         public static void Luoi(DataGridView luoi)
         {
             luoi.BackgroundColor = Color.White;
@@ -61,20 +63,20 @@ namespace FINAL_DESKTOP.Common
             luoi.AllowUserToAddRows = false;
             luoi.AllowUserToDeleteRows = false;
             luoi.AllowUserToResizeRows = false;
+            luoi.AutoGenerateColumns = false;   // cột do mình tự tạo bằng ThemCot
         }
 
-        // Thêm một cột chữ vào lưới; trả về cột để chỉnh tiếp nếu cần
-        public static DataGridViewTextBoxColumn CotChu(DataGridView luoi, string ten, string tieuDe, int rong, bool chiDoc = true)
+        // Thêm một cột chữ vào lưới. tenThuocTinh = tên thuộc tính trong DTO sẽ hiện ở cột này.
+        // Trả về cột vừa tạo để chỉnh thêm (ẩn, cho sửa, giãn hết chiều ngang...).
+        public static DataGridViewTextBoxColumn ThemCot(DataGridView luoi, string tenThuocTinh, string tieuDe, int rong)
         {
-            var cot = new DataGridViewTextBoxColumn
-            {
-                Name = ten,
-                DataPropertyName = ten,
-                HeaderText = tieuDe,
-                Width = rong,
-                ReadOnly = chiDoc,
-                SortMode = DataGridViewColumnSortMode.NotSortable
-            };
+            DataGridViewTextBoxColumn cot = new DataGridViewTextBoxColumn();
+            cot.Name = tenThuocTinh;
+            cot.DataPropertyName = tenThuocTinh;
+            cot.HeaderText = tieuDe;
+            cot.Width = rong;
+            cot.ReadOnly = true;
+            cot.SortMode = DataGridViewColumnSortMode.NotSortable;
             luoi.Columns.Add(cot);
             return cot;
         }
@@ -84,6 +86,17 @@ namespace FINAL_DESKTOP.Common
             MessageBox.Show(noiDung, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
+        // Hiện lỗi bắt được trong try-catch:
+        // - ArgumentException do BLL ném ra (vi phạm luật) -> hiện đúng câu BLL viết
+        // - lỗi khác (mất kết nối SQL Server...) -> báo lỗi CSDL
+        public static void BaoLoi(Exception ex)
+        {
+            if (ex is ArgumentException)
+                BaoLoi(ex.Message);
+            else
+                BaoLoi("Không làm việc được với cơ sở dữ liệu.\n" + ex.GetBaseException().Message);
+        }
+
         public static void ThongBao(string noiDung)
         {
             MessageBox.Show(noiDung, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -91,19 +104,8 @@ namespace FINAL_DESKTOP.Common
 
         public static bool XacNhan(string noiDung)
         {
-            return MessageBox.Show(noiDung, "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
-        }
-
-        // Sinh mã kế tiếp theo tiền tố: DD99 -> DD100, HV000036 -> HV000037
-        public static string MaKeTiep(IEnumerable<string> maDaCo, string tienTo, int doDaiSo)
-        {
-            int lonNhat = 0;
-            foreach (string ma in maDaCo)
-            {
-                if (ma == null || !ma.StartsWith(tienTo)) continue;
-                if (int.TryParse(ma.Substring(tienTo.Length), out int so) && so > lonNhat) lonNhat = so;
-            }
-            return tienTo + (lonNhat + 1).ToString().PadLeft(doDaiSo, '0');
+            DialogResult traLoi = MessageBox.Show(noiDung, "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            return traLoi == DialogResult.Yes;
         }
     }
 }
