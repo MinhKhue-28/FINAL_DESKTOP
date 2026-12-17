@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -65,35 +65,37 @@
       <DependentUpon>FrmMain.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\TuyenSinhService.cs" />
-    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.cs">
+    <Compile Include="Modules\TuyenSinh\DTO\TuyenSinhDTO.cs" />
+    <Compile Include="Modules\TuyenSinh\DAL\TuyenSinhDAL.cs" />
+    <Compile Include="Modules\TuyenSinh\BLL\TuyenSinhBLL.cs" />
+    <Compile Include="Modules\TuyenSinh\GUI\ucTuyenSinh.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.Designer.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\ucTuyenSinh.Designer.cs">
       <DependentUpon>ucTuyenSinh.cs</DependentUpon>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\FrmKhachHang.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\FrmKhachHang.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\FrmKhachHang.Designer.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\FrmKhachHang.Designer.cs">
       <DependentUpon>FrmKhachHang.cs</DependentUpon>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\FrmChuyenHocVien.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.Designer.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\FrmChuyenHocVien.Designer.cs">
       <DependentUpon>FrmChuyenHocVien.cs</DependentUpon>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\FrmGoiYLop.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\FrmGoiYLop.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\FrmGoiYLop.Designer.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\FrmGoiYLop.Designer.cs">
       <DependentUpon>FrmGoiYLop.cs</DependentUpon>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\FrmThongKeTuyenSinh.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\FrmThongKeTuyenSinh.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\FrmThongKeTuyenSinh.Designer.cs">
+    <Compile Include="Modules\TuyenSinh\GUI\FrmThongKeTuyenSinh.Designer.cs">
       <DependentUpon>FrmThongKeTuyenSinh.cs</DependentUpon>
     </Compile>
   </ItemGroup>
