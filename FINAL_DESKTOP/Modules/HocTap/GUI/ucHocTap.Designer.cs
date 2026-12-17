@@ -1,4 +1,4 @@
-﻿namespace FINAL_DESKTOP.Modules.HocTap
+﻿namespace FINAL_DESKTOP.Modules.HocTap.GUI
 {
     partial class ucHocTap
     {
