@@ -65,13 +65,10 @@
       <DependentUpon>FrmMain.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modules\HocTap\DTO\HocTapDTO.cs" />
-    <Compile Include="Modules\HocTap\DAL\HocTapDAL.cs" />
-    <Compile Include="Modules\HocTap\BLL\HocTapBLL.cs" />
-    <Compile Include="Modules\HocTap\GUI\ucHocTap.cs">
+    <Compile Include="Modules\HocTap\ucHocTap.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Modules\HocTap\GUI\ucHocTap.Designer.cs">
+    <Compile Include="Modules\HocTap\ucHocTap.Designer.cs">
       <DependentUpon>ucHocTap.cs</DependentUpon>
     </Compile>
   </ItemGroup>

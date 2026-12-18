@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
-using FINAL_DESKTOP.Modules.HocTap.GUI;
+using FINAL_DESKTOP.Modules.HocTap;
 
 namespace FINAL_DESKTOP.Main
 {
