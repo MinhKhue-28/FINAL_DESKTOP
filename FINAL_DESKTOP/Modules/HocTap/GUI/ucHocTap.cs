@@ -173,7 +173,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
                 dgvDiemDanh.ReadOnly = !duocSua;
                 dgvDiemDanh.Columns["MaHV"].ReadOnly = true;
                 dgvDiemDanh.Columns["HoTen"].ReadOnly = true;
-                btnLuuDiemDanh.Enabled = duocSua;
+                GiaoDien.BatNut(btnLuuDiemDanh, duocSua);
                 btnTatCaCoMat.Enabled = duocSua;
 
                 if (bll.DaDiemDanh(buoi.MaBuoiHoc)) txtTrangThaiDD.Text = "Đã điểm danh";
@@ -381,8 +381,8 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             // B3. Trạng thái bảng điểm và bật / tắt nút theo quyền
             txtTrangThaiBD.Text = bangDiem.Lop.TrangThaiBangDiem;
             txtKhoaKQ.Text = bangDiem.Lop.MaKhoaHoc.Trim() + " - đạt từ " + bangDiem.Lop.NguongDat.ToString("0.#");
-            btnLuuDiem.Enabled = duocNhap;
-            btnChotBangDiem.Enabled = duocNhap;
+            GiaoDien.BatNut(btnLuuDiem, duocNhap);
+            GiaoDien.BatNut(btnChotBangDiem, duocNhap);
             btnMoKhoa.Enabled = bll.DuocMoKhoa(bangDiem);
             XoaNhanXet();
         }
@@ -487,7 +487,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             txtDiemManh.ReadOnly = true;
             txtDiemYeu.ReadOnly = true;
             cboKhoaDeXuat.Enabled = false;
-            btnLuuNhanXet.Enabled = false;
+            GiaoDien.BatNut(btnLuuNhanXet, false);
         }
 
         private void dgvDiem_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -520,7 +520,7 @@ namespace FINAL_DESKTOP.Modules.HocTap.GUI
             txtDiemManh.ReadOnly = !bll.DuocNhanXet(nhanXet);
             txtDiemYeu.ReadOnly = !bll.DuocNhanXet(nhanXet);
             cboKhoaDeXuat.Enabled = bll.DuocDeXuat(nhanXet);
-            btnLuuNhanXet.Enabled = bll.DuocDeXuat(nhanXet);
+            GiaoDien.BatNut(btnLuuNhanXet, bll.DuocDeXuat(nhanXet));
         }
 
         private void btnLuuNhanXet_Click(object sender, EventArgs e)
