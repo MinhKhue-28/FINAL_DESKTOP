@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
-using FINAL_DESKTOP.Modules.TuyenSinh.GUI;
+using FINAL_DESKTOP.Modules.TuyenSinh;
 
 namespace FINAL_DESKTOP.Main
 {

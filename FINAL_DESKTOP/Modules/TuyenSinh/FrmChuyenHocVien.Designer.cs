@@ -1,4 +1,4 @@
-﻿namespace FINAL_DESKTOP.Modules.TuyenSinh.GUI
+﻿namespace FINAL_DESKTOP.Modules.TuyenSinh
 {
     partial class FrmChuyenHocVien
     {
