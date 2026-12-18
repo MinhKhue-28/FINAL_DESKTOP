@@ -139,9 +139,12 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
 
         // Một học viên có thỏa một dòng điều kiện không (đã kiểm tra hợp lệ trước đó)
         private bool ThoaDieuKien(ComboBox cboChiTieu, ComboBox cboToanTu, TextBox txtGiaTri,
-            string hoTen, double tyLe, int vang, int vangLienTiep)
+            string hoTen, int soBuoi, double tyLe, int vang, int vangLienTiep)
         {
             string toanTu = cboToanTu.Text;
+
+            // Chưa điểm danh buổi nào thì chưa có tỷ lệ: không khớp điều kiện tỷ lệ nào
+            if (cboChiTieu.Text == "Tỷ lệ có mặt (%)" && soBuoi == 0) return false;
 
             if (cboChiTieu.Text == "Họ tên")   // không phân biệt hoa thường
             {
@@ -165,14 +168,14 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
         }
 
         // Ghép 2 dòng điều kiện bằng VÀ / HOẶC. Dòng nào "(Không lọc)" thì bỏ qua.
-        private bool ThoaLocNangCao(string hoTen, double tyLe, int vang, int vangLienTiep)
+        private bool ThoaLocNangCao(string hoTen, int soBuoi, double tyLe, int vang, int vangLienTiep)
         {
             bool co1 = cboChiTieu1.SelectedIndex > 0;
             bool co2 = cboChiTieu2.SelectedIndex > 0;
             if (!co1 && !co2) return true;
 
-            bool thoa1 = co1 && ThoaDieuKien(cboChiTieu1, cboToanTu1, txtGiaTri1, hoTen, tyLe, vang, vangLienTiep);
-            bool thoa2 = co2 && ThoaDieuKien(cboChiTieu2, cboToanTu2, txtGiaTri2, hoTen, tyLe, vang, vangLienTiep);
+            bool thoa1 = co1 && ThoaDieuKien(cboChiTieu1, cboToanTu1, txtGiaTri1, hoTen, soBuoi, tyLe, vang, vangLienTiep);
+            bool thoa2 = co2 && ThoaDieuKien(cboChiTieu2, cboToanTu2, txtGiaTri2, hoTen, soBuoi, tyLe, vang, vangLienTiep);
             if (!co2) return thoa1;
             if (!co1) return thoa2;
             if (cboKetHop.Text == "HOẶC") return thoa1 || thoa2;
@@ -300,7 +303,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
 
                     // B4. Lọc: chỉ học viên bị cảnh báo, rồi Lọc nâng cao
                     if (chkChiCanhBao.Checked && canhBao == "") continue;
-                    if (!ThoaLocNangCao(hv.HoTen, tyLe, vang, chuoiDaiNhat)) continue;
+                    if (!ThoaLocNangCao(hv.HoTen, lichSu.Count, tyLe, vang, chuoiDaiNhat)) continue;
 
                     bang.Rows.Add(hv.MaHV, hv.HoTen, lichSu.Count, coMat, vang, tyLeChu, tyLe, chuoiDaiNhat, canhBao);
                 }
