@@ -20,6 +20,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1652.0" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
     <Reference Include="System" />
@@ -53,6 +54,7 @@
     <Compile Include="Modules\DangNhap\FrmDangNhap.Designer.cs"><DependentUpon>FrmDangNhap.cs</DependentUpon></Compile>
     <EmbeddedResource Include="Modules\DangNhap\FrmDangNhap.resx"><DependentUpon>FrmDangNhap.cs</DependentUpon></EmbeddedResource>
     <Compile Include="Modules\DangNhap\FrmDangNhap.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.cs"><SubType>UserControl</SubType></Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
