@@ -20,6 +20,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1652.0" />
+    <PackageReference Include="Microsoft.SqlServer.Types" Version="14.0.314.76" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
     <Reference Include="System" />
@@ -51,6 +53,7 @@
     <EntityDeploy Include="Data\EntityFramework\QLTT.edmx" />
     <Compile Include="Common\MatKhau.cs" />
     <Compile Include="Modules\DangNhap\FrmDangNhap.Designer.cs"><DependentUpon>FrmDangNhap.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\R05_ChuyenCan.rdlc" />
     <EmbeddedResource Include="Modules\DangNhap\FrmDangNhap.resx"><DependentUpon>FrmDangNhap.cs</DependentUpon></EmbeddedResource>
     <Compile Include="Modules\DangNhap\FrmDangNhap.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Program.cs" />
@@ -64,6 +67,12 @@
     <Compile Include="Main\FrmMain.HocTap.cs">
       <DependentUpon>FrmMain.cs</DependentUpon>
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\ucR05ChuyenCan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\ucR05ChuyenCan.Designer.cs">
+      <DependentUpon>ucR05ChuyenCan.cs</DependentUpon>
     </Compile>
     <Compile Include="Modules\HocTap\ucHocTap.cs">
       <SubType>UserControl</SubType>
