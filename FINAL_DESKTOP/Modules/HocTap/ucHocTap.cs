@@ -85,7 +85,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -216,7 +216,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải buổi học: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -304,7 +304,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải điểm danh: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -385,7 +385,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 string lyDo = LyDoKhongDuocDiemDanh(db, buoi, dgvDiemDanh.Rows.Count);
                 if (lyDo != "")
                 {
-                    MessageBox.Show(lyDo);
+                    GiaoDien.BaoLoi(lyDo);
                     return;
                 }
 
@@ -397,7 +397,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                     string trangThai = Convert.ToString(dong.Cells["TrangThai"].Value);
                     if (trangThai != "Có mặt" && trangThai != "Đi trễ" && !LaVang(trangThai))
                     {
-                        MessageBox.Show("Trạng thái điểm danh của " + dong.Cells["HoTen"].Value + " không hợp lệ.");
+                        GiaoDien.BaoLoi("Trạng thái điểm danh của " + dong.Cells["HoTen"].Value + " không hợp lệ.");
                         return;   // chưa SaveChanges nên chưa có gì bị lưu
                     }
 
@@ -433,7 +433,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu điểm danh: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -552,7 +552,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải chuyên cần: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -672,7 +672,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải bảng điểm: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -686,12 +686,12 @@ namespace FINAL_DESKTOP.Modules.HocTap
             // B1. Kiểm tra quyền trên dữ liệu mới nhất trong CSDL
             if (lop.TrangThaiBangDiem == "Đã chốt")
             {
-                MessageBox.Show("Bảng điểm đã chốt, không thể sửa điểm.");
+                GiaoDien.BaoLoi("Bảng điểm đã chốt, không thể sửa điểm.");
                 return false;
             }
             if (vaiTro != "GV" || lop.MaGVPhuTrach != maGV)
             {
-                MessageBox.Show("Bạn không có quyền nhập điểm lớp này.");
+                GiaoDien.BaoLoi("Bạn không có quyền nhập điểm lớp này.");
                 return false;
             }
 
@@ -716,13 +716,13 @@ namespace FINAL_DESKTOP.Modules.HocTap
                     decimal so;
                     if (!decimal.TryParse(chu, NumberStyles.Number, CultureInfo.InvariantCulture, out so))
                     {
-                        MessageBox.Show(hoTen + ": điểm phải là số.");
+                        GiaoDien.BaoLoi(hoTen + ": điểm phải là số.");
                         return false;   // chưa SaveChanges nên chưa có gì bị lưu
                     }
                     string loi = KiemTraDiem(dsBai[j], so);
                     if (loi != "")
                     {
-                        MessageBox.Show(hoTen + " - " + TenBai(dsBai[j]) + ": " + loi);
+                        GiaoDien.BaoLoi(hoTen + " - " + TenBai(dsBai[j]) + ": " + loi);
                         return false;
                     }
                     diem[j] = so;
@@ -782,7 +782,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu điểm: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -797,7 +797,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 if (!LuuDiem()) return;
                 if (dgvDiem.Rows.Count == 0)
                 {
-                    MessageBox.Show("Lớp chưa có học viên.");
+                    GiaoDien.BaoLoi("Lớp chưa có học viên.");
                     return;
                 }
 
@@ -817,7 +817,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                     for (int i = 0; i < thieu.Count && i < 10; i++)   // hiện tối đa 10 dòng
                         danhSach += "\n" + thieu[i];
                     if (thieu.Count > 10) danhSach += "\n...";
-                    MessageBox.Show("Chưa nhập đủ điểm, không thể chốt bảng điểm:" + danhSach);
+                    GiaoDien.BaoLoi("Chưa nhập đủ điểm, không thể chốt bảng điểm:" + danhSach);
                     Load_BangDiem();
                     return;
                 }
@@ -831,7 +831,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi chốt bảng điểm: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
             Load_BangDiem();
         }
@@ -847,12 +847,12 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 LopHoc lop = db.LopHocs.Find(maLopKQ);
                 if (vaiTro != "QL")
                 {
-                    MessageBox.Show("Bạn không có quyền mở khóa bảng điểm.");
+                    GiaoDien.BaoLoi("Bạn không có quyền mở khóa bảng điểm.");
                     return;
                 }
                 if (lop.TrangThaiBangDiem != "Đã chốt")
                 {
-                    MessageBox.Show("Bảng điểm chưa được chốt.");
+                    GiaoDien.BaoLoi("Bảng điểm chưa được chốt.");
                     return;
                 }
                 lop.TrangThaiBangDiem = "Chưa chốt";
@@ -862,7 +862,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi mở khóa: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
             Load_BangDiem();
         }
@@ -923,7 +923,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải nhận xét: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -931,7 +931,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
         {
             if (maGhiDanhNX == null)
             {
-                MessageBox.Show("Vui lòng chọn một học viên đã có kết quả trong danh sách.");
+                MessageBox.Show("Vui lòng chọn một học viên trong danh sách.");
                 return;
             }
             try
@@ -947,7 +947,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 bool duocDeXuat = duocNhanXet || vaiTro == "TV";
                 if (!duocDeXuat)
                 {
-                    MessageBox.Show("Bạn không có quyền nhận xét học viên này.");
+                    GiaoDien.BaoLoi("Bạn không có quyền nhận xét học viên này.");
                     return;
                 }
 
@@ -963,7 +963,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lưu nhận xét: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
     }
