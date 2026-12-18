@@ -329,10 +329,10 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
                 GiaoDien.BaoLoi("Khách hàng mới không thể chọn trạng thái Đã đăng ký.");
                 return;
             }
-            if (!XacNhanTrung("")) return;
-
             try
             {
+                if (!XacNhanTrung("")) return;   // dò trùng cũng đọc DB nên để trong try
+
                 QLTTEntities db = new QLTTEntities();
                 KhachHangTiemNang k = new KhachHangTiemNang();
                 List<string> maDaCo = (from x in db.KhachHangTiemNangs select x.MaKHTN).ToList();
