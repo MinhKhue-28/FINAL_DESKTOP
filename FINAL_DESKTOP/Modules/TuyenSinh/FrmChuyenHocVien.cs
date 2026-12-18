@@ -63,7 +63,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải khách hàng: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
             dtpNgaySinh_ValueChanged(null, null);
         }
@@ -126,12 +126,12 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
                 // B1. Kiểm tra: phải là nhân viên, và khách chưa gắn hồ sơ nào
                 if (maNV == null)
                 {
-                    MessageBox.Show("Bạn không có quyền lập hồ sơ học viên.");
+                    GiaoDien.BaoLoi("Bạn không có quyền lập hồ sơ học viên.");
                     return;
                 }
                 if (k.MaHV != null)
                 {
-                    MessageBox.Show("Khách hàng đã có hồ sơ học viên " + k.MaHV + ".");
+                    GiaoDien.BaoLoi("Khách hàng đã có hồ sơ học viên " + k.MaHV + ".");
                     return;
                 }
 
@@ -142,7 +142,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
                     int soKhach = (from x in db.KhachHangTiemNangs where x.MaHV == maHVCu select x).Count();
                     if (soKhach > 0)
                     {
-                        MessageBox.Show("Hồ sơ học viên " + maHVCu + " đã gắn với khách hàng khác.");
+                        GiaoDien.BaoLoi("Hồ sơ học viên " + maHVCu + " đã gắn với khách hàng khác.");
                         return;
                     }
                     maHV = maHVCu;
@@ -153,7 +153,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
                     string loi = KiemTraHoSo();
                     if (loi != "")
                     {
-                        MessageBox.Show(loi);
+                        GiaoDien.BaoLoi(loi);
                         return;
                     }
                     HocVien hv = new HocVien();
@@ -187,13 +187,13 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
                 k.LyDoTuChoi = null;
                 db.SaveChanges();
 
-                if (chkLienKet.Checked) MessageBox.Show("Liên kết hồ sơ học viên " + maHV + " thành công!");
-                else MessageBox.Show("Tạo hồ sơ học viên " + maHV + " thành công!");
+                if (chkLienKet.Checked) GiaoDien.ThongBao("Liên kết hồ sơ học viên " + maHV + " thành công!");
+                else GiaoDien.ThongBao("Tạo hồ sơ học viên " + maHV + " thành công!");
                 DialogResult = DialogResult.OK;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi lập hồ sơ học viên: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
     }

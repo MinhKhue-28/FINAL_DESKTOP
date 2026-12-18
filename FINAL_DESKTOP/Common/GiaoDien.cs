@@ -115,7 +115,7 @@ namespace FINAL_DESKTOP.Common
         }
 
         // Hiện lỗi bắt được trong try-catch:
-        // - ArgumentException do BLL ném ra (vi phạm luật) -> hiện đúng câu BLL viết
+        // - ArgumentException (vi phạm luật) -> hiện đúng câu lỗi
         // - lỗi khác (mất kết nối SQL Server...) -> báo lỗi kết nối, chi tiết ghi ra cửa sổ Output
         public static void BaoLoi(Exception ex)
         {
