@@ -65,19 +65,16 @@
       <DependentUpon>FrmMain.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\DTO\TuyenSinhDTO.cs" />
-    <Compile Include="Modules\TuyenSinh\DAL\TuyenSinhDAL.cs" />
-    <Compile Include="Modules\TuyenSinh\BLL\TuyenSinhBLL.cs" />
-    <Compile Include="Modules\TuyenSinh\GUI\ucTuyenSinh.cs">
+    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\GUI\ucTuyenSinh.Designer.cs">
+    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.Designer.cs">
       <DependentUpon>ucTuyenSinh.cs</DependentUpon>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\GUI\FrmChuyenHocVien.cs">
+    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Modules\TuyenSinh\GUI\FrmChuyenHocVien.Designer.cs">
+    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.Designer.cs">
       <DependentUpon>FrmChuyenHocVien.cs</DependentUpon>
     </Compile>
   </ItemGroup>
