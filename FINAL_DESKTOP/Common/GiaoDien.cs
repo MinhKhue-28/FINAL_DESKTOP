@@ -47,6 +47,16 @@ namespace FINAL_DESKTOP.Common
             nut.Cursor = Cursors.Hand;
         }
 
+        // Bật / tắt nút chính (nền xanh đậm).
+        // Nút bị tắt thì Windows tô chữ màu xám, nằm trên nền xanh đậm sẽ không đọc được,
+        // nên đổi nền sang xám nhạt cho dễ nhìn.
+        public static void BatNut(Button nut, bool duocBam)
+        {
+            nut.Enabled = duocBam;
+            if (duocBam) nut.BackColor = XanhDam;
+            else nut.BackColor = Color.Gainsboro;
+        }
+
         // Tiêu đề màn hình: Segoe UI 15 đậm, xanh đậm
         public static void TieuDe(Label lbl)
         {
