@@ -65,7 +65,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -253,7 +253,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải khách hàng: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -320,13 +320,13 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             string loi = KiemTraKhach();
             if (loi != "")
             {
-                MessageBox.Show(loi);
+                GiaoDien.BaoLoi(loi);
                 return;
             }
             // "Đã đăng ký" chỉ có được qua nút Chuyển học viên (vì phải lập hồ sơ)
             if (cboTrangThai.Text == "Đã đăng ký")
             {
-                MessageBox.Show("Khách hàng mới không thể chọn trạng thái Đã đăng ký.");
+                GiaoDien.BaoLoi("Khách hàng mới không thể chọn trạng thái Đã đăng ký.");
                 return;
             }
             if (!XacNhanTrung("")) return;
@@ -349,7 +349,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi thêm khách hàng: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -364,7 +364,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             string loi = KiemTraKhach();
             if (loi != "")
             {
-                MessageBox.Show(loi);
+                GiaoDien.BaoLoi(loi);
                 return;
             }
 
@@ -376,12 +376,12 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
                 // Luật trạng thái "Đã đăng ký"
                 if (k.MaHV != null && cboTrangThai.Text != "Đã đăng ký")
                 {
-                    MessageBox.Show("Khách hàng đã là học viên " + k.MaHV + ", không thể đổi trạng thái.");
+                    GiaoDien.BaoLoi("Khách hàng đã là học viên " + k.MaHV + ", không thể đổi trạng thái.");
                     return;
                 }
                 if (k.MaHV == null && cboTrangThai.Text == "Đã đăng ký")
                 {
-                    MessageBox.Show("Vui lòng dùng chức năng Chuyển học viên để chuyển sang Đã đăng ký.");
+                    GiaoDien.BaoLoi("Vui lòng dùng chức năng Chuyển học viên để chuyển sang Đã đăng ký.");
                     return;
                 }
                 if (!XacNhanTrung(k.MaKHTN)) return;
@@ -414,7 +414,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi sửa khách hàng: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -447,7 +447,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tìm kiếm: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -549,7 +549,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi gợi ý lớp: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -568,14 +568,14 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
         {
             if (vaiTro != "QL")
             {
-                MessageBox.Show("Bạn không có quyền xem báo cáo này.");
+                GiaoDien.BaoLoi("Bạn không có quyền xem báo cáo này.");
                 return;
             }
             DateTime tuNgay = dtpTuNgay.Value.Date;
             DateTime denNgay = dtpDenNgay.Value.Date;
             if (tuNgay > denNgay)
             {
-                MessageBox.Show("Từ ngày không được lớn hơn Đến ngày.");
+                GiaoDien.BaoLoi("Từ ngày không được lớn hơn Đến ngày.");
                 return;
             }
 
@@ -592,7 +592,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
                                               select k).ToList();
                 if (ds.Count == 0)
                 {
-                    MessageBox.Show("Không có dữ liệu tuyển sinh trong khoảng thời gian đã chọn.");
+                    GiaoDien.BaoLoi("Không có dữ liệu tuyển sinh trong khoảng thời gian đã chọn.");
                     return;
                 }
 
@@ -636,7 +636,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi thống kê: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
