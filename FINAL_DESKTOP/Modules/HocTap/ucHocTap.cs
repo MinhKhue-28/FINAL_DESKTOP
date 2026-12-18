@@ -325,6 +325,18 @@ namespace FINAL_DESKTOP.Modules.HocTap
             txtVang.Text = vang.ToString();
         }
 
+        // Chọn trạng thái trong ô ComboBox thì ghi ngay vào ô (mặc định lưới chờ rời khỏi ô mới ghi)
+        private void dgvDiemDanh_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (dgvDiemDanh.IsCurrentCellDirty) dgvDiemDanh.CommitEdit(DataGridViewDataErrorContexts.Commit);
+        }
+
+        // Đổi trạng thái một học viên thì đếm lại sĩ số / có mặt / đi trễ / vắng ngay
+        private void dgvDiemDanh_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0) DemDiemDanh();
+        }
+
         // Đặt nhanh cả lớp "Có mặt", sau đó chỉ cần sửa vài bạn vắng
         private void btnTatCaCoMat_Click(object sender, EventArgs e)
         {

@@ -303,6 +303,8 @@
             // dgvDiemDanh
             // 
             this.dgvDiemDanh.AllowUserToAddRows = false;
+            this.dgvDiemDanh.CurrentCellDirtyStateChanged += new System.EventHandler(this.dgvDiemDanh_CurrentCellDirtyStateChanged);
+            this.dgvDiemDanh.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiemDanh_CellValueChanged);
             this.dgvDiemDanh.AllowUserToDeleteRows = false;
             this.dgvDiemDanh.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvDiemDanh.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
