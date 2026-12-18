@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using Microsoft.Reporting.WinForms;
+using FINAL_DESKTOP.Common;
 
 namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
 {
@@ -61,7 +62,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
 
@@ -222,14 +223,14 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
             DateTime denNgay = dtpDenNgay.Value.Date;
             if (tuNgay > denNgay)
             {
-                MessageBox.Show("Từ ngày không được lớn hơn Đến ngày.");
+                GiaoDien.BaoLoi("Từ ngày không được lớn hơn Đến ngày.");
                 return;
             }
             string loi = KiemTraDieuKien(cboChiTieu1, cboToanTu1, txtGiaTri1);
             if (loi == "") loi = KiemTraDieuKien(cboChiTieu2, cboToanTu2, txtGiaTri2);
             if (loi != "")
             {
-                MessageBox.Show(loi);
+                GiaoDien.BaoLoi(loi);
                 return;
             }
 
@@ -326,7 +327,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi xem báo cáo: " + ex.Message);
+                GiaoDien.BaoLoi(ex);
             }
         }
     }
