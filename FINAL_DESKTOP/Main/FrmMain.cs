@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using FINAL_DESKTOP.Common;
 using FINAL_DESKTOP.Data.EntityFramework;
 using FINAL_DESKTOP.Modules.HocVien.GUI;
+using FINAL_DESKTOP.Modules.PhongHoc.GUI;
 using System.Windows.Forms;
 
 namespace FINAL_DESKTOP.Main
@@ -12,6 +13,7 @@ namespace FINAL_DESKTOP.Main
     {
         private TaiKhoan taiKhoan;
         private UcHocVien ucHocVien;
+        private UcPhongHoc ucPhongHoc;
 
         public FrmMain()
         {
@@ -36,6 +38,7 @@ namespace FINAL_DESKTOP.Main
         private void TrangChu_Click(object sender, EventArgs e)
         {
             ucHocVien?.Hide();
+            ucPhongHoc?.Hide();
             DongDoiMatKhau();
             pnlThongTin.Hide();
         }
@@ -54,6 +57,19 @@ namespace FINAL_DESKTOP.Main
             ucHocVien.BringToFront();
         }
 
+        private void PhongHoc_Click(object sender, EventArgs e)
+        {
+            DongDoiMatKhau();
+            pnlThongTin.Hide();
+            if (ucPhongHoc == null)
+            {
+                ucPhongHoc = new UcPhongHoc(taiKhoan) { Dock = DockStyle.Fill };
+                pnlNoiDung.Controls.Add(ucPhongHoc);
+            }
+            ucPhongHoc.Show();
+            ucPhongHoc.BringToFront();
+        }
+
         private void DongDoiMatKhau()
         {
             pnlNoiDung.AutoScrollPosition = System.Drawing.Point.Empty;
@@ -67,6 +83,7 @@ namespace FINAL_DESKTOP.Main
         private void ThongTin_Click(object sender, EventArgs e)
         {
             ucHocVien?.Hide();
+            ucPhongHoc?.Hide();
             DongDoiMatKhau();
             pnlThongTin.Show();
         }
@@ -103,6 +120,7 @@ namespace FINAL_DESKTOP.Main
         private void DoiMatKhau_Click(object sender, EventArgs e)
         {
             ucHocVien?.Hide();
+            ucPhongHoc?.Hide();
             pnlThongTin.Show();
             pnlDoiMatKhau.Show();
             pnlNoiDung.ScrollControlIntoView(pnlDoiMatKhau);

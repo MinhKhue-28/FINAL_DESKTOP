@@ -226,5 +226,14 @@
       <SubType>UserControl</SubType>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\PhongHoc\Data\PhongHocService.cs" />
+    <Compile Include="Modules\PhongHoc\GUI\UcPhongHoc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\PhongHoc\GUI\FrmPhongHoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
