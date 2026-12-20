@@ -25,5 +25,20 @@ namespace FINAL_DESKTOP.Common
                 return khac == 0;
             }
         }
+
+        internal static string BamMatKhau(string matKhau)
+        {
+            byte[] salt = new byte[16];
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(salt);
+            }
+
+            using (var bam = new Rfc2898DeriveBytes(matKhau, salt, 600000, HashAlgorithmName.SHA256))
+            {
+                return "PBKDF2-SHA256$600000$" + Convert.ToBase64String(salt)
+                    + "$" + Convert.ToBase64String(bam.GetBytes(32));
+            }
+        }
     }
 }

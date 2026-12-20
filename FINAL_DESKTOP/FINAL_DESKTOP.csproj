@@ -235,5 +235,10 @@
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\DangKy\FrmDangKy.Designer.cs"><DependentUpon>FrmDangKy.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Modules\DangKy\FrmDangKy.resx"><DependentUpon>FrmDangKy.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Modules\DangKy\FrmDangKy.cs"><SubType>Form</SubType></Compile>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
