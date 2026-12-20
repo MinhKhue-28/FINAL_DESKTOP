@@ -82,7 +82,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
         private void txtMaHocVien_Leave(object sender, EventArgs e)
         {
             QLTTEntities db = new QLTTEntities();
-            HocVien hv = db.HocViens.Find(txtMaHocVien.Text.Trim());
+            Data.EntityFramework.HocVien hv = db.HocViens.Find(txtMaHocVien.Text.Trim());
             if (hv != null)
             {
                 txtHoTen.Text = hv.HoTen;
