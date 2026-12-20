@@ -253,5 +253,15 @@
       <DependentUpon>ucHocTap.cs</DependentUpon>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SqlServer.Types" Version="14.0.314.76" />
+    <EmbeddedResource Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\R05_ChuyenCan.rdlc" />
+    <Compile Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\ucR05ChuyenCan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\ucR05ChuyenCan.Designer.cs">
+      <DependentUpon>ucR05ChuyenCan.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
