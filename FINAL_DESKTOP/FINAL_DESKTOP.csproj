@@ -183,5 +183,48 @@
     <None Include="Modules\GhiDanh\Services\.gitkeep" />
     <None Include="Modules\GhiDanh\ThanhToan\VietQR\.gitkeep" />
   </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Xml.Linq" />
+    <EmbeddedResource Include="Modules\HocVien\GUI\FrmXuatExcelHocVien.resx">
+      <DependentUpon>FrmXuatExcelHocVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Modules\HocVien\BLL\ExcelHocVienHelper.cs" />
+    <Compile Include="Modules\HocVien\BLL\HocVienBLL.cs" />
+    <Compile Include="Modules\HocVien\DAL\HocVienDAL.cs" />
+    <Compile Include="Modules\HocVien\DTO\DongNhapExcelHocVien.cs" />
+    <Compile Include="Modules\HocVien\DTO\HocVienDTO.cs" />
+    <Compile Include="Modules\HocVien\GUI\FrmCapNhatHocVien.Designer.cs">
+      <DependentUpon>FrmCapNhatHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmCapNhatHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmChiTietHocVien.Designer.cs">
+      <DependentUpon>FrmChiTietHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmChiTietHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmNhapExcelHocVien.Designer.cs">
+      <DependentUpon>FrmNhapExcelHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmNhapExcelHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmXuatExcelHocVien.Designer.cs">
+      <DependentUpon>FrmXuatExcelHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmXuatExcelHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\UcHocVien.Designer.cs">
+      <DependentUpon>UcHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\UcHocVien.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
