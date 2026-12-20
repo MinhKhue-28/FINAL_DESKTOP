@@ -263,5 +263,23 @@
       <DependentUpon>ucR05ChuyenCan.cs</DependentUpon>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Main\FrmMain.TuyenSinh.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.Designer.cs">
+      <DependentUpon>ucTuyenSinh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.Designer.cs">
+      <DependentUpon>FrmChuyenHocVien.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

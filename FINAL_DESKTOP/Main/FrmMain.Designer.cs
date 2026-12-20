@@ -838,6 +838,7 @@
             this.btnTuyenSinh.Text = "Tuyển sinh";
             this.btnTuyenSinh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnTuyenSinh.UseVisualStyleBackColor = false;
+            this.btnTuyenSinh.Click += new System.EventHandler(this.TuyenSinh_Click);
             //
             // icoPhongHoc
             //
