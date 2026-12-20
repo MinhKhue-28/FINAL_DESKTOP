@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -116,6 +116,72 @@
   </ItemGroup>
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1652.0" />
+    <EmbeddedResource Include="Modules\GhiDanh\frmGhiDanh.resx">
+      <DependentUpon>frmGhiDanh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GhiDanh\GUI\ucBaoLuu.resx">
+      <DependentUpon>ucBaoLuu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GhiDanh\GUI\ucDanhSachGhiDanh.resx">
+      <DependentUpon>ucDanhSachGhiDanh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GhiDanh\GUI\ucThanhToan.resx">
+      <DependentUpon>ucThanhToan.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Modules\GhiDanh\frmGhiDanh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\frmGhiDanh.Designer.cs">
+      <DependentUpon>frmGhiDanh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucDanhSachGhiDanh.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucDanhSachGhiDanh.Designer.cs">
+      <DependentUpon>ucDanhSachGhiDanh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucTheoDoiHocPhi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucTheoDoiHocPhi.Designer.cs">
+      <DependentUpon>ucTheoDoiHocPhi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucBaoLuu.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucBaoLuu.Designer.cs">
+      <DependentUpon>ucBaoLuu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucThanhToan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucThanhToan.Designer.cs">
+      <DependentUpon>ucThanhToan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\PhieuThu\frmPhieuThu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\PhieuThu\frmPhieuThu.Designer.cs">
+      <DependentUpon>frmPhieuThu.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\GhiDanh\PhieuThu\frmPhieuThu.resx">
+      <DependentUpon>frmPhieuThu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GhiDanh\PhieuThu\rptPhieuThu.rdlc" />
+    <None Include="Modules\GhiDanh\PhieuThu\dsPhieuThu.xsc">
+      <DependentUpon>dsPhieuThu.xsd</DependentUpon>
+    </None>
+    <None Include="Modules\GhiDanh\PhieuThu\dsPhieuThu.xsd" />
+    <None Include="Modules\GhiDanh\GUI\.gitkeep" />
+    <None Include="Modules\GhiDanh\PhieuThu\.gitkeep" />
+    <None Include="Modules\GhiDanh\PhieuThu\dsPhieuThu.xss">
+      <DependentUpon>dsPhieuThu.xsd</DependentUpon>
+    </None>
+    <None Include="Modules\GhiDanh\Services\.gitkeep" />
+    <None Include="Modules\GhiDanh\ThanhToan\VietQR\.gitkeep" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
