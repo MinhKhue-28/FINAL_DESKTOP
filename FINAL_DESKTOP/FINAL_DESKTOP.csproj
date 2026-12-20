@@ -55,6 +55,12 @@
     <EmbeddedResource Include="Modules\DangNhap\FrmDangNhap.resx"><DependentUpon>FrmDangNhap.cs</DependentUpon></EmbeddedResource>
     <Compile Include="Modules\DangNhap\FrmDangNhap.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.cs"><SubType>UserControl</SubType></Compile>
+    <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.Designer.cs">
+      <DependentUpon>UcBaoCaoHocVienTheoThang.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\BaoCao\R01_HocVienTheoThang\R01_HocVienTheoThang.rdlc">
+      <LogicalName>FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang.R01_HocVienTheoThang.rdlc</LogicalName>
+    </EmbeddedResource>
     <Compile Include="Program.cs" />
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
