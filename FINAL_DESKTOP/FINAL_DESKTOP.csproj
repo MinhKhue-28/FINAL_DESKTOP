@@ -281,5 +281,8 @@
       <DependentUpon>FrmChuyenHocVien.cs</DependentUpon>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.cs"><SubType>UserControl</SubType></Compile>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
