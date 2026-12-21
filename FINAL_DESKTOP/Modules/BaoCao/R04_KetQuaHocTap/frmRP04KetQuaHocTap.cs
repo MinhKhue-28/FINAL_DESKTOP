@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using Microsoft.Reporting.WinForms;
+using FINAL_DESKTOP.Data.EntityFramework;
 
 namespace FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap
 {
