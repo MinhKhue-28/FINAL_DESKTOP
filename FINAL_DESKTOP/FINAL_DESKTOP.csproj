@@ -21,6 +21,7 @@
   <ItemGroup>
     <PackageReference Include="EntityFramework" Version="6.5.2" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Xml" />
     <Reference Include="System" />
@@ -93,6 +94,36 @@
     <EmbeddedResource Include="Modules\BaoCao\R01_HocVienTheoThang\R01_HocVienTheoThang.rdlc">
       <LogicalName>FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang.R01_HocVienTheoThang.rdlc</LogicalName>
     </EmbeddedResource>
+    <Compile Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.cs">
+      <DependentUpon>DataSetKetQua.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetKetQua.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R04_KetQuaHocTap\frmRP04KetQuaHocTap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R04_KetQuaHocTap\frmRP04KetQuaHocTap.Designer.cs">
+      <DependentUpon>frmRP04KetQuaHocTap.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\BaoCao\R04_KetQuaHocTap\frmRP04KetQuaHocTap.resx">
+      <DependentUpon>frmRP04KetQuaHocTap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\BaoCao\R04_KetQuaHocTap\RP04KetQuaHocTap.rdlc" />
+    <None Include="Modules\BaoCao\R04_KetQuaHocTap\.gitkeep" />
+    <None Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.xsc">
+      <DependentUpon>DataSetKetQua.xsd</DependentUpon>
+    </None>
+    <None Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetKetQua.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.xss">
+      <DependentUpon>DataSetKetQua.xsd</DependentUpon>
+    </None>
     <Compile Include="Program.cs" />
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
