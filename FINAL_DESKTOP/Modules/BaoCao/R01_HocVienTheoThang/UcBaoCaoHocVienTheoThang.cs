@@ -12,7 +12,7 @@ using Microsoft.Reporting.WinForms;
 namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
 {
     // Khi dùng menu Báo cáo, đăng ký QuayLai để hiển thị lại màn chính.
-    public sealed class UcBaoCaoHocVienTheoThang : UserControl
+    public sealed partial class UcBaoCaoHocVienTheoThang : UserControl
     {
         private static readonly Color Xanh = Color.FromArgb(33, 62, 115);
         private static readonly CultureInfo VanHoa = CultureInfo.GetCultureInfo("vi-VN");
@@ -23,15 +23,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             Dock = DockStyle.Fill, AutoScroll = true, WrapContents = false,
             FlowDirection = FlowDirection.TopDown
         };
-        private readonly TableLayoutPanel khung = new TableLayoutPanel
-        {
-            Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6
-        };
         private readonly List<DieuKien> dieuKiens = new List<DieuKien>();
-        private readonly ReportViewer viewer = new ReportViewer
-        {
-            Dock = DockStyle.Fill, ProcessingMode = ProcessingMode.Local, ShowToolBar = false
-        };
         private readonly Button btnIn = Nut("In");
         private readonly Button btnExcel = Nut("Xuất Excel");
         private readonly Button btnPdf = Nut("Xuất PDF");
@@ -45,24 +37,12 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
 
         public UcBaoCaoHocVienTheoThang()
         {
-            Name = "UcBaoCaoHocVienTheoThang";
-            Size = new Size(1040, 680);
-            BackColor = Color.White;
-            Font = new Font("Segoe UI", 10);
-            Padding = new Padding(16);
+            InitializeComponent();
             tuThang.Value = DateTime.Today.AddMonths(-2);
             denThang.Value = DateTime.Today;
             tuThang.ValueChanged += ThayDoiBoLoc;
             denThang.ValueChanged += ThayDoiBoLoc;
 
-            khung.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 52));
-            khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 47));
-            khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 0));
-            khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
-            khung.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-            khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
-            Controls.Add(khung);
 
             var quayLai = Nut("← Quay lại");
             quayLai.Click += (s, e) => QuayLai?.Invoke(this, EventArgs.Empty);
@@ -109,7 +89,6 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             khung.Controls.Add(boLoc, 0, 2);
             HienBoLoc(false);
             khung.Controls.Add(trangThai, 0, 3);
-            khung.Controls.Add(viewer, 0, 4);
             viewer.Visible = false;
 
             btnIn.Click += (s, e) => ThucHien(() => viewer.PrintDialog());
@@ -240,8 +219,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                 viewer.Reset();
                 viewer.ProcessingMode = ProcessingMode.Local;
                 viewer.ShowToolBar = false;
-                using (var doc = new StringReader(DinhNghiaRdlc))
-                    viewer.LocalReport.LoadReportDefinition(doc);
+                viewer.LocalReport.ReportEmbeddedResource = "FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang.R01_HocVienTheoThang.rdlc";
                 viewer.LocalReport.DataSources.Add(new ReportDataSource("BaoCaoR01", ketQua));
                 viewer.Visible = true;
                 viewer.RefreshReport();
@@ -421,425 +399,5 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             public int NghiHoc { get; set; }
             public bool LaTong { get; set; }
         }
-
-        // Mẫu RDLC quy định bố cục bảng khi xem, in và xuất file.
-        private const string DinhNghiaRdlc = @"<Report xmlns=""http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition"" xmlns:rd=""http://schemas.microsoft.com/SQLServer/reporting/reportdesigner"">
-  <DataSources>
-    <DataSource Name=""R01Nguon"">
-      <ConnectionProperties>
-        <DataProvider>System.Data.DataSet</DataProvider>
-        <ConnectString>/* Local Connection */</ConnectString>
-      </ConnectionProperties>
-    </DataSource>
-  </DataSources>
-  <DataSets>
-    <DataSet Name=""BaoCaoR01"">
-      <Query>
-        <DataSourceName>R01Nguon</DataSourceName>
-        <CommandText>/* Local Query */</CommandText>
-      </Query>
-      <Fields>
-        <Field Name=""Thang"">
-          <DataField>Thang</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name=""HocVienMoi"">
-          <DataField>HocVienMoi</DataField>
-          <rd:TypeName>System.Int32</rd:TypeName>
-        </Field>
-        <Field Name=""DangHoc"">
-          <DataField>DangHoc</DataField>
-          <rd:TypeName>System.Int32</rd:TypeName>
-        </Field>
-        <Field Name=""NghiHoc"">
-          <DataField>NghiHoc</DataField>
-          <rd:TypeName>System.Int32</rd:TypeName>
-        </Field>
-        <Field Name=""LaTong"">
-          <DataField>LaTong</DataField>
-          <rd:TypeName>System.Boolean</rd:TypeName>
-        </Field>
-      </Fields>
-    </DataSet>
-  </DataSets>
-  <Body>
-    <ReportItems>
-      <Textbox Name=""R01TieuDe"">
-        <CanGrow>true</CanGrow>
-        <Paragraphs>
-          <Paragraph>
-            <TextRuns>
-              <TextRun>
-                <Value>Bảng học viên theo tháng</Value>
-                <Style>
-                  <FontFamily>Segoe UI</FontFamily>
-                  <FontSize>16pt</FontSize>
-                  <FontWeight>Bold</FontWeight>
-                  <Color>#213E73</Color>
-                </Style>
-              </TextRun>
-            </TextRuns>
-            <Style>
-              <TextAlign>Center</TextAlign>
-            </Style>
-          </Paragraph>
-        </Paragraphs>
-        <Top>0in</Top>
-        <Left>0in</Left>
-        <Width>6.36in</Width>
-        <Height>0.38in</Height>
-        <Style>
-          <VerticalAlign>Middle</VerticalAlign>
-          <PaddingLeft>5pt</PaddingLeft>
-          <PaddingRight>5pt</PaddingRight>
-        </Style>
-      </Textbox>
-      <Tablix Name=""BangR01"">
-        <TablixBody>
-          <TablixColumns>
-            <TablixColumn>
-              <Width>1.37in</Width>
-            </TablixColumn>
-            <TablixColumn>
-              <Width>1.38in</Width>
-            </TablixColumn>
-            <TablixColumn>
-              <Width>2.06in</Width>
-            </TablixColumn>
-            <TablixColumn>
-              <Width>1.55in</Width>
-            </TablixColumn>
-          </TablixColumns>
-          <TablixRows>
-            <TablixRow>
-              <Height>0.32in</Height>
-              <TablixCells>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name=""DauThang"">
-                      <CanGrow>true</CanGrow>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>Tháng</Value>
-                              <Style>
-                                <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>Bold</FontWeight>
-                                <Color>#FFFFFF</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <Style>
-                        <Border>
-                          <Style>Solid</Style>
-                          <Color>#D4DDEB</Color>
-                        </Border>
-                        <BackgroundColor>#213E73</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>5pt</PaddingLeft>
-                        <PaddingRight>5pt</PaddingRight>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name=""DauHocVienMoi"">
-                      <CanGrow>true</CanGrow>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>Học viên mới</Value>
-                              <Style>
-                                <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>Bold</FontWeight>
-                                <Color>#FFFFFF</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <Style>
-                        <Border>
-                          <Style>Solid</Style>
-                          <Color>#D4DDEB</Color>
-                        </Border>
-                        <BackgroundColor>#213E73</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>5pt</PaddingLeft>
-                        <PaddingRight>5pt</PaddingRight>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name=""DauDangHoc"">
-                      <CanGrow>true</CanGrow>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>Đang học cuối tháng</Value>
-                              <Style>
-                                <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>Bold</FontWeight>
-                                <Color>#FFFFFF</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <Style>
-                        <Border>
-                          <Style>Solid</Style>
-                          <Color>#D4DDEB</Color>
-                        </Border>
-                        <BackgroundColor>#213E73</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>5pt</PaddingLeft>
-                        <PaddingRight>5pt</PaddingRight>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name=""DauNghiHoc"">
-                      <CanGrow>true</CanGrow>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>Nghỉ trong tháng</Value>
-                              <Style>
-                                <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>Bold</FontWeight>
-                                <Color>#FFFFFF</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <Style>
-                        <Border>
-                          <Style>Solid</Style>
-                          <Color>#D4DDEB</Color>
-                        </Border>
-                        <BackgroundColor>#213E73</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>5pt</PaddingLeft>
-                        <PaddingRight>5pt</PaddingRight>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-              </TablixCells>
-            </TablixRow>
-            <TablixRow>
-              <Height>0.32in</Height>
-              <TablixCells>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name=""R01Thang"">
-                      <CanGrow>true</CanGrow>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>=Fields!Thang.Value</Value>
-                              <Style>
-                                <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>=IIf(Fields!LaTong.Value, ""Bold"", ""Normal"")</FontWeight>
-                                <Color>#213E73</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Left</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <Style>
-                        <Border>
-                          <Style>Solid</Style>
-                          <Color>#D4DDEB</Color>
-                        </Border>
-                        <BackgroundColor>=IIf(Fields!LaTong.Value, ""#DFE9FC"", ""#FFFFFF"")</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>5pt</PaddingLeft>
-                        <PaddingRight>5pt</PaddingRight>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name=""R01HocVienMoi"">
-                      <CanGrow>true</CanGrow>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>=Fields!HocVienMoi.Value</Value>
-                              <Style>
-                                <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>=IIf(Fields!LaTong.Value, ""Bold"", ""Normal"")</FontWeight>
-                                <Color>#213E73</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <Style>
-                        <Border>
-                          <Style>Solid</Style>
-                          <Color>#D4DDEB</Color>
-                        </Border>
-                        <BackgroundColor>=IIf(Fields!LaTong.Value, ""#DFE9FC"", ""#FFFFFF"")</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>5pt</PaddingLeft>
-                        <PaddingRight>5pt</PaddingRight>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name=""R01DangHoc"">
-                      <CanGrow>true</CanGrow>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>=Fields!DangHoc.Value</Value>
-                              <Style>
-                                <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>=IIf(Fields!LaTong.Value, ""Bold"", ""Normal"")</FontWeight>
-                                <Color>#213E73</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <Style>
-                        <Border>
-                          <Style>Solid</Style>
-                          <Color>#D4DDEB</Color>
-                        </Border>
-                        <BackgroundColor>=IIf(Fields!LaTong.Value, ""#DFE9FC"", ""#FFFFFF"")</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>5pt</PaddingLeft>
-                        <PaddingRight>5pt</PaddingRight>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name=""R01NghiHoc"">
-                      <CanGrow>true</CanGrow>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>=Fields!NghiHoc.Value</Value>
-                              <Style>
-                                <FontFamily>Segoe UI</FontFamily>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>=IIf(Fields!LaTong.Value, ""Bold"", ""Normal"")</FontWeight>
-                                <Color>#213E73</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <Style>
-                        <Border>
-                          <Style>Solid</Style>
-                          <Color>#D4DDEB</Color>
-                        </Border>
-                        <BackgroundColor>=IIf(Fields!LaTong.Value, ""#DFE9FC"", ""#FFFFFF"")</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>5pt</PaddingLeft>
-                        <PaddingRight>5pt</PaddingRight>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-              </TablixCells>
-            </TablixRow>
-          </TablixRows>
-        </TablixBody>
-        <TablixColumnHierarchy>
-          <TablixMembers>
-            <TablixMember />
-            <TablixMember />
-            <TablixMember />
-            <TablixMember />
-          </TablixMembers>
-        </TablixColumnHierarchy>
-        <TablixRowHierarchy>
-          <TablixMembers>
-            <TablixMember>
-              <KeepWithGroup>After</KeepWithGroup>
-              <RepeatOnNewPage>true</RepeatOnNewPage>
-            </TablixMember>
-            <TablixMember>
-              <Group Name=""DongChiTiet"" />
-            </TablixMember>
-          </TablixMembers>
-        </TablixRowHierarchy>
-        <DataSetName>BaoCaoR01</DataSetName>
-        <Top>0.46in</Top>
-        <Left>0in</Left>
-        <Height>0.64in</Height>
-        <Width>6.36in</Width>
-      </Tablix>
-    </ReportItems>
-    <Height>1.10in</Height>
-  </Body>
-  <Width>6.36in</Width>
-  <Page>
-    <PageHeight>11.69in</PageHeight>
-    <PageWidth>8.27in</PageWidth>
-    <LeftMargin>0.75in</LeftMargin>
-    <RightMargin>0.75in</RightMargin>
-    <TopMargin>0.6in</TopMargin>
-    <BottomMargin>0.6in</BottomMargin>
-  </Page>
-</Report>";
     }
 }

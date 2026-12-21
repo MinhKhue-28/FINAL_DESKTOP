@@ -83,6 +83,13 @@
     <Compile Include="Modules\NhanSu\frmNhanSu.Designer.cs">
       <DependentUpon>frmNhanSu.cs</DependentUpon>
     </Compile>
+    <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.cs"><SubType>UserControl</SubType></Compile>
+    <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.Designer.cs">
+      <DependentUpon>UcBaoCaoHocVienTheoThang.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\BaoCao\R01_HocVienTheoThang\R01_HocVienTheoThang.rdlc">
+      <LogicalName>FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang.R01_HocVienTheoThang.rdlc</LogicalName>
+    </EmbeddedResource>
     <Compile Include="Program.cs" />
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
@@ -282,7 +289,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.cs"><SubType>UserControl</SubType></Compile>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
