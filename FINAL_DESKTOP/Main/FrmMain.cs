@@ -15,6 +15,8 @@ namespace FINAL_DESKTOP.Main
         {
             InitializeComponent();
             pnlTaiKhoan.Enabled = false;
+            btnGiangDay.Click += GiangDay_Click;
+            icoGiangDay.Click += GiangDay_Click;
         }
 
         public FrmMain(TaiKhoan tk) : this()
@@ -24,6 +26,12 @@ namespace FINAL_DESKTOP.Main
             lblTen.Text = tk.HoTen;
             lblVaiTro.Text = tk.VaiTro.TenVaiTro;
             DienThongTin();
+        }
+
+        private void GiangDay_Click(object sender, EventArgs e)
+        {
+            using (var form = new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay())
+                form.ShowDialog(this);
         }
 
         private void TaiKhoan_Click(object sender, EventArgs e)
