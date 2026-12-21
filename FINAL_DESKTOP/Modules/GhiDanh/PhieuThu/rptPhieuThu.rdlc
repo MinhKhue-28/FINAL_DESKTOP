@@ -112,28 +112,8 @@
             <Width>18cm</Width>
             <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
           </Textbox>
-          <Textbox Name="txtDiaChi">
-            <CanGrow>true</CanGrow>
-            <KeepTogether>true</KeepTogether>
-            <Paragraphs>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value>Địa chỉ: ....................................   |   Điện thoại: ....................</Value>
-                    <Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><Color>#666666</Color></Style>
-                  </TextRun>
-                </TextRuns>
-                <Style><TextAlign>Center</TextAlign></Style>
-              </Paragraph>
-            </Paragraphs>
-            <Top>0.8cm</Top>
-            <Left>0cm</Left>
-            <Height>0.6cm</Height>
-            <Width>18cm</Width>
-            <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
-          </Textbox>
           <Line Name="lnKe">
-            <Top>1.6cm</Top>
+            <Top>1cm</Top>
             <Left>1cm</Left>
             <Height>0cm</Height>
             <Width>16cm</Width>
@@ -153,7 +133,7 @@
                 <Style><TextAlign>Center</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>1.9cm</Top>
+            <Top>1.3cm</Top>
             <Left>0cm</Left>
             <Height>1cm</Height>
             <Width>18cm</Width>
@@ -166,14 +146,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=&quot;Số biên lai: &quot; &amp; First(Fields!SoBienLai.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>="Số biên lai: " &amp; First(Fields!SoBienLai.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>3.1cm</Top>
+            <Top>2.5cm</Top>
             <Left>1cm</Left>
             <Height>0.6cm</Height>
             <Width>8cm</Width>
@@ -186,14 +166,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=&quot;Ngày thu: &quot; &amp; Format(First(Fields!NgayThu.Value, &quot;DataSetPhieuThu&quot;), &quot;dd/MM/yyyy&quot;)</Value>
+                    <Value>="Ngày thu: " &amp; Format(First(Fields!NgayThu.Value, "DataSetPhieuThu"), "dd/MM/yyyy")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Right</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>3.1cm</Top>
+            <Top>2.5cm</Top>
             <Left>9cm</Left>
             <Height>0.6cm</Height>
             <Width>8cm</Width>
@@ -213,7 +193,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>4cm</Top>
+            <Top>3.4cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -226,14 +206,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!MaHV.Value, &quot;DataSetPhieuThu&quot;) &amp; &quot; – &quot; &amp; First(Fields!HoTen.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!MaHV.Value, "DataSetPhieuThu") &amp; " – " &amp; First(Fields!HoTen.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>4cm</Top>
+            <Top>3.4cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -253,7 +233,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>4.75cm</Top>
+            <Top>4.15cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -266,14 +246,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!MaGhiDanh.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!MaGhiDanh.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>4.75cm</Top>
+            <Top>4.15cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -293,7 +273,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>5.5cm</Top>
+            <Top>4.9cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -306,14 +286,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!MaLop.Value, &quot;DataSetPhieuThu&quot;) &amp; &quot; – &quot; &amp; First(Fields!TenLop.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!MaLop.Value, "DataSetPhieuThu") &amp; " – " &amp; First(Fields!TenLop.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>5.5cm</Top>
+            <Top>4.9cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -333,7 +313,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>6.25cm</Top>
+            <Top>5.65cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -346,14 +326,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!TenKhoaHoc.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!TenKhoaHoc.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>6.25cm</Top>
+            <Top>5.65cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -373,7 +353,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>7cm</Top>
+            <Top>6.4cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -386,14 +366,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!DotDong.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!DotDong.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>7cm</Top>
+            <Top>6.4cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -413,7 +393,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>7.75cm</Top>
+            <Top>7.15cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -426,14 +406,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=Format(First(Fields!SoTien.Value, &quot;DataSetPhieuThu&quot;), &quot;#,##0&quot;) &amp; &quot; đồng&quot;</Value>
+                    <Value>=Format(First(Fields!SoTien.Value, "DataSetPhieuThu"), "#,##0") &amp; " đồng"</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>7.75cm</Top>
+            <Top>7.15cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -453,7 +433,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>8.5cm</Top>
+            <Top>7.9cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -466,14 +446,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!BangChu.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!BangChu.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>8.5cm</Top>
+            <Top>7.9cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -493,7 +473,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>9.25cm</Top>
+            <Top>8.65cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -506,14 +486,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!PhuongThucThanhToan.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!PhuongThucThanhToan.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>9.25cm</Top>
+            <Top>8.65cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -533,7 +513,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>10cm</Top>
+            <Top>9.4cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -546,14 +526,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!MaGiaoDich.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!MaGiaoDich.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>10cm</Top>
+            <Top>9.4cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -573,7 +553,7 @@
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>10.75cm</Top>
+            <Top>10.15cm</Top>
             <Left>1cm</Left>
             <Height>0.75cm</Height>
             <Width>5.5cm</Width>
@@ -586,14 +566,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!GhiChu.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!GhiChu.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Left</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>10.75cm</Top>
+            <Top>10.15cm</Top>
             <Left>6.5cm</Left>
             <Height>0.75cm</Height>
             <Width>10.5cm</Width>
@@ -613,7 +593,7 @@
                 <Style><TextAlign>Center</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>12.3cm</Top>
+            <Top>11.7cm</Top>
             <Left>1cm</Left>
             <Height>0.6cm</Height>
             <Width>7cm</Width>
@@ -633,7 +613,7 @@
                 <Style><TextAlign>Center</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>12.9cm</Top>
+            <Top>12.3cm</Top>
             <Left>1cm</Left>
             <Height>0.5cm</Height>
             <Width>7cm</Width>
@@ -646,14 +626,14 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!HoTen.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!HoTen.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Center</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>14.6cm</Top>
+            <Top>14cm</Top>
             <Left>1cm</Left>
             <Height>0.6cm</Height>
             <Width>7cm</Width>
@@ -673,7 +653,7 @@
                 <Style><TextAlign>Center</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>12.3cm</Top>
+            <Top>11.7cm</Top>
             <Left>10cm</Left>
             <Height>0.6cm</Height>
             <Width>7cm</Width>
@@ -693,7 +673,7 @@
                 <Style><TextAlign>Center</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>12.9cm</Top>
+            <Top>12.3cm</Top>
             <Left>10cm</Left>
             <Height>0.5cm</Height>
             <Width>7cm</Width>
@@ -706,21 +686,21 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!NhanVienThu.Value, &quot;DataSetPhieuThu&quot;)</Value>
+                    <Value>=First(Fields!NhanVienThu.Value, "DataSetPhieuThu")</Value>
                     <Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color></Style>
                   </TextRun>
                 </TextRuns>
                 <Style><TextAlign>Center</TextAlign></Style>
               </Paragraph>
             </Paragraphs>
-            <Top>14.6cm</Top>
+            <Top>14cm</Top>
             <Left>10cm</Left>
             <Height>0.6cm</Height>
             <Width>7cm</Width>
             <Style><Border><Style>None</Style></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>5pt</PaddingLeft><PaddingRight>5pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
           </Textbox>
         </ReportItems>
-        <Height>15.5cm</Height>
+        <Height>14.9cm</Height>
         <Style />
       </Body>
       <Width>18cm</Width>

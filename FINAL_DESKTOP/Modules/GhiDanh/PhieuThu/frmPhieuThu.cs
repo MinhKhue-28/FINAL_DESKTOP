@@ -6,8 +6,7 @@ using FINAL_DESKTOP.Data.EntityFramework;
 
 namespace FINAL_DESKTOP.Modules.GhiDanh
 {
-    // Report phiếu thu học phí (làm theo slide Chương 7 - WinForm Report)
-    // Cách mở: new frmPhieuThu("PT043").ShowDialog();  hoặc truyền số biên lai "BL-2026-043"
+    // Report phiếu thu học phí 
     public partial class frmPhieuThu : Form
     {
         private string maPhieu = "";      // mã phiếu thu hoặc số biên lai cần xem
