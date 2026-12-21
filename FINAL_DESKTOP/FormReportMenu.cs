@@ -159,7 +159,11 @@ namespace FINAL_DESKTOP
         private void btnLoc_Click(object sender, EventArgs e) { NapBieuDo(); }
         private void btnBangHocVien_Click(object sender, EventArgs e) { }
         private void btnBangSiSo_Click(object sender, EventArgs e) { }
-        private void btnBangKetQua_Click(object sender, EventArgs e) { }
+        private void btnBangKetQua_Click(object sender, EventArgs e)
+        {
+            using (var form = new Modules.BaoCao.R04_KetQuaHocTap.frmRP04KetQuaHocTap())
+                form.ShowDialog(this);
+        }
         private void btnBangChuyenCan_Click(object sender, EventArgs e) { }
 
         
