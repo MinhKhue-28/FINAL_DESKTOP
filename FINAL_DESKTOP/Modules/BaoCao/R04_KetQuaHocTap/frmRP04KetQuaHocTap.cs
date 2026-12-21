@@ -10,6 +10,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap
 {
     public partial class frmRP04KetQuaHocTap : Form
     {
+        // Đọc hết lớp 1 lần lúc mở form, đổi khóa học thì lọc lại trong danh sách này, khỏi vô DB lại
         private List<LopHoc> danhSachLop;
 
         public frmRP04KetQuaHocTap()
@@ -22,11 +23,13 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap
             Close();
         }
 
+        // Xóa lọc: đưa ô Cột về mục đầu, ô toán tử với giá trị tự xóa theo
         private void btnXoaLoc_Click(object sender, EventArgs e)
         {
             cboCot.SelectedIndex = 0;
         }
 
+        // Mở form: nạp khóa học (có thêm dòng Tất cả khóa học), chưa chọn lớp thì khóa nút Xem
         private void frmRP04KetQuaHocTap_Load(object sender, EventArgs e)
         {
             cboCot.SelectedIndex = 0;
@@ -48,6 +51,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap
             }
         }
 
+        // Chọn khóa học thì ô Lớp chỉ còn lớp của khóa đó (chọn Tất cả thì maKhoa = null, hiện hết)
         private void cboKhoaHoc_SelectedIndexChanged(object sender, EventArgs e)
         {
             string maKhoa = cboKhoaHoc.SelectedValue as string;
@@ -58,6 +62,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap
             cboLop.DataSource = lop;
         }
 
+        // Chọn lớp thì hiện trạng thái bảng điểm, lớp đã chốt thì ghi thêm ngày chốt
         private void cboLop_SelectedIndexChanged(object sender, EventArgs e)
         {
             rvKetQua.Reset();
@@ -68,6 +73,8 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap
                 lblTrangThai.Text += lop.NgayChotDiem.Value.ToString(" 'ngày' dd/MM/yyyy");
         }
 
+        // Lọc nâng cao: chọn cột nào thì ô toán tử đổi theo cột đó
+        // Điểm thì so sánh lớn nhỏ, Kết quả chỉ có =, Mã HV/Họ tên thì Chứa hoặc =
         private void cboCot_SelectedIndexChanged(object sender, EventArgs e)
         {
             txtGiaTri.Clear();
@@ -84,11 +91,13 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap
                 cboToanTu.SelectedIndex = 0;
         }
 
+        // Nút Xem: lấy học viên đã duyệt của khóa/lớp đang chọn kèm điểm, lọc thêm theo ô nâng cao rồi đổ vào RDLC
         private void btnXem_Click(object sender, EventArgs e)
         {
             string maKhoa = cboKhoaHoc.SelectedValue as string;
             string maLop = cboLop.SelectedValue as string;
             string giaTri = txtGiaTri.Text.Trim();
+            // Có chọn lọc nâng cao mà chưa nhập giá trị thì báo
             if (txtGiaTri.Enabled && giaTri == "")
             {
                 MessageBox.Show("Vui lòng nhập giá trị cần tìm.");
@@ -155,6 +164,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap
                         return;
                     }
 
+                    // Gắn mẫu RP04KetQuaHocTap.rdlc, tên nguồn dữ liệu dsR04 phải trùng với tên trong rdlc
                     var report = rvKetQua.LocalReport;
                     report.ReportEmbeddedResource = GetType().Namespace + ".RP04KetQuaHocTap.rdlc";
                     report.DataSources.Add(new ReportDataSource("dsR04", ds));

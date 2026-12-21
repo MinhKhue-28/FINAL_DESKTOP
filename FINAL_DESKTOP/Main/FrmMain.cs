@@ -38,6 +38,7 @@ namespace FINAL_DESKTOP.Main
             DienThongTin();
         }
 
+        // Mở màn Giảng dạy (Băng): khóa học, lớp, lịch học. Mở thành cửa sổ riêng, đóng lại mới quay về form chính
         private void GiangDay_Click(object sender, EventArgs e)
         {
             using (var form = new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay())
