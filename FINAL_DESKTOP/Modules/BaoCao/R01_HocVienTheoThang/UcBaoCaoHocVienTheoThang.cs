@@ -12,10 +12,13 @@ using Microsoft.Reporting.WinForms;
 namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
 {
     // Khi dùng menu Báo cáo, đăng ký QuayLai để hiển thị lại màn chính.
+    // Báo cáo R01 (Khuê): số học viên mới, đang học và nghỉ học theo từng tháng, in hoặc xuất PDF/Excel
+    // Mẫu báo cáo ở R01_HocVienTheoThang.rdlc, ReportViewer (viewer) kéo sẵn trong Designer
     public sealed partial class UcBaoCaoHocVienTheoThang : UserControl
     {
         private static readonly Color Xanh = Color.FromArgb(33, 62, 115);
         private static readonly CultureInfo VanHoa = CultureInfo.GetCultureInfo("vi-VN");
+        // Các ô, nút trên màn hình. dieuKiens là các dòng điều kiện của Bộ lọc nâng cao
         private readonly DateTimePicker tuThang = TaoChonThang();
         private readonly DateTimePicker denThang = TaoChonThang();
         private readonly FlowLayoutPanel danhSachLoc = new FlowLayoutPanel
@@ -31,10 +34,13 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
         private readonly Button btnNangCao = Nut("Bộ lọc nâng cao");
         private readonly TableLayoutPanel boLoc;
         private readonly Button xoa = Nut("Xóa bộ lọc");
+        // true khi báo cáo đã hiện xong, lúc đó mới cho In/Xuất
         private bool coKetQua;
 
         public event EventHandler QuayLai;
 
+        // Dựng giao diện: hàng tiêu đề, hàng chọn tháng, khung bộ lọc nâng cao, dòng trạng thái, báo cáo, hàng nút In/Xuất
+        // Mặc định xem 3 tháng gần nhất
         public UcBaoCaoHocVienTheoThang()
         {
             InitializeComponent();
@@ -53,6 +59,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             quayLai.Anchor = tieuDe.Anchor = AnchorStyles.Left;
             khung.Controls.Add(Hang(quayLai, tieuDe), 0, 0);
 
+            // Hàng chọn khoảng tháng, nút mở bộ lọc nâng cao và nút Xem
             var xem = Nut("Xem");
             xem.BackColor = Xanh;
             xem.ForeColor = Color.White;
@@ -67,6 +74,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             }
             khung.Controls.Add(thanhLoc, 0, 1);
 
+            // Khung bộ lọc nâng cao: dòng tiêu đề cột, các dòng điều kiện, nút Thêm/Xóa điều kiện
             var loc = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3,
                 BackColor = Color.FromArgb(235, 240, 248), Padding = new Padding(6) };
             loc.RowStyles.Add(new RowStyle(SizeType.Absolute, 31));
@@ -91,6 +99,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             khung.Controls.Add(trangThai, 0, 3);
             viewer.Visible = false;
 
+            // Hàng nút In, Xuất Excel, Xuất PDF (chưa xem báo cáo thì khóa)
             btnIn.Click += (s, e) => ThucHien(() => viewer.PrintDialog());
             btnExcel.Click += (s, e) => Xuat("EXCELOPENXML", "xlsx", "Excel");
             btnPdf.Click += (s, e) => Xuat("PDF", "pdf", "PDF");
@@ -98,6 +107,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             chan.FlowDirection = FlowDirection.RightToLeft;
             khung.Controls.Add(chan, 0, 5);
             ChoPhepXuat(false);
+            // Báo cáo vẽ xong mà không lỗi thì mới mở nút In/Xuất
             viewer.RenderingComplete += (s, e) =>
             {
                 if (!viewer.Visible) return;
@@ -107,6 +117,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             };
         }
 
+        // Đổi tháng hoặc điều kiện lọc thì ẩn báo cáo cũ, nhắc bấm Xem lại cho đúng số liệu
         private void ThayDoiBoLoc(object sender, EventArgs e)
         {
             ChoPhepXuat(false);
@@ -114,6 +125,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             trangThai.Text = "Bấm Xem để cập nhật báo cáo.";
         }
 
+        // Mở/đóng khung bộ lọc nâng cao, tự chỉnh chiều cao theo số điều kiện
         private void HienBoLoc(bool hien)
         {
             boLoc.Visible = hien;
@@ -128,6 +140,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                 (dieuKiens.Count == 0 ? "Bộ lọc nâng cao ▼" : "Bộ lọc nâng cao (" + dieuKiens.Count + ") ▼");
         }
 
+        // Thêm 1 dòng điều kiện: VÀ/HOẶC, chỉ tiêu, toán tử, giá trị (Trong khoảng thì hiện thêm ô giá trị thứ 2), nút × để xóa dòng
         private void ThemDieuKien()
         {
             var loc = new DieuKien
@@ -171,6 +184,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             CapNhatKetHop();
         }
 
+        // Dòng điều kiện đầu tiên không có VÀ/HOẶC nên khóa ô Kết hợp của dòng đó
         private void CapNhatKetHop()
         {
             HienBoLoc(true);
@@ -179,6 +193,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                 dieuKiens[i].KetHop.Enabled = i > 0;
         }
 
+        // Nút Xem: kiểm tra khoảng tháng, tính số liệu từng tháng, lọc theo điều kiện, thêm dòng tổng rồi đổ vào báo cáo
         private void XemBaoCao()
         {
             ThucHien(() =>
@@ -195,6 +210,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                 ChoPhepXuat(false);
                 viewer.Visible = false;
                 trangThai.Text = "Đang tải báo cáo…";
+                // Tính số liệu tất cả các tháng rồi giữ lại tháng thỏa bộ lọc
                 List<DongR01> cacThang = TongHop(tu, den);
                 List<DongR01> ketQua = cacThang.Where(KhopDieuKien).ToList();
                 if (ketQua.Count == 0)
@@ -216,6 +232,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                     LaTong = true
                 });
 
+                // Đổ danh sách vào báo cáo RDLC (nguồn dữ liệu tên BaoCaoR01) và hiện lên
                 viewer.Reset();
                 viewer.ProcessingMode = ProcessingMode.Local;
                 viewer.ShowToolBar = false;
@@ -228,6 +245,10 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             });
         }
 
+        // Tính số liệu từng tháng trong khoảng đã chọn
+        //   Học viên mới: số hồ sơ lập trong tháng
+        //   Đang học: học viên có ghi danh đã duyệt, đã bắt đầu học và chưa kết thúc tính tới cuối tháng
+        //   Nghỉ học: học viên có ghi danh "Đã nghỉ" với ngày kết thúc rơi vào tháng đó
         private static List<DongR01> TongHop(DateTime tu, DateTime den)
         {
             DateTime het = den.AddMonths(1);
@@ -237,6 +258,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                     .Where(h => h.NgayLapHoSo >= tu && h.NgayLapHoSo < het)
                     .GroupBy(h => new { Nam = h.NgayLapHoSo.Year, Thang = h.NgayLapHoSo.Month })
                     .Select(g => new { g.Key.Nam, g.Key.Thang, So = g.Count() }).ToList();
+                // Chỉ tính ghi danh đã duyệt hoặc không cần duyệt
                 var ghiDanhHopLe = db.GhiDanhs.AsNoTracking()
                     .Where(g => g.TrangThaiDuyet == "Đã duyệt" || g.TrangThaiDuyet == "Không cần duyệt");
                 var lopDaBatDau = ghiDanhHopLe
@@ -272,6 +294,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
         }
 
         // VÀ được tính trước HOẶC, như khi kết hợp điều kiện SQL.
+        // Ví dụ: A VÀ B HOẶC C nghĩa là (A và B) hoặc C
         private bool KhopDieuKien(DongR01 dong)
         {
             bool nhomVa = true;
@@ -288,6 +311,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             return nhomVa;
         }
 
+        // Xuất báo cáo đang xem ra file PDF hoặc Excel
         private void Xuat(string dinhDang, string duoi, string ten)
         {
             if (!coKetQua) return;
@@ -306,12 +330,14 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             });
         }
 
+        // Bật/tắt 3 nút In, Excel, PDF
         private void ChoPhepXuat(bool bat)
         {
             coKetQua = bat;
             btnIn.Enabled = btnExcel.Enabled = btnPdf.Enabled = bat;
         }
 
+        // Chạy 1 việc, lỗi thì báo bằng hộp thoại thay vì làm văng app
         private void ThucHien(Action action)
         {
             try { action(); }
@@ -324,6 +350,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             }
         }
 
+        // Các hàm nhỏ tạo ô chọn tháng, nhãn, nút, combo... cùng 1 kiểu
         private static DateTime DauThang(DateTime d) => new DateTime(d.Year, d.Month, 1);
 
         private static DateTimePicker TaoChonThang() => new DateTimePicker
@@ -368,6 +395,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             Width = 85, Minimum = 0, Maximum = int.MaxValue, ThousandsSeparator = true
         };
 
+        // 1 dòng điều kiện lọc. Khop kiểm tra 1 tháng có thỏa điều kiện này không
         private sealed class DieuKien
         {
             public FlowLayoutPanel Hang;
@@ -391,6 +419,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             }
         }
 
+        // 1 dòng trong báo cáo: tháng và 3 chỉ tiêu. LaTong = true là dòng tổng ở cuối
         public sealed class DongR01
         {
             public string Thang { get; set; }

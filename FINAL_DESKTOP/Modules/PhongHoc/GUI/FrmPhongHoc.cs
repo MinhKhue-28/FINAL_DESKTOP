@@ -8,6 +8,7 @@ using Phong = FINAL_DESKTOP.Data.EntityFramework.PhongHoc;
 
 namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
 {
+    // Khuôn chung cho 3 form bật lên của Phòng học (Thêm/Sửa, Lịch phòng, Bảo trì): cùng cỡ chữ, màu, nằm giữa màn chính
     internal abstract class FrmPhongCoSo : Form
     {
         protected FrmPhongCoSo(string tieuDe, Size kichThuoc)
@@ -25,6 +26,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             MinimizeBox = false;
         }
 
+        // Dựng khung nhập 2 cột (nhãn | ô nhập): hàng đầu là tiêu đề, hàng cuối có nút Lưu và Hủy
         protected TableLayoutPanel TaoKhungNhap(Button nutLuu, int soDong)
         {
             var khung = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = soDong + 2 };
@@ -51,6 +53,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             return khung;
         }
 
+        // Đặt 1 cặp nhãn + ô nhập vào hàng thứ "dong" của khung
         protected static void DatO(TableLayoutPanel khung, int dong, string ten, Control o)
         {
             khung.Controls.Add(GiaoDienPhong.Chu(ten, false), 0, dong);
@@ -59,6 +62,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             khung.Controls.Add(o, 1, dong);
         }
 
+        // Tạo ô chữ: giới hạn số ký tự, có thể nhiều dòng hoặc chỉ đọc
         protected static TextBox OChu(string text = "", int toiDa = 100, bool nhieuDong = false, bool chiDoc = false)
         {
             return new TextBox { Text = text ?? "", MaxLength = toiDa, Multiline = nhieuDong, ReadOnly = chiDoc,
@@ -66,6 +70,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
         }
     }
 
+    // Form Thêm phòng / Sửa thông tin phòng. phong = null là thêm mới
     internal sealed class FrmCapNhatPhong : FrmPhongCoSo
     {
         public FrmCapNhatPhong(Phong phong, string maTaiKhoan, PhongHocService service)
@@ -74,6 +79,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             var luu = GiaoDienPhong.Nut(phong == null ? "Lưu phòng" : "Lưu thay đổi");
             var khung = TaoKhungNhap(luu, 5);
             var ten = OChu(phong?.TenPhong, 60);
+            // Phòng mới mặc định sức chứa 20, trạng thái Hoạt động
             var sucChua = new NumericUpDown { Minimum = 1, Maximum = int.MaxValue, Value = phong?.SucChua ?? 20 };
             var trangThai = GiaoDienPhong.Combo(200);
             trangThai.Items.AddRange(new object[] { "Hoạt động", "Bảo trì" });
@@ -82,6 +88,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             trangThai.SelectedItem = phong?.TrangThaiPhong ?? "Hoạt động";
             var ghiChu = OChu(phong?.GhiChu, 200, true);
 
+            // Mã phòng chỉ đọc, thêm mới thì lúc lưu mới tự sinh mã
             DatO(khung, 1, "Mã phòng", OChu(phong?.MaPhong ?? "Tự sinh khi lưu", chiDoc: true));
             DatO(khung, 2, "Tên phòng *", ten);
             DatO(khung, 3, "Sức chứa *", sucChua);
@@ -89,6 +96,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             DatO(khung, 5, "Ghi chú", ghiChu);
             luu.Click += (s, e) =>
             {
+                // Nút Lưu: bắt buộc có tên phòng, rồi gọi service.LuuPhong. Lưu được thì đóng form và báo OK để màn chính tải lại
                 if (string.IsNullOrWhiteSpace(ten.Text))
                 {
                     MessageBox.Show(this, "Vui lòng nhập tên phòng.");
@@ -112,6 +120,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
         }
     }
 
+    // Form xem lịch sử dụng 1 phòng trong 1 ngày, đổi ngày là xem ngày khác
     internal sealed class FrmLichPhong : FrmPhongCoSo
     {
         public FrmLichPhong(Phong phong, DateTime ngayChon, PhongHocService service)
@@ -134,6 +143,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             khung.Controls.Add(chan, 0, 2);
             Controls.Add(khung);
 
+            // Tải lịch: với mỗi khung giờ có học trong ngày, xem phòng này có lớp nào trùng giờ không
             Action tai = () =>
             {
                 bang.Rows.Clear();
@@ -153,10 +163,12 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
                 }
                 catch (Exception ex) { GiaoDienPhong.BaoLoi(this, ex); }
             };
+            // Mở form hoặc đổi ngày đều tải lại
             Shown += (s, e) => tai();
             ngay.ValueChanged += (s, e) => tai();
         }
 
+        // Gộp danh sách lớp/giáo viên thành 1 chuỗi cách nhau dấu phẩy, không có thì hiện "—"
         private static string Hop(System.Collections.Generic.IEnumerable<string> danhSach)
         {
             string text = string.Join(", ", danhSach.Where(x => !string.IsNullOrEmpty(x)).Distinct());
@@ -164,6 +176,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
         }
     }
 
+    // Form ghi nhận sửa chữa, bảo trì cho 1 phòng. Người ghi nhận là tài khoản đang đăng nhập
     internal sealed class FrmBaoTriPhong : FrmPhongCoSo
     {
         public FrmBaoTriPhong(Phong phong, TaiKhoan taiKhoan, PhongHocService service)
@@ -173,6 +186,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             var khung = TaoKhungNhap(luu, 6);
             var thietBi = OChu();
             var ngay = GiaoDienPhong.ChonNgay();
+            // Không cho chọn ngày ghi nhận sau hôm nay
             ngay.MaxDate = DateTime.Today;
             var trangThai = GiaoDienPhong.Combo(220);
             trangThai.Items.AddRange(new object[] { "Chờ xử lý", "Đang xử lý", "Đã hoàn tất" });
@@ -186,6 +200,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             DatO(khung, 6, "Nội dung *", noiDung);
             luu.Click += (s, e) =>
             {
+                // Nút Lưu: bắt buộc nhập thiết bị và nội dung, rồi gọi service.GhiNhanBaoTri
                 if (string.IsNullOrWhiteSpace(thietBi.Text) || string.IsNullOrWhiteSpace(noiDung.Text))
                 {
                     MessageBox.Show(this, "Vui lòng nhập thiết bị và nội dung.");

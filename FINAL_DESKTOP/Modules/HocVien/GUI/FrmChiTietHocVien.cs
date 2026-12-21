@@ -4,19 +4,23 @@ using FINAL_DESKTOP.Modules.HocVien.DTO;
 
 namespace FINAL_DESKTOP.Modules.HocVien.GUI
 {
+    // Form xem hồ sơ học viên (chỉ đọc), mở khi bấm Xem chi tiết ở màn Học viên
     public partial class FrmChiTietHocVien : Form
     {
+        // Constructor rỗng để mở được trong Designer
         public FrmChiTietHocVien()
         {
             InitializeComponent();
         }
 
+        // Màn Học viên truyền học viên đang chọn vào đây
         public FrmChiTietHocVien(HocVienDTO hv) : this()
         {
             if (hv != null)
                 HienThiThongTin(hv);
         }
 
+        // Đổ thông tin học viên lên các nhãn: thông tin cá nhân, học tập, phụ huynh
         private void HienThiThongTin(HocVienDTO hv)
         {
             lblTieuDe.Text = "Hồ sơ học viên • " + hv.MaHV;
@@ -38,11 +42,13 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             lblQuanHe.Text = GiaTriHoacTrong(hv.QuanHePH);
         }
 
+        // Ô nào trống thì hiện "—" cho dễ nhìn
         private string GiaTriHoacTrong(string giaTri)
         {
             return string.IsNullOrWhiteSpace(giaTri) ? "—" : giaTri;
         }
 
+        // Nút Đóng
         private void btnDong_Click(object sender, EventArgs e)
         {
             Close();

@@ -8,18 +8,25 @@ using System.Windows.Forms;
 
 namespace FINAL_DESKTOP.Main
 {
+    // Form chính sau khi đăng nhập: thanh menu bên trái, nội dung ở pnlNoiDung, góc trên có thông tin tài khoản
+    // Mỗi module là 1 UserControl, bấm nút menu nào thì tạo (lần đầu) rồi hiện UserControl đó lên
+    // Các module khác gắn nút ở file riêng: FrmMain.HocTap.cs, FrmMain.TuyenSinh.cs
     public partial class FrmMain : Form
     {
+        // Tài khoản đang đăng nhập, FrmDangNhap truyền qua
         private TaiKhoan taiKhoan;
+        // Giữ lại UserControl đã mở để lần sau bấm lại khỏi tạo mới
         private UcHocVien ucHocVien;
         private UcPhongHoc ucPhongHoc;
 
+        // Constructor rỗng để mở được trong Designer, chưa có tài khoản nên khóa ô tài khoản
         public FrmMain()
         {
             InitializeComponent();
             pnlTaiKhoan.Enabled = false;
         }
 
+        // FrmDangNhap gọi constructor này: hiện tên, vai trò và điền sẵn thông tin tài khoản
         public FrmMain(TaiKhoan tk) : this()
         {
             taiKhoan = tk;
@@ -29,11 +36,13 @@ namespace FINAL_DESKTOP.Main
             DienThongTin();
         }
 
+        // Bấm vào ô tài khoản thì xổ menu (Thông tin, Đổi mật khẩu) ngay bên dưới
         private void TaiKhoan_Click(object sender, EventArgs e)
         {
             cmsTaiKhoan.Show(pnlTaiKhoan, 0, pnlTaiKhoan.Height);
         }
 
+        // Về trang chủ: ẩn hết các màn đang mở
         private void TrangChu_Click(object sender, EventArgs e)
         {
             ucHocVien?.Hide();
@@ -42,6 +51,7 @@ namespace FINAL_DESKTOP.Main
             pnlThongTin.Hide();
         }
 
+        // Mở màn Học viên (Khuê). Truyền mã nhân viên đang đăng nhập để ghi người lập hồ sơ
         private void HocVien_Click(object sender, EventArgs e)
         {
             DongDoiMatKhau();
@@ -56,6 +66,7 @@ namespace FINAL_DESKTOP.Main
             ucHocVien.BringToFront();
         }
 
+        // Mở màn Phòng học (Khuê). Truyền tài khoản để phân quyền trong màn
         private void PhongHoc_Click(object sender, EventArgs e)
         {
             DongDoiMatKhau();
@@ -69,6 +80,7 @@ namespace FINAL_DESKTOP.Main
             ucPhongHoc.BringToFront();
         }
 
+        // Đóng khung đổi mật khẩu và xóa trắng 3 ô, để lần sau mở ra không còn mật khẩu cũ
         private void DongDoiMatKhau()
         {
             pnlNoiDung.AutoScrollPosition = System.Drawing.Point.Empty;
@@ -79,6 +91,7 @@ namespace FINAL_DESKTOP.Main
             lblLoi.Text = "";
         }
 
+        // Xem thông tin tài khoản
         private void ThongTin_Click(object sender, EventArgs e)
         {
             ucHocVien?.Hide();
@@ -116,6 +129,7 @@ namespace FINAL_DESKTOP.Main
                 lblTrangThai.Text = "Đang hoạt động";
         }
 
+        // Mở khung đổi mật khẩu ngay dưới phần thông tin rồi cuộn tới đó
         private void DoiMatKhau_Click(object sender, EventArgs e)
         {
             ucHocVien?.Hide();
@@ -126,6 +140,7 @@ namespace FINAL_DESKTOP.Main
             txtCu.Focus();
         }
 
+        // Lưu mật khẩu mới: kiểm tra 3 ô, kiểm tra mật khẩu cũ đúng chưa rồi mới băm mật khẩu mới và lưu
         private void Luu_Click(object sender, EventArgs e)
         {
             if (txtCu.Text == "" || string.IsNullOrWhiteSpace(txtMoi.Text) || txtNhapLai.Text == "")
@@ -146,6 +161,7 @@ namespace FINAL_DESKTOP.Main
 
             try
             {
+                // Đọc lại tài khoản trong DB để chắc tài khoản còn hoạt động, chưa bị khóa
                 using (QLTTEntities db = new QLTTEntities())
                 {
                     TaiKhoan tk = db.TaiKhoans.Find(taiKhoan.MaTaiKhoan);
@@ -172,6 +188,7 @@ namespace FINAL_DESKTOP.Main
             }
         }
 
+        // Đăng xuất: đóng form chính, quay về màn Đăng nhập
         private void DangXuat_Click(object sender, EventArgs e)
         {
             Close();

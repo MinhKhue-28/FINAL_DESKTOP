@@ -8,16 +8,20 @@ using FINAL_DESKTOP.Modules.HocVien.DTO;
 
 namespace FINAL_DESKTOP.Modules.HocVien.GUI
 {
+    // Form Nhập học viên từ Excel/CSV: chọn tệp, xem trước từng dòng hợp lệ hay lỗi, rồi mới bấm Nhập
     public partial class FrmNhapExcelHocVien : Form
     {
         private readonly HocVienBLL bll = new HocVienBLL();
         private readonly string maNVLap;
+        // Các dòng đã đọc từ tệp (kèm kết quả kiểm tra)
         private List<DongNhapExcelHocVien> danhSachDong = new List<DongNhapExcelHocVien>();
 
+        // Constructor rỗng để mở được trong Designer
         public FrmNhapExcelHocVien() : this(null)
         {
         }
 
+        // Màn Học viên truyền mã nhân viên vào để ghi người lập hồ sơ
         public FrmNhapExcelHocVien(string maNVLap)
         {
             this.maNVLap = maNVLap;
@@ -25,6 +29,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             DatLaiTrangThaiBanDau();
         }
 
+        // Lúc mới mở: chưa có tệp, bảng trống, khóa nút Nhập
         private void DatLaiTrangThaiBanDau()
         {
             txtDuongDan.Text = "";
@@ -38,6 +43,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             btnNhap.Enabled = false;
         }
 
+        // Nút Chọn tệp: đọc tệp và kiểm tra từng dòng (chưa lưu DB), rồi hiện bản xem trước
         private void btnChonTep_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog dlg = new OpenFileDialog())
@@ -60,6 +66,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // Đổ các dòng lên bảng xem trước: cột Kết quả màu xanh là hợp lệ, màu đỏ là lỗi
         private void HienThiXemTruoc()
         {
             dgvXemTruoc.Rows.Clear();
@@ -82,6 +89,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
                     : Color.FromArgb(176, 39, 55);
             }
 
+            // Đếm số dòng hợp lệ/lỗi, nút Nhập ghi rõ sẽ nhập bao nhiêu hồ sơ. Không có dòng hợp lệ thì khóa nút
             int soHopLe = danhSachDong.Count(d => d.HopLe);
             int soLoi = danhSachDong.Count - soHopLe;
             lblThongKe.Text = soHopLe + " hợp lệ • " + soLoi + " lỗi";
@@ -97,6 +105,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // Chọn 1 dòng thì hiện đủ thông tin dòng đó ở khung chi tiết bên cạnh
         private void dgvXemTruoc_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvXemTruoc.CurrentRow == null)
@@ -124,11 +133,13 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
                 "Quan hệ: " + GiaTri(hv.QuanHePH);
         }
 
+        // Ô trống thì hiện "—"
         private string GiaTri(string s)
         {
             return string.IsNullOrWhiteSpace(s) ? "—" : s;
         }
 
+        // Nút Tải tệp mẫu: lưu file Excel mẫu có sẵn tiêu đề cột và 2 dòng ví dụ
         private void btnTaiTepMau_Click(object sender, EventArgs e)
         {
             using (SaveFileDialog dlg = new SaveFileDialog())
@@ -151,11 +162,13 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // Nút Hủy: đóng form, không nhập gì
         private void btnHuy_Click(object sender, EventArgs e)
         {
             Close();
         }
 
+        // Nút Nhập: chỉ lưu các dòng hợp lệ. Nhập xong báo số hồ sơ đã nhập rồi đóng form
         private void btnNhap_Click(object sender, EventArgs e)
         {
             btnNhap.Enabled = false;
@@ -169,6 +182,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
                 DialogResult = DialogResult.OK;
                 Close();
             }
+            // Lỗi do DAL kiểm tra (vd có SĐT vừa bị người khác thêm trước) thì hiện đúng câu đó
             catch (InvalidOperationException ex)
             {
                 MessageBox.Show(ex.Message, "Nhập Excel", MessageBoxButtons.OK, MessageBoxIcon.Warning);

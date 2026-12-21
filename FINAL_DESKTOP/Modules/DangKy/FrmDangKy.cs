@@ -9,8 +9,11 @@ using FINAL_DESKTOP.Data.EntityFramework;
 
 namespace FINAL_DESKTOP.Modules.DangKy
 {
+    // Màn Đăng kí tài khoản, mở từ nút Đăng kí ở màn Đăng nhập
+    // Tài khoản mới chưa có vai trò và ở trạng thái "Chờ kích hoạt", phải được kích hoạt rồi mới đăng nhập được
     public partial class FrmDangKy : Form
     {
+        // Đăng kí xong thì màn Đăng nhập lấy tên này điền sẵn vào ô tên đăng nhập
         public string TenDangNhapDaDangKy { get; private set; }
 
         public FrmDangKy()
@@ -18,6 +21,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
             InitializeComponent();
         }
 
+        // Nút Hiện/Ẩn cạnh 2 ô mật khẩu
         private void btnHienMatKhau_Click(object sender, EventArgs e)
         {
             ChuyenTrangThaiHienMatKhau(txtMatKhau, btnHienMatKhau);
@@ -34,6 +38,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
             nut.Text = oNhap.UseSystemPasswordChar ? "Hiện" : "Ẩn";
         }
 
+        // Nút Đăng kí: kiểm tra dữ liệu, dò trùng, rồi lưu tài khoản mới
         private void btnDangKy_Click(object sender, EventArgs e)
         {
             lblThongBao.Text = "";
@@ -51,6 +56,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
                 return;
             }
 
+            // Khóa 2 nút trong lúc lưu để không bấm 2 lần
             btnDangKy.Enabled = false;
             btnQuayLai.Enabled = false;
             bool thanhCong = false;
@@ -59,6 +65,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
             {
                 using (QLTTEntities db = new QLTTEntities())
                 {
+                    // Dò trùng tên đăng nhập, số điện thoại hoặc email với tài khoản đã có
                     var taiKhoanTrung = db.TaiKhoans
                         .Where(t => t.TenDangNhap == tenDangNhap || t.SDT == sdt || t.Email == email)
                         .Select(t => new { t.TenDangNhap, t.SDT, t.Email })
@@ -80,6 +87,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
                         return;
                     }
 
+                    // Tạo tài khoản mới, mật khẩu băm qua MatKhau.BamMatKhau chứ không lưu chữ thật
                     TaiKhoan taiKhoanMoi = new TaiKhoan
                     {
                         MaTaiKhoan = TaoMaTaiKhoanMoi(db),
@@ -108,6 +116,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
                 HienLoi("Không thể đăng ký tài khoản. Vui lòng thử lại hoặc liên hệ quản trị viên.", null);
                 return;
             }
+            // Lưu không được thì mở lại 2 nút cho người dùng thử lại
             finally
             {
                 if (!thanhCong)
@@ -120,6 +129,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
             ChuyenSangTrangThaiThanhCong();
         }
 
+        // Mã tài khoản mới = TK + (số lớn nhất đang có + 1), ví dụ đang có TK12 thì ra TK13
         private string TaoMaTaiKhoanMoi(QLTTEntities db)
         {
             var danhSachMa = db.TaiKhoans
@@ -137,6 +147,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
             return "TK" + (soLonNhat + 1).ToString("D2");
         }
 
+        // Kiểm tra dữ liệu nhập. Sai thì trả về câu báo lỗi và ô cần nhập lại
         private bool KiemTraDuLieu(
             string tenDangNhap,
             string matKhau,
@@ -155,6 +166,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
                 return false;
             }
 
+            // Tên đăng nhập không có khoảng trắng, không có dấu tiếng Việt
             if (tenDangNhap.Any(char.IsWhiteSpace) || !tenDangNhap.All(c => c <= 127))
             {
                 loi = "Tên đăng nhập không được chứa khoảng trắng hoặc ký tự có dấu.";
@@ -169,6 +181,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
                 return false;
             }
 
+            // SĐT phải đủ 10 số, bắt đầu bằng số 0
             if (!Regex.IsMatch(sdt, @"^0\d{9}$"))
             {
                 loi = "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0.";
@@ -188,6 +201,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
             return true;
         }
 
+        // Tìm ô bắt buộc đầu tiên còn trống để đưa con trỏ tới đó
         private Control TimONhapTrongDauTien()
         {
             if (txtTenDangNhap.Text.Trim() == "") return txtTenDangNhap;
@@ -198,6 +212,7 @@ namespace FINAL_DESKTOP.Modules.DangKy
             return txtEmail;
         }
 
+        // Email hợp lệ: không dấu, không khoảng trắng, đúng dạng ten@mien và có dấu chấm
         private bool EmailHopLe(string email)
         {
             if (email.Any(char.IsWhiteSpace) || !email.All(c => c <= 127))
@@ -214,12 +229,14 @@ namespace FINAL_DESKTOP.Modules.DangKy
             }
         }
 
+        // Hiện câu báo lỗi màu đỏ và đưa con trỏ tới ô bị sai
         private void HienLoi(string thongBao, Control oLoi)
         {
             lblThongBao.Text = thongBao;
             oLoi?.Focus();
         }
 
+        // Đăng kí xong: khóa các ô, hiện khung thành công và nút Về đăng nhập
         private void ChuyenSangTrangThaiThanhCong()
         {
             TextBox[] danhSachONhap = { txtTenDangNhap, txtMatKhau, txtXacNhanMatKhau, txtHoTen, txtSDT, txtEmail };
@@ -239,11 +256,13 @@ namespace FINAL_DESKTOP.Modules.DangKy
             btnVeDangNhap.Focus();
         }
 
+        // Quay lại màn Đăng nhập, không đăng kí
         private void btnQuayLai_Click(object sender, EventArgs e)
         {
             Close();
         }
 
+        // Về màn Đăng nhập, báo OK để màn Đăng nhập điền sẵn tên đăng nhập
         private void btnVeDangNhap_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.OK;

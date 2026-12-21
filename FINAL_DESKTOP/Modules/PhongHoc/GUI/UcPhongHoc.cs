@@ -10,8 +10,12 @@ using Phong = FINAL_DESKTOP.Data.EntityFramework.PhongHoc;
 
 namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
 {
+    // Màn Quản lý phòng học (Khuê), gắn vào form chính qua nút Phòng học
+    // Giao diện tạo bằng code trong constructor (không kéo thả Designer), mọi nút đều nằm ở đây
+    // Ai cũng xem được danh sách và lịch phòng; chỉ Admin (AD) và kỹ thuật (KT) mới thấy nút Thêm, Sửa, Bảo trì
     public sealed class UcPhongHoc : UserControl
     {
+        // Các ô, nút trên màn hình. GiaoDienPhong ở cuối file lo phần màu và cỡ chữ chung
         private readonly PhongHocService service = new PhongHocService();
         private readonly TaiKhoan taiKhoan;
         private readonly TextBox tuKhoa = new TextBox { Width = 230, MaxLength = 60 };
@@ -24,10 +28,12 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
         private readonly Button lich = GiaoDienPhong.Nut("Xem lịch phòng");
         private readonly Button baoTri = GiaoDienPhong.Nut("Ghi nhận bảo trì");
 
+        // Constructor rỗng để mở được trong Designer
         public UcPhongHoc() : this(null)
         {
         }
 
+        // FrmMain truyền tài khoản đang đăng nhập vào đây
         public UcPhongHoc(TaiKhoan taiKhoan)
         {
             this.taiKhoan = taiKhoan;
@@ -37,6 +43,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             Padding = new Padding(24, 16, 24, 16);
             Size = new Size(960, 600);
 
+            // Khung chia 6 hàng: tiêu đề, ô tìm, chọn ngày + ca, bảng phòng, chi tiết, hàng nút
             var khung = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6 };
             foreach (int cao in new[] { 52, 48, 48 })
                 khung.RowStyles.Add(new RowStyle(SizeType.Absolute, cao));
@@ -52,6 +59,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             tieuDe.TextAlign = ContentAlignment.MiddleLeft;
             khung.Controls.Add(tieuDe, 0, 0);
 
+            // Hàng 2: tìm theo mã/tên phòng, lọc tình trạng, nút Thêm phòng
             var tim = GiaoDienPhong.Nut("Tìm");
             var them = GiaoDienPhong.Nut("+ Thêm phòng");
             them.Visible = duocSua;
@@ -59,10 +67,12 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             trangThai.SelectedIndex = 0;
             khung.Controls.Add(GiaoDienPhong.Hang(GiaoDienPhong.Chu("Mã hoặc tên phòng", false), tuKhoa, trangThai, tim, them), 0, 1);
 
+            // Hàng 3: chọn ngày và ca học để xem phòng nào trống, phòng nào đã có lớp
             var xemTinhTrang = GiaoDienPhong.Nut("Xem tình trạng");
             khung.Controls.Add(GiaoDienPhong.Hang(GiaoDienPhong.Chu("Ngày học", false), ngay,
                 GiaoDienPhong.Chu("Ca học", false), caHoc, xemTinhTrang), 0, 2);
 
+            // Hàng 4 là bảng phòng, hàng 5 là khung chi tiết phòng đang chọn, hàng 6 là các nút
             bang.Columns[0].FillWeight = 70;
             bang.Columns[1].FillWeight = 135;
             bang.Columns[2].FillWeight = 65;
@@ -75,6 +85,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             sua.Visible = baoTri.Visible = duocSua;
             khung.Controls.Add(GiaoDienPhong.Hang(sua, lich, baoTri), 0, 5);
 
+            // Gắn sự kiện: bấm Tìm, Xem tình trạng, đổi ngày hoặc Enter trong ô tìm đều tải lại bảng
             tim.Click += (s, e) => TaiDanhSach();
             xemTinhTrang.Click += (s, e) => TaiDanhSach();
             ngay.ValueChanged += (s, e) => TaiDanhSach();
@@ -86,21 +97,25 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
                     TaiDanhSach();
                 }
             };
+            // Chọn dòng nào thì hiện chi tiết phòng đó
             bang.SelectionChanged += (s, e) => HienChiTiet();
             them.Click += (s, e) => MoSua(null);
             sua.Click += (s, e) => { if (DangChon != null) MoSua(DangChon.Phong); };
+            // Xem lịch phòng trong ngày đang chọn
             lich.Click += (s, e) =>
             {
                 if (DangChon == null) return;
                 using (var form = new FrmLichPhong(DangChon.Phong, ngay.Value.Date, service))
                     form.ShowDialog(this);
             };
+            // Ghi nhận bảo trì cho phòng đang chọn
             baoTri.Click += (s, e) =>
             {
                 if (DangChon == null) return;
                 using (var form = new FrmBaoTriPhong(DangChon.Phong, taiKhoan, service))
                     form.ShowDialog(this);
             };
+            // Mở màn là tải danh sách ngay (trừ lúc đang mở trong Designer)
             Load += (s, e) =>
             {
                 if (taiKhoan != null && !DesignMode && LicenseManager.UsageMode != LicenseUsageMode.Designtime)
@@ -109,16 +124,20 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             HienChiTiet();
         }
 
+        // Phòng đang chọn trên bảng (lưu trong Tag của dòng)
         private DongPhong DangChon => bang.CurrentRow?.Tag as DongPhong;
 
+        // Tải lại bảng phòng theo ô tìm, ngày, ca và tình trạng đang chọn
         private void TaiDanhSach()
         {
             try
             {
+                // Nhớ phòng đang chọn và ca đang lọc để tải lại xong vẫn chọn đúng chỗ cũ
                 string maCu = DangChon?.Phong.MaPhong;
                 string locCa = (caHoc.SelectedItem as LichPhong)?.KhungGio;
                 List<Phong> phong = service.LayPhong(tuKhoa.Text.Trim());
                 List<LichPhong> lichNgay = service.LayLich(ngay.Value.Date);
+                // Đổ lại danh sách ca theo các khung giờ có học trong ngày
                 caHoc.Items.Clear();
                 caHoc.Items.Add("Tất cả ca");
                 caHoc.DisplayMember = nameof(LichPhong.KhungGio);
@@ -131,6 +150,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
                 string locTrangThai = Convert.ToString(trangThai.SelectedItem);
 
                 bang.Rows.Clear();
+                // Tình trạng phòng: đang hoạt động mà có lớp trùng ca là "Đã xếp lớp", không có là "Trống"; còn lại hiện đúng trạng thái phòng (vd Bảo trì)
                 foreach (Phong p in phong)
                 {
                     List<LichPhong> lichPhong = lichNgay.Where(x => x.MaPhong == p.MaPhong &&
@@ -147,6 +167,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
                     if (p.MaPhong == maCu)
                         bang.CurrentCell = bang.Rows[dong].Cells[0];
                 }
+                // Không còn phòng cũ thì chọn dòng đầu
                 if (bang.CurrentCell == null && bang.Rows.Count > 0)
                     bang.CurrentCell = bang.Rows[0].Cells[0];
                 HienChiTiet();
@@ -159,6 +180,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             }
         }
 
+        // Hiện chi tiết phòng đang chọn: giáo viên dạy trong ca và ghi chú. Chưa chọn thì khóa 3 nút
         private void HienChiTiet()
         {
             DongPhong dong = DangChon;
@@ -169,6 +191,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
                 "\nGhi chú: " + (dong.Phong.GhiChu ?? "—");
         }
 
+        // Mở form Thêm/Sửa phòng. Truyền null là thêm mới. Lưu xong thì tải lại bảng
         private void MoSua(Phong phong)
         {
             using (var form = new FrmCapNhatPhong(phong, taiKhoan?.MaTaiKhoan, service))
@@ -176,6 +199,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
                     TaiDanhSach();
         }
 
+        // Dữ liệu gắn vào mỗi dòng của bảng: thông tin phòng và các lớp học trong ca
         private sealed class DongPhong
         {
             public Phong Phong { get; set; }
@@ -183,6 +207,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
         }
     }
 
+    // Các hàm tạo nhãn, nút, bảng, ô chọn ngày cùng 1 kiểu màu xanh navy của nhóm, dùng chung cho các form Phòng học
     internal static class GiaoDienPhong
     {
         public static readonly Color Xanh = Color.FromArgb(33, 62, 115);
@@ -238,6 +263,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             return bang;
         }
 
+        // Báo lỗi: lỗi do mình kiểm tra (InvalidOperationException) thì hiện đúng câu đó, lỗi khác thì báo chung là kiểm tra kết nối
         public static void BaoLoi(IWin32Window chu, Exception ex)
         {
             System.Diagnostics.Debug.WriteLine(ex);

@@ -7,15 +7,20 @@ using FINAL_DESKTOP.Modules.HocVien.DTO;
 
 namespace FINAL_DESKTOP.Modules.HocVien.GUI
 {
+    // Màn Quản lý học viên (Khuê), gắn vào form chính qua nút Học viên
+    // Làm theo 3 lớp: GUI (file này) gọi HocVienBLL, BLL gọi HocVienDAL, DAL dùng ADO.NET đọc ghi bảng HocVien
     public partial class UcHocVien : UserControl
     {
         private readonly HocVienBLL bll = new HocVienBLL();
+        // Mã nhân viên đang đăng nhập, dùng làm người lập hồ sơ khi thêm học viên
         private readonly string maNVLap;
 
+        // Constructor rỗng để mở được trong Designer
         public UcHocVien() : this(null)
         {
         }
 
+        // FrmMain truyền mã nhân viên vào. Lọc trạng thái mặc định "Tất cả", đổi lọc hoặc Enter ở ô tìm là tải lại
         public UcHocVien(string maNVLap)
         {
             this.maNVLap = maNVLap;
@@ -26,6 +31,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             Load += UcHocVien_Load;
         }
 
+        // Mở màn là tải danh sách ngay (trừ lúc đang mở trong Designer)
         private void UcHocVien_Load(object sender, EventArgs e)
         {
             if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime)
@@ -34,6 +40,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             NapDanhSach();
         }
 
+        // Tải danh sách học viên theo ô tìm và trạng thái đang chọn
         private void NapDanhSach()
         {
             try
@@ -51,6 +58,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // Đổ danh sách lên lưới, mỗi dòng giữ cả học viên trong Tag để lúc bấm Xem/Sửa/Xóa lấy ra dùng
         private void HienThiDanhSach(List<HocVienDTO> nguon)
         {
             dgvHocVien.Rows.Clear();
@@ -62,6 +70,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             lblTongSo.Text = "Hiển thị " + dgvHocVien.Rows.Count + " hồ sơ học viên";
         }
 
+        // Lấy học viên của dòng đang chọn, chưa chọn thì trả null
         private HocVienDTO LayHocVienDangChon()
         {
             if (dgvHocVien.CurrentRow == null)
@@ -69,6 +78,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             return dgvHocVien.CurrentRow.Tag as HocVienDTO;
         }
 
+        // ---------------- Tìm và lọc ----------------
         private void btnTim_Click(object sender, EventArgs e)
         {
             NapDanhSach();
@@ -89,6 +99,8 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // ---------------- Thêm, xem, sửa, xóa ----------------
+        // Nút Thêm: mở form thêm, lưu xong thì tải lại danh sách
         private void btnThem_Click(object sender, EventArgs e)
         {
             using (FrmCapNhatHocVien f = new FrmCapNhatHocVien(maNVLap))
@@ -98,6 +110,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // Nút Xem hồ sơ hoặc nhấp đúp vào dòng đều mở form chi tiết
         private void btnXemHoSo_Click(object sender, EventArgs e)
         {
             MoXemHoSo();
@@ -124,6 +137,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // Nút Cập nhật: mở form sửa với học viên đang chọn
         private void btnCapNhat_Click(object sender, EventArgs e)
         {
             HocVienDTO hv = LayHocVienDangChon();
@@ -140,6 +154,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // Nút Xóa: hỏi lại trước khi xóa. Học viên đã có dữ liệu liên kết (vd đã ghi danh) thì DAL báo không xóa được
         private void btnXoaHoSo_Click(object sender, EventArgs e)
         {
             HocVienDTO hv = LayHocVienDangChon();
@@ -175,6 +190,8 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // ---------------- Excel ----------------
+        // Nút Nhập Excel: mở form nhập, nhập xong thì tải lại danh sách
         private void btnNhapExcel_Click(object sender, EventArgs e)
         {
             using (FrmNhapExcelHocVien f = new FrmNhapExcelHocVien(maNVLap))
@@ -184,6 +201,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             }
         }
 
+        // Nút Xuất Excel: lấy sẵn 2 danh sách (theo bộ lọc đang chọn và toàn bộ) để form xuất cho chọn
         private void btnXuatExcel_Click(object sender, EventArgs e)
         {
             try

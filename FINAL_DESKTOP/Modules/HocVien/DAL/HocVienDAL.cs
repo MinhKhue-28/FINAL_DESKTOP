@@ -8,11 +8,14 @@ using FINAL_DESKTOP.Modules.HocVien.DTO;
 
 namespace FINAL_DESKTOP.Modules.HocVien.DAL
 {
+    // Tầng truy cập dữ liệu của Học viên: viết SQL bằng ADO.NET (SqlConnection, SqlCommand) đọc ghi bảng HocVien
     public class HocVienDAL
     {
+        // Danh sách cột và tên bảng dùng chung cho các câu SQL bên dưới
         private const string Cot = "MaHV, HoTen, NgaySinh, GioiTinh, SDT, Email, DiaChi, TrinhDoDauVao, MucTieuHoc, TenPH, SDTPH, QuanHePH, TrangThaiHoSo, NgayLapHoSo, MaNVLap";
         private const string Bang = "dbo.HocVien";
 
+        // Tạo kết nối từ chuỗi QLTTEntities trong App.config, để cả nhóm chỉ cần sửa 1 chỗ
         private static SqlConnection TaoKetNoi()
         {
             ConnectionStringSettings cauHinh = ConfigurationManager.ConnectionStrings["QLTTEntities"];
@@ -27,6 +30,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
             return new SqlConnection(cauHinh.ConnectionString);
         }
 
+        // Lấy danh sách học viên. Từ khóa tìm trong mã, họ tên, SĐT. Trạng thái "Tất cả" thì không lọc
         public List<HocVienDTO> LayDanhSach(string tuKhoa, string trangThaiHoSo)
         {
             string tuTim = (tuKhoa ?? "").Trim();
@@ -52,6 +56,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
             return ketQua;
         }
 
+        // Lấy tất cả SĐT đã có, để lúc nhập Excel dò trùng
         public HashSet<string> LayTapSoDienThoai()
         {
             var ketQua = new HashSet<string>();
@@ -66,16 +71,19 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
             return ketQua;
         }
 
+        // Thêm 1 học viên, trả về mã mới
         public string ThemMoi(HocVienDTO hv, string maNVLap)
         {
             return ChenHoSo(new List<HocVienDTO> { hv }, maNVLap, false)[0];
         }
 
+        // Thêm nhiều học viên từ Excel, trả về số đã thêm
         public int ThemNhieu(List<HocVienDTO> danhSach, string maNVLap)
         {
             return danhSach == null || danhSach.Count == 0 ? 0 : ChenHoSo(danhSach, maNVLap, true).Count;
         }
 
+        // Hàm thêm dùng chung cho Thêm và Nhập Excel. Tất cả chạy trong 1 giao dịch: lỗi 1 dòng là hủy hết, không nhập dở dang
         private static List<string> ChenHoSo(List<HocVienDTO> danhSach, string maNVLap, bool nhapExcel)
         {
             if (string.IsNullOrWhiteSpace(maNVLap))
@@ -87,6 +95,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
                 ketNoi.Open();
                 using (SqlTransaction giaoDich = ketNoi.BeginTransaction())
                 {
+                    // Người lập hồ sơ phải là nhân viên có thật
                     using (var kiemTra = new SqlCommand("SELECT COUNT(*) FROM dbo.NhanVien WHERE MaNV = @MaNV", ketNoi, giaoDich))
                     {
                         ThemThamSo(kiemTra, "@MaNV", SqlDbType.VarChar, 10, maNVLap);
@@ -99,12 +108,14 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
                     using (var layMa = new SqlCommand("SELECT ISNULL(MAX(CONVERT(int, SUBSTRING(MaHV, 3, 6))), 0) FROM " + Bang + " WITH (TABLOCKX, HOLDLOCK)", ketNoi, giaoDich))
                         so = (int)layMa.ExecuteScalar();
 
+                    // Mã học viên dạng HV + 6 số, tối đa HV999999
                     if (danhSach.Count > 999999 - so)
                         throw new InvalidOperationException("Đã hết mã học viên theo định dạng HV và 6 chữ số.");
 
                     DateTime ngayLap = DateTime.Today;
                     foreach (HocVienDTO hv in danhSach)
                     {
+                        // Nhập Excel thì dò trùng SĐT lại 1 lần nữa, phòng khi có người vừa thêm trong lúc đang xem trước
                         if (nhapExcel)
                         {
                             using (var trung = new SqlCommand("SELECT COUNT(*) FROM " + Bang + " WHERE SDT = @SDT", ketNoi, giaoDich))
@@ -115,6 +126,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
                             }
                         }
 
+                        // Mã mới = số lớn nhất + 1, vd HV000012 rồi tới HV000013
                         string ma = "HV" + (++so).ToString("D6");
                         const string sql = "INSERT INTO " + Bang + " (" + Cot + ") VALUES (@MaHV, @HoTen, @NgaySinh, @GioiTinh, @SDT, @Email, @DiaChi, @TrinhDoDauVao, @MucTieuHoc, @TenPH, @SDTPH, @QuanHePH, @TrangThaiHoSo, @NgayLapHoSo, @MaNVLap)";
                         using (var cmd = new SqlCommand(sql, ketNoi, giaoDich))
@@ -133,6 +145,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
             return maMoi;
         }
 
+        // Sửa hồ sơ theo mã. Không sửa mã, ngày lập và người lập
         public void CapNhat(HocVienDTO hv)
         {
             const string sql = "UPDATE " + Bang + " SET HoTen = @HoTen, NgaySinh = @NgaySinh, GioiTinh = @GioiTinh, SDT = @SDT, Email = @Email, DiaChi = @DiaChi, TrinhDoDauVao = @TrinhDoDauVao, MucTieuHoc = @MucTieuHoc, TenPH = @TenPH, SDTPH = @SDTPH, QuanHePH = @QuanHePH, TrangThaiHoSo = @TrangThaiHoSo WHERE MaHV = @MaHV";
@@ -147,6 +160,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
             }
         }
 
+        // Xóa hồ sơ. Lỗi 547 là học viên đang có dữ liệu ở bảng khác (ghi danh, điểm...) nên SQL không cho xóa
         public void Xoa(string maHV)
         {
             const string sql = "DELETE FROM " + Bang + " WHERE MaHV = @MaHV";
@@ -167,6 +181,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
             }
         }
 
+        // Gán giá trị từ DTO vào tham số @ của câu SQL (dùng tham số để tránh lỗi SQL injection)
         private static void GanDuLieu(SqlCommand cmd, HocVienDTO hv)
         {
             ThemThamSo(cmd, "@HoTen", SqlDbType.NVarChar, 100, hv.HoTen);
@@ -183,17 +198,20 @@ namespace FINAL_DESKTOP.Modules.HocVien.DAL
             ThemThamSo(cmd, "@TrangThaiHoSo", SqlDbType.NVarChar, 30, hv.TrangThaiHoSo);
         }
 
+        // Thêm 1 tham số, giá trị null thì gửi DBNull
         private static void ThemThamSo(SqlCommand cmd, string ten, SqlDbType kieu, int kichThuoc, object giaTri)
         {
             SqlParameter p = kichThuoc == 0 ? cmd.Parameters.Add(ten, kieu) : cmd.Parameters.Add(ten, kieu, kichThuoc);
             p.Value = giaTri ?? DBNull.Value;
         }
 
+        // Đọc 1 cột chữ, cột null thì trả null
         private static string DocChuoi(SqlDataReader r, int cot)
         {
             return r.IsDBNull(cot) ? null : r.GetString(cot);
         }
 
+        // Đọc 1 dòng kết quả SQL thành HocVienDTO, thứ tự cột theo hằng Cot ở trên
         private static HocVienDTO DocHocVien(SqlDataReader r)
         {
             return new HocVienDTO

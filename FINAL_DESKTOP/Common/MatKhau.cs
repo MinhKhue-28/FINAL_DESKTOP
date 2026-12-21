@@ -3,8 +3,11 @@ using System.Security.Cryptography;
 
 namespace FINAL_DESKTOP.Common
 {
+    // Băm và kiểm tra mật khẩu, dùng chung cho Đăng nhập, Đăng kí và Đổi mật khẩu
+    // Trong DB chỉ lưu chuỗi băm dạng PBKDF2-SHA256$600000$salt$mã băm, không lưu mật khẩu thật
     internal static class MatKhau
     {
+        // So mật khẩu người dùng gõ với chuỗi băm trong DB: băm lại bằng đúng salt cũ rồi so từng byte
         internal static bool KiemTraMatKhau(string matKhau, string hash)
         {
             string[] phan = hash.Split('$');
@@ -19,6 +22,7 @@ namespace FINAL_DESKTOP.Common
             using (var bam = new Rfc2898DeriveBytes(matKhau, salt, 600000, HashAlgorithmName.SHA256))
             {
                 byte[] vuaBam = bam.GetBytes(32);
+                // So hết 32 byte rồi mới kết luận, không dừng ở byte sai đầu tiên
                 int khac = 0;
                 for (int i = 0; i < 32; i++)
                     khac |= vuaBam[i] ^ daLuu[i];
@@ -26,6 +30,7 @@ namespace FINAL_DESKTOP.Common
             }
         }
 
+        // Tạo chuỗi băm mới cho mật khẩu: lấy salt ngẫu nhiên 16 byte, băm 600000 vòng
         internal static string BamMatKhau(string matKhau)
         {
             byte[] salt = new byte[16];

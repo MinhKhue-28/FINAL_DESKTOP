@@ -9,11 +9,16 @@ using System.Xml.Linq;
 
 namespace FINAL_DESKTOP.Modules.HocVien.BLL
 {
+    // Đọc và ghi file Excel (.xlsx) hoặc CSV mà không cần cài thêm thư viện
+    // File .xlsx thật ra là 1 file nén chứa các file XML, nên ở đây mở bằng ZipArchive rồi đọc/ghi XML
+    // Phần bên dưới là code kỹ thuật, khi demo chỉ cần nhớ 2 hàm DocBang và GhiBang
     internal static class ExcelHocVienHelper
     {
+        // Tên namespace XML chuẩn của Excel, cần để tìm đúng thẻ sheet, row, c...
         private static readonly XNamespace NsMain = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
         private static readonly XNamespace NsRel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 
+        // Đọc file thành danh sách dòng, mỗi dòng là mảng chữ. Đuôi .csv thì đọc CSV, còn lại đọc xlsx
         internal static List<string[]> DocBang(string duongDan)
         {
             string ext = Path.GetExtension(duongDan)?.ToLowerInvariant() ?? "";
@@ -22,6 +27,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return DocXlsx(duongDan);
         }
 
+        // Ghi tiêu đề và các dòng ra file. Đuôi .csv thì ghi CSV, còn lại ghi xlsx
         internal static void GhiBang(string duongDan, string tenSheet, IReadOnlyList<string> cotTieuDe, IReadOnlyList<string[]> cacDong)
         {
             string ext = Path.GetExtension(duongDan)?.ToLowerInvariant() ?? "";
@@ -33,6 +39,8 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             GhiXlsx(duongDan, tenSheet, cotTieuDe, cacDong);
         }
 
+        // ---------------- CSV ----------------
+        // Đọc CSV, bỏ qua dòng trống
         private static List<string[]> DocCsv(string duongDan)
         {
             List<string[]> ketQua = new List<string[]>();
@@ -46,6 +54,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return ketQua;
         }
 
+        // Tách 1 dòng CSV theo dấu phẩy, nhưng dấu phẩy nằm trong ngoặc kép thì không tách
         private static List<string> PhanTachDongCsv(string line)
         {
             List<string> cols = new List<string>();
@@ -93,6 +102,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return cols;
         }
 
+        // Ghi CSV dạng UTF-8 có BOM để mở bằng Excel không bị lỗi font tiếng Việt
         private static void GhiCsv(string duongDan, IReadOnlyList<string> cotTieuDe, IReadOnlyList<string[]> cacDong)
         {
             StringBuilder sb = new StringBuilder();
@@ -103,6 +113,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             File.WriteAllText(duongDan, sb.ToString(), new UTF8Encoding(true));
         }
 
+        // Ô có dấu phẩy, ngoặc kép hoặc xuống dòng thì bọc trong ngoặc kép
         private static string EscapeCsv(string giaTri)
         {
             string s = giaTri ?? "";
@@ -111,6 +122,8 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return s;
         }
 
+        // ---------------- Đọc XLSX ----------------
+        // Đọc sheet đầu tiên của file xlsx thành danh sách dòng, bỏ dòng trống
         private static List<string[]> DocXlsx(string duongDan)
         {
             using (FileStream fs = new FileStream(duongDan, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
@@ -165,6 +178,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             }
         }
 
+        // Excel lưu chữ chung 1 chỗ (sharedStrings.xml), ô chỉ ghi số thứ tự, nên đọc bảng chữ này trước
         private static List<string> DocSharedStrings(ZipArchive zip)
         {
             List<string> list = new List<string>();
@@ -184,6 +198,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return list;
         }
 
+        // Tìm file XML của sheet đầu tiên trong file nén, không tìm được thì dùng mặc định sheet1.xml
         private static string TimDuongDanSheetDauTien(ZipArchive zip)
         {
             ZipArchiveEntry wbEntry = zip.GetEntry("xl/workbook.xml");
@@ -216,6 +231,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return "xl/worksheets/sheet1.xml";
         }
 
+        // Đổi tên ô kiểu "C5" ra số thứ tự cột (A = 0, B = 1, C = 2...)
         private static int TachChiSoCot(string cellRef)
         {
             int col = 0;
@@ -229,6 +245,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return Math.Max(0, col - 1);
         }
 
+        // Đọc giá trị 1 ô: chữ gõ thẳng, chữ trong bảng chung, hoặc số
         private static string DocGiaTriO(XElement cell, List<string> sharedStrings)
         {
             string type = cell.Attribute("t")?.Value ?? "";
@@ -245,6 +262,8 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return raw;
         }
 
+        // ---------------- Ghi XLSX ----------------
+        // Tạo file xlsx mới: ghi đủ các file XML bắt buộc vào 1 file nén. File cũ trùng tên thì xóa trước
         private static void GhiXlsx(string duongDan, string tenSheet, IReadOnlyList<string> cotTieuDe, IReadOnlyList<string[]> cacDong)
         {
             if (File.Exists(duongDan))
@@ -262,6 +281,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             }
         }
 
+        // Ghi 1 file XML vào trong file nén
         private static void GhiEntry(ZipArchive zip, string path, string content)
         {
             ZipArchiveEntry entry = zip.CreateEntry(path);
@@ -269,6 +289,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
                 writer.Write(content);
         }
 
+        // Các hàm Tao...Xml bên dưới tạo nội dung từng file XML bắt buộc của 1 file Excel
         private static string TaoContentTypesXml()
         {
             return "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>" +
@@ -307,6 +328,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
                    "</Relationships>";
         }
 
+        // Kiểu ô: mọi ô để dạng chữ (để SĐT không mất số 0 đầu), có viền; dòng tiêu đề chữ đậm trắng trên nền màu
         private static string TaoStylesXml()
         {
             return "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>" +
@@ -332,6 +354,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
                    "</styleSheet>";
         }
 
+        // Nội dung sheet: dòng 1 là tiêu đề, các dòng sau là dữ liệu
         private static string TaoSheetXml(IReadOnlyList<string> cotTieuDe, IReadOnlyList<string[]> cacDong)
         {
             StringBuilder sb = new StringBuilder();
@@ -368,6 +391,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return sb.ToString();
         }
 
+        // Ghi 1 ô chữ vào sheet
         private static void GhiOChuoi(StringBuilder sb, int colIdx, int rowNum, string giaTri, int styleId)
         {
             string colName = TenCotExcel(colIdx);
@@ -381,6 +405,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
                 escaped);
         }
 
+        // Đổi số thứ tự cột ra tên cột Excel (0 = A, 25 = Z, 26 = AA)
         private static string TenCotExcel(int colIdx)
         {
             int n = colIdx + 1;
@@ -394,6 +419,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.BLL
             return name;
         }
 
+        // Đổi các ký tự đặc biệt (<, >, &...) để XML không bị hỏng
         private static string SecurityEscape(string value)
         {
             return value
