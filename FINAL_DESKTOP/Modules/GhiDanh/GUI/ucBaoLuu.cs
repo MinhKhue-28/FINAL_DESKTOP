@@ -14,7 +14,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
         public ucBaoLuu()
         {
             InitializeComponent();
-            // In đậm tiêu đề cột (đặt ở đây để Designer không ghi đè)
+            // In đậm tiêu đề cột 
             dgBaoLuu.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             dgBaoLuu.AutoGenerateColumns = false;   // chỉ hiện các cột đã tạo sẵn
         }
@@ -25,6 +25,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             txtMaGhiDanh.Text = maGhiDanh;
         }
 
+        // Mở màn hình là hiện ngay danh sách bảo lưu; mở từ Danh sách thì hiện thêm thông tin ghi danh đã chọn
         private void ucBaoLuu_Load(object sender, EventArgs e)
         {
             Load_BaoLuu();
@@ -106,6 +107,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             txtTrangThaiGhiDanh.Text = gd.TrangThaiGhiDanh;
         }
 
+        // Xóa hết thông tin trên các ô
         private void XoaThongTin()
         {
             txtHocVien.Clear();

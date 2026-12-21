@@ -15,7 +15,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
         public ucDanhSachGhiDanh()
         {
             InitializeComponent();
-            // In đậm tiêu đề cột (đặt ở đây để Designer không ghi đè)
+            // In đậm tiêu đề cột 
             dgGhiDanh.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             dgGhiDanh.AutoGenerateColumns = false;   // chỉ hiện các cột đã tạo sẵn
         }
@@ -224,7 +224,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             db.DotDongHocPhis.Add(dot);
         }
 
-        // ---------------- Thêm (slide: Thêm sản phẩm mới) ----------------
+        // ---------------- Thêm ----------------
 
         private void btnThemGhiDanh_Click(object sender, EventArgs e)
         {
@@ -269,7 +269,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             db.SaveChanges();
 
             MessageBox.Show("Đã thêm ghi danh " + gd.MaGhiDanh + ".", "Thông báo");
-            Load_GhiDanh();
+            if (dgGhiDanh.DataSource != null) Load_GhiDanh();   // chỉ làm mới nếu bảng đang hiện
             Load_Lop();
             LamMoi();
         }
@@ -349,7 +349,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             db.SaveChanges();
 
             MessageBox.Show("Đã sửa ghi danh " + gd.MaGhiDanh + ".", "Thông báo");
-            Load_GhiDanh();
+            if (dgGhiDanh.DataSource != null) Load_GhiDanh();   // chỉ làm mới nếu bảng đang hiện
             Load_Lop();
             LamMoi();
         }
@@ -384,7 +384,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             db.SaveChanges();
 
             MessageBox.Show("Đã xóa ghi danh.", "Thông báo");
-            Load_GhiDanh();
+            if (dgGhiDanh.DataSource != null) Load_GhiDanh();   // chỉ làm mới nếu bảng đang hiện
             Load_Lop();
             LamMoi();
         }

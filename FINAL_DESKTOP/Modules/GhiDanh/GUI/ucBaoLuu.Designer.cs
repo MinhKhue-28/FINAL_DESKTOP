@@ -47,9 +47,7 @@
             this.grpBaoLuu = new System.Windows.Forms.GroupBox();
             this.tlpBaoLuu = new System.Windows.Forms.TableLayoutPanel();
             this.lblNgayBaoLuu = new System.Windows.Forms.Label();
-            this.lblLyDoBaoLuu = new System.Windows.Forms.Label();
             this.dtpNgayBaoLuu = new System.Windows.Forms.DateTimePicker();
-            this.txtLyDoBaoLuu = new System.Windows.Forms.TextBox();
             this.flpChucNang = new System.Windows.Forms.FlowLayoutPanel();
             this.btnBaoLuu = new System.Windows.Forms.Button();
             this.btnHuyBaoLuu = new System.Windows.Forms.Button();
@@ -173,9 +171,9 @@
             this.txtMaGhiDanh.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txtMaGhiDanh.Location = new System.Drawing.Point(3, 25);
             this.txtMaGhiDanh.Name = "txtMaGhiDanh";
-            this.txtMaGhiDanh.Leave += new System.EventHandler(this.txtMaGhiDanh_Leave);
             this.txtMaGhiDanh.Size = new System.Drawing.Size(275, 25);
             this.txtMaGhiDanh.TabIndex = 0;
+            this.txtMaGhiDanh.Leave += new System.EventHandler(this.txtMaGhiDanh_Leave);
             // 
             // txtHocVien
             // 
@@ -336,7 +334,7 @@
             this.grpBaoLuu.Location = new System.Drawing.Point(10, 245);
             this.grpBaoLuu.Name = "grpBaoLuu";
             this.grpBaoLuu.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
-            this.grpBaoLuu.Size = new System.Drawing.Size(860, 85);
+            this.grpBaoLuu.Size = new System.Drawing.Size(860, 99);
             this.grpBaoLuu.TabIndex = 2;
             this.grpBaoLuu.TabStop = false;
             this.grpBaoLuu.Text = "Bảo lưu";
@@ -348,16 +346,15 @@
             this.tlpBaoLuu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tlpBaoLuu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33334F));
             this.tlpBaoLuu.Controls.Add(this.lblNgayBaoLuu, 0, 0);
-            this.tlpBaoLuu.Controls.Add(this.lblLyDoBaoLuu, 1, 0);
             this.tlpBaoLuu.Controls.Add(this.dtpNgayBaoLuu, 0, 1);
-            this.tlpBaoLuu.Controls.Add(this.txtLyDoBaoLuu, 1, 1);
+            this.tlpBaoLuu.Controls.Add(this.flpChucNang, 1, 1);
             this.tlpBaoLuu.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpBaoLuu.Location = new System.Drawing.Point(8, 22);
             this.tlpBaoLuu.Name = "tlpBaoLuu";
             this.tlpBaoLuu.RowCount = 2;
             this.tlpBaoLuu.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
-            this.tlpBaoLuu.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.tlpBaoLuu.Size = new System.Drawing.Size(844, 59);
+            this.tlpBaoLuu.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
+            this.tlpBaoLuu.Size = new System.Drawing.Size(844, 73);
             this.tlpBaoLuu.TabIndex = 0;
             // 
             // lblNgayBaoLuu
@@ -370,74 +367,56 @@
             this.lblNgayBaoLuu.TabIndex = 0;
             this.lblNgayBaoLuu.Text = "Ngày bảo lưu ";
             // 
-            // lblLyDoBaoLuu
-            // 
-            this.lblLyDoBaoLuu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblLyDoBaoLuu.AutoSize = true;
-            this.lblLyDoBaoLuu.Location = new System.Drawing.Point(284, 3);
-            this.lblLyDoBaoLuu.Name = "lblLyDoBaoLuu";
-            this.lblLyDoBaoLuu.Size = new System.Drawing.Size(92, 19);
-            this.lblLyDoBaoLuu.TabIndex = 1;
-            this.lblLyDoBaoLuu.Text = "Lý do bảo lưu";
-            // 
             // dtpNgayBaoLuu
             // 
             this.dtpNgayBaoLuu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.dtpNgayBaoLuu.CustomFormat = "dd/MM/yyyy";
             this.dtpNgayBaoLuu.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNgayBaoLuu.Location = new System.Drawing.Point(3, 28);
+            this.dtpNgayBaoLuu.Location = new System.Drawing.Point(3, 35);
             this.dtpNgayBaoLuu.Name = "dtpNgayBaoLuu";
-            this.dtpNgayBaoLuu.ValueChanged += new System.EventHandler(this.dtpNgayBaoLuu_ValueChanged);
             this.dtpNgayBaoLuu.Size = new System.Drawing.Size(275, 25);
             this.dtpNgayBaoLuu.TabIndex = 1;
-            // 
-            // txtLyDoBaoLuu
-            // 
-            this.txtLyDoBaoLuu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.tlpBaoLuu.SetColumnSpan(this.txtLyDoBaoLuu, 2);
-            this.txtLyDoBaoLuu.Location = new System.Drawing.Point(284, 28);
-            this.txtLyDoBaoLuu.Name = "txtLyDoBaoLuu";
-            this.txtLyDoBaoLuu.Size = new System.Drawing.Size(557, 25);
-            this.txtLyDoBaoLuu.TabIndex = 2;
+            this.dtpNgayBaoLuu.ValueChanged += new System.EventHandler(this.dtpNgayBaoLuu_ValueChanged);
             // 
             // flpChucNang
             // 
+            this.tlpBaoLuu.SetColumnSpan(this.flpChucNang, 2);
             this.flpChucNang.Controls.Add(this.btnBaoLuu);
             this.flpChucNang.Controls.Add(this.btnHuyBaoLuu);
-            this.flpChucNang.Dock = System.Windows.Forms.DockStyle.Top;
-            this.flpChucNang.Location = new System.Drawing.Point(10, 330);
+            this.flpChucNang.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flpChucNang.Location = new System.Drawing.Point(284, 29);
+            this.flpChucNang.Margin = new System.Windows.Forms.Padding(3, 7, 0, 0);
             this.flpChucNang.Name = "flpChucNang";
-            this.flpChucNang.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.flpChucNang.Size = new System.Drawing.Size(860, 54);
-            this.flpChucNang.TabIndex = 3;
+            this.flpChucNang.Size = new System.Drawing.Size(560, 44);
+            this.flpChucNang.TabIndex = 2;
             // 
             // btnBaoLuu
             // 
             this.btnBaoLuu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
             this.btnBaoLuu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnBaoLuu.ForeColor = System.Drawing.Color.White;
-            this.btnBaoLuu.Location = new System.Drawing.Point(0, 8);
+            this.btnBaoLuu.Location = new System.Drawing.Point(0, 0);
             this.btnBaoLuu.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.btnBaoLuu.Name = "btnBaoLuu";
-            this.btnBaoLuu.Click += new System.EventHandler(this.btnBaoLuu_Click);
             this.btnBaoLuu.Size = new System.Drawing.Size(150, 38);
             this.btnBaoLuu.TabIndex = 0;
             this.btnBaoLuu.Text = "Bảo Lưu";
             this.btnBaoLuu.UseVisualStyleBackColor = false;
+            this.btnBaoLuu.Click += new System.EventHandler(this.btnBaoLuu_Click);
             // 
             // btnHuyBaoLuu
             // 
             this.btnHuyBaoLuu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
             this.btnHuyBaoLuu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnHuyBaoLuu.ForeColor = System.Drawing.Color.White;
-            this.btnHuyBaoLuu.Location = new System.Drawing.Point(162, 8);
+            this.btnHuyBaoLuu.Location = new System.Drawing.Point(162, 0);
             this.btnHuyBaoLuu.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.btnHuyBaoLuu.Name = "btnHuyBaoLuu";
-            this.btnHuyBaoLuu.Click += new System.EventHandler(this.btnHuyBaoLuu_Click);
             this.btnHuyBaoLuu.Size = new System.Drawing.Size(150, 38);
             this.btnHuyBaoLuu.TabIndex = 1;
             this.btnHuyBaoLuu.Text = "Hủy Bảo Lưu";
             this.btnHuyBaoLuu.UseVisualStyleBackColor = false;
+            this.btnHuyBaoLuu.Click += new System.EventHandler(this.btnHuyBaoLuu_Click);
             // 
             // dgBaoLuu
             // 
@@ -447,7 +426,7 @@
             this.dgBaoLuu.BackgroundColor = System.Drawing.Color.White;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
             dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
@@ -473,15 +452,15 @@
             this.dgBaoLuu.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgBaoLuu.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgBaoLuu.EnableHeadersVisualStyles = false;
-            this.dgBaoLuu.Location = new System.Drawing.Point(10, 384);
+            this.dgBaoLuu.Location = new System.Drawing.Point(10, 344);
             this.dgBaoLuu.MultiSelect = false;
             this.dgBaoLuu.Name = "dgBaoLuu";
-            this.dgBaoLuu.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgBaoLuu_CellClick);
             this.dgBaoLuu.ReadOnly = true;
             this.dgBaoLuu.RowHeadersVisible = false;
             this.dgBaoLuu.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgBaoLuu.Size = new System.Drawing.Size(860, 202);
+            this.dgBaoLuu.Size = new System.Drawing.Size(860, 242);
             this.dgBaoLuu.TabIndex = 4;
+            this.dgBaoLuu.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgBaoLuu_CellClick);
             // 
             // colMaGhiDanh
             // 
@@ -581,11 +560,11 @@
             this.btnXemDanhSach.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
             this.btnXemDanhSach.Location = new System.Drawing.Point(700, 8);
             this.btnXemDanhSach.Name = "btnXemDanhSach";
-            this.btnXemDanhSach.Click += new System.EventHandler(this.btnXemDanhSach_Click);
             this.btnXemDanhSach.Size = new System.Drawing.Size(160, 38);
             this.btnXemDanhSach.TabIndex = 1;
             this.btnXemDanhSach.Text = "Xem Danh Sách";
             this.btnXemDanhSach.UseVisualStyleBackColor = false;
+            this.btnXemDanhSach.Click += new System.EventHandler(this.btnXemDanhSach_Click);
             // 
             // ucBaoLuu
             // 
@@ -594,15 +573,14 @@
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.dgBaoLuu);
             this.Controls.Add(this.pnlDuoi);
-            this.Controls.Add(this.flpChucNang);
             this.Controls.Add(this.grpBaoLuu);
             this.Controls.Add(this.grpThongTinGhiDanh);
             this.Controls.Add(this.lblTieuDe);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.Name = "ucBaoLuu";
-            this.Load += new System.EventHandler(this.ucBaoLuu_Load);
             this.Padding = new System.Windows.Forms.Padding(10);
             this.Size = new System.Drawing.Size(880, 650);
+            this.Load += new System.EventHandler(this.ucBaoLuu_Load);
             this.grpThongTinGhiDanh.ResumeLayout(false);
             this.tlpThongTin.ResumeLayout(false);
             this.tlpThongTin.PerformLayout();
@@ -642,9 +620,7 @@
         private System.Windows.Forms.GroupBox grpBaoLuu;
         private System.Windows.Forms.TableLayoutPanel tlpBaoLuu;
         private System.Windows.Forms.Label lblNgayBaoLuu;
-        private System.Windows.Forms.Label lblLyDoBaoLuu;
         private System.Windows.Forms.DateTimePicker dtpNgayBaoLuu;
-        private System.Windows.Forms.TextBox txtLyDoBaoLuu;
         private System.Windows.Forms.FlowLayoutPanel flpChucNang;
         private System.Windows.Forms.Button btnBaoLuu;
         private System.Windows.Forms.Button btnHuyBaoLuu;
