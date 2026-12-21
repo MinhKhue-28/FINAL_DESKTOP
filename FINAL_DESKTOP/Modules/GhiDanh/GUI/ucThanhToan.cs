@@ -19,7 +19,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
         public ucThanhToan()
         {
             InitializeComponent();
-            // In đậm tiêu đề cột (đặt ở đây để Designer không ghi đè)
+            // In đậm tiêu đề cột 
             dgLichSu.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dgLichSu.AutoGenerateColumns = false;   // chỉ hiện các cột đã tạo sẵn
         }
@@ -95,6 +95,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             pnlTienDoDaThu.Width = pnlTienDo.Width * tiLeDaThu / 100;
         }
 
+        // Khi thay đổi kích thước vùng tiến độ thì vẽ lại thanh tiến độ
         private void pnlTienDo_Resize(object sender, EventArgs e)
         {
             VeThanhTienDo();
@@ -107,6 +108,8 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             return dot.SoTienPhaiDong - frmGhiDanh.DaThuCuaDot(dot);
         }
 
+        // ---------------- Các nút bấm ----------------
+        // Hiện tiền cần thu vào txtSoTien 
         private void btnThuDu_Click(object sender, EventArgs e)
         {
             if (!(cboDotDong.SelectedValue is string))
@@ -120,7 +123,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
 
         }
 
-        // ---------------- Hủy = làm mới (reset) các ô nhập ----------------
+        // ---------------- Hủy = làm mới các ô nhập ----------------
 
         private void LamMoi()
         {

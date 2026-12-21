@@ -514,7 +514,6 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmGhiDanh";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
- 
             this.pnlDanhMuc.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.icoGhiDanh)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.icoHocTap)).EndInit();

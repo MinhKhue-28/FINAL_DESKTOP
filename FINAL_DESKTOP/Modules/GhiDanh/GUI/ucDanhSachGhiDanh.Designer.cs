@@ -166,9 +166,9 @@
             this.txtMaHocVien.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txtMaHocVien.Location = new System.Drawing.Point(3, 25);
             this.txtMaHocVien.Name = "txtMaHocVien";
-            this.txtMaHocVien.Leave += new System.EventHandler(this.txtMaHocVien_Leave);
             this.txtMaHocVien.Size = new System.Drawing.Size(275, 25);
             this.txtMaHocVien.TabIndex = 3;
+            this.txtMaHocVien.Leave += new System.EventHandler(this.txtMaHocVien_Leave);
             // 
             // txtHoTen
             // 
@@ -228,9 +228,9 @@
             this.cboLop.BackColor = System.Drawing.Color.White;
             this.cboLop.Location = new System.Drawing.Point(3, 81);
             this.cboLop.Name = "cboLop";
-            this.cboLop.SelectedIndexChanged += new System.EventHandler(this.cboLop_SelectedIndexChanged);
             this.cboLop.Size = new System.Drawing.Size(275, 25);
             this.cboLop.TabIndex = 9;
+            this.cboLop.SelectedIndexChanged += new System.EventHandler(this.cboLop_SelectedIndexChanged);
             this.cboLop.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.cboLop_KeyPress);
             // 
             // dtpNgayGhiDanh
@@ -295,18 +295,16 @@
             this.txtHocPhiGoc.Size = new System.Drawing.Size(275, 25);
             this.txtHocPhiGoc.TabIndex = 15;
             this.txtHocPhiGoc.TabStop = false;
-            this.txtHocPhiGoc.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // txtGiamGia
             // 
             this.txtGiamGia.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txtGiamGia.Location = new System.Drawing.Point(284, 137);
             this.txtGiamGia.Name = "txtGiamGia";
-            this.txtGiamGia.TextChanged += new System.EventHandler(this.txtGiamGia_TextChanged);
             this.txtGiamGia.Size = new System.Drawing.Size(275, 25);
             this.txtGiamGia.TabIndex = 16;
             this.txtGiamGia.Text = "0";
-            this.txtGiamGia.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtGiamGia.TextChanged += new System.EventHandler(this.txtGiamGia_TextChanged);
             // 
             // txtHocPhiPhaiThu
             // 
@@ -318,7 +316,6 @@
             this.txtHocPhiPhaiThu.Size = new System.Drawing.Size(276, 25);
             this.txtHocPhiPhaiThu.TabIndex = 17;
             this.txtHocPhiPhaiThu.TabStop = false;
-            this.txtHocPhiPhaiThu.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // flpChucNang
             // 
@@ -341,11 +338,11 @@
             this.btnThemGhiDanh.Location = new System.Drawing.Point(0, 8);
             this.btnThemGhiDanh.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.btnThemGhiDanh.Name = "btnThemGhiDanh";
-            this.btnThemGhiDanh.Click += new System.EventHandler(this.btnThemGhiDanh_Click);
             this.btnThemGhiDanh.Size = new System.Drawing.Size(150, 38);
             this.btnThemGhiDanh.TabIndex = 0;
             this.btnThemGhiDanh.Text = "Thêm Ghi Danh";
             this.btnThemGhiDanh.UseVisualStyleBackColor = false;
+            this.btnThemGhiDanh.Click += new System.EventHandler(this.btnThemGhiDanh_Click);
             // 
             // btnSuaGhiDanh
             // 
@@ -355,11 +352,11 @@
             this.btnSuaGhiDanh.Location = new System.Drawing.Point(162, 8);
             this.btnSuaGhiDanh.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.btnSuaGhiDanh.Name = "btnSuaGhiDanh";
-            this.btnSuaGhiDanh.Click += new System.EventHandler(this.btnSuaGhiDanh_Click);
             this.btnSuaGhiDanh.Size = new System.Drawing.Size(150, 38);
             this.btnSuaGhiDanh.TabIndex = 1;
             this.btnSuaGhiDanh.Text = "Sửa Ghi Danh";
             this.btnSuaGhiDanh.UseVisualStyleBackColor = false;
+            this.btnSuaGhiDanh.Click += new System.EventHandler(this.btnSuaGhiDanh_Click);
             // 
             // btnXoaGhiDanh
             // 
@@ -369,11 +366,11 @@
             this.btnXoaGhiDanh.Location = new System.Drawing.Point(324, 8);
             this.btnXoaGhiDanh.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.btnXoaGhiDanh.Name = "btnXoaGhiDanh";
-            this.btnXoaGhiDanh.Click += new System.EventHandler(this.btnXoaGhiDanh_Click);
             this.btnXoaGhiDanh.Size = new System.Drawing.Size(150, 38);
             this.btnXoaGhiDanh.TabIndex = 2;
             this.btnXoaGhiDanh.Text = "Xóa Ghi Danh";
             this.btnXoaGhiDanh.UseVisualStyleBackColor = false;
+            this.btnXoaGhiDanh.Click += new System.EventHandler(this.btnXoaGhiDanh_Click);
             // 
             // btnLamMoi
             // 
@@ -383,11 +380,11 @@
             this.btnLamMoi.Location = new System.Drawing.Point(486, 8);
             this.btnLamMoi.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             this.btnLamMoi.Name = "btnLamMoi";
-            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             this.btnLamMoi.Size = new System.Drawing.Size(120, 38);
             this.btnLamMoi.TabIndex = 3;
             this.btnLamMoi.Text = "Làm Mới";
             this.btnLamMoi.UseVisualStyleBackColor = false;
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // dgGhiDanh
             // 
@@ -397,7 +394,7 @@
             this.dgGhiDanh.BackgroundColor = System.Drawing.Color.White;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10F);
             dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
@@ -425,12 +422,12 @@
             this.dgGhiDanh.Location = new System.Drawing.Point(10, 299);
             this.dgGhiDanh.MultiSelect = false;
             this.dgGhiDanh.Name = "dgGhiDanh";
-            this.dgGhiDanh.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgGhiDanh_CellClick);
             this.dgGhiDanh.ReadOnly = true;
             this.dgGhiDanh.RowHeadersVisible = false;
             this.dgGhiDanh.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgGhiDanh.Size = new System.Drawing.Size(860, 237);
             this.dgGhiDanh.TabIndex = 3;
+            this.dgGhiDanh.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgGhiDanh_CellClick);
             // 
             // colMaGhiDanh
             // 
@@ -508,11 +505,11 @@
             this.btnXemDanhSach.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
             this.btnXemDanhSach.Location = new System.Drawing.Point(0, 8);
             this.btnXemDanhSach.Name = "btnXemDanhSach";
-            this.btnXemDanhSach.Click += new System.EventHandler(this.btnXemDanhSach_Click);
             this.btnXemDanhSach.Size = new System.Drawing.Size(160, 38);
             this.btnXemDanhSach.TabIndex = 0;
             this.btnXemDanhSach.Text = "Xem Danh Sách";
             this.btnXemDanhSach.UseVisualStyleBackColor = false;
+            this.btnXemDanhSach.Click += new System.EventHandler(this.btnXemDanhSach_Click);
             // 
             // btnTheoDoiHocPhi
             // 
@@ -554,9 +551,9 @@
             this.Controls.Add(this.lblTieuDe);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.Name = "ucDanhSachGhiDanh";
-            this.Load += new System.EventHandler(this.ucDanhSachGhiDanh_Load);
             this.Padding = new System.Windows.Forms.Padding(10);
             this.Size = new System.Drawing.Size(880, 600);
+            this.Load += new System.EventHandler(this.ucDanhSachGhiDanh_Load);
             this.grpThongTinGhiDanh.ResumeLayout(false);
             this.tlpThongTin.ResumeLayout(false);
             this.tlpThongTin.PerformLayout();

@@ -11,11 +11,12 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
         public ucTheoDoiHocPhi()
         {
             InitializeComponent();
-            // In đậm tiêu đề cột (đặt ở đây để Designer không ghi đè)
+            // In đậm tiêu đề cột 
             dgHocPhi.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             dgHocPhi.AutoGenerateColumns = false;   // chỉ hiện các cột đã tạo sẵn
         }
 
+        // Mở màn hình là hiện ngay danh sách 
         private void ucTheoDoiHocPhi_Load(object sender, EventArgs e)
         {
             Load_HocPhi("");
@@ -74,7 +75,7 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
         }
 
         // ---------------- Chuyển màn hình ----------------
-
+        
         private void btnThuHocPhi_Click(object sender, EventArgs e)
         {
             if (dgHocPhi.CurrentRow == null)
