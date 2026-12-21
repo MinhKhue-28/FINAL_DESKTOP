@@ -66,6 +66,9 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GiangDay\FrmGiangDay.resx">
+      <DependentUpon>FrmGiangDay.cs</DependentUpon>
+    </EmbeddedResource>
     <EntityDeploy Include="Data\EntityFramework\QLTT.edmx" />
     <Compile Include="Common\MatKhau.cs" />
     <Compile Include="Modules\DangNhap\FrmDangNhap.Designer.cs">
@@ -289,6 +292,13 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Modules\GiangDay\FrmGiangDay.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\GiangDay\FrmGiangDay.Designer.cs">
+      <DependentUpon>FrmGiangDay.cs</DependentUpon>
+    </Compile>
+    <None Include="Modules\GiangDay\.gitkeep" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
