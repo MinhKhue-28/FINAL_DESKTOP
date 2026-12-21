@@ -1,5 +1,6 @@
 ﻿using FINAL_DESKTOP.Modules.NhanSu.Data;   // Lớp NhanSuDataContext, GiaoVien, NhanVien (LINQ to SQL - NhanSu.dbml)
 using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -10,6 +11,23 @@ namespace FINAL_DESKTOP.Modules.NhanSu
         public frmNhanSu()
         {
             InitializeComponent();
+            // Định dạng 2 bảng 
+            DinhDangBang(dgGiaoVien);
+            DinhDangBang(dgNhanVien);
+        }
+
+        // Định dạng bảng DataGridView
+        private void DinhDangBang(DataGridView dg)
+        {
+            dg.BackgroundColor = Color.White;
+            dg.DefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dg.DefaultCellStyle.ForeColor = Color.Black;
+            dg.EnableHeadersVisualStyles = false;
+            dg.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            dg.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(234, 240, 252);
+            dg.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(33, 62, 115);
+            dg.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(234, 240, 252);
+            dg.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(33, 62, 115);
         }
 
         private void frmNhanSu_Load(object sender, EventArgs e)
@@ -26,27 +44,6 @@ namespace FINAL_DESKTOP.Modules.NhanSu
         {
             NhanSuDataContext db = new NhanSuDataContext();
             var listgiaovien = from giaovien in db.GiaoViens
-                               select new
-                               {
-                                   giaovien.MaGV,
-                                   giaovien.HoTen,
-                                   giaovien.SDT,
-                                   giaovien.Email,
-                                   giaovien.DiaChi,
-                                   giaovien.TrinhDoChuyenMon,
-                                   giaovien.SoNamKinhNghiem,
-                                   giaovien.TrangThaiGiangDay
-                               };
-            dgGiaoVien.DataSource = listgiaovien;
-        }
-
-        // Tìm kiếm theo Mã GV hoặc Họ tên
-        private void TimKiem_GiaoVien()
-        {
-            NhanSuDataContext db = new NhanSuDataContext();
-            string tukhoa = txtTimKiemGV.Text.Trim();
-            var listgiaovien = from giaovien in db.GiaoViens
-                               where giaovien.MaGV.Contains(tukhoa) || giaovien.HoTen.Contains(tukhoa)
                                select new
                                {
                                    giaovien.MaGV,
@@ -167,11 +164,28 @@ namespace FINAL_DESKTOP.Modules.NhanSu
             }
         }
 
+        // Tìm kiếm theo Mã GV hoặc Họ tên
         private void btnTimGV_Click(object sender, EventArgs e)
         {
-            TimKiem_GiaoVien();
+            NhanSuDataContext db = new NhanSuDataContext();
+            string tukhoa = txtTimKiemGV.Text.Trim();
+            var listgiaovien = from giaovien in db.GiaoViens
+                               where giaovien.MaGV.Contains(tukhoa) || giaovien.HoTen.Contains(tukhoa)
+                               select new
+                               {
+                                   giaovien.MaGV,
+                                   giaovien.HoTen,
+                                   giaovien.SDT,
+                                   giaovien.Email,
+                                   giaovien.DiaChi,
+                                   giaovien.TrinhDoChuyenMon,
+                                   giaovien.SoNamKinhNghiem,
+                                   giaovien.TrangThaiGiangDay
+                               };
+            dgGiaoVien.DataSource = listgiaovien;
         }
 
+        // Nhấn nút Xem Danh Sách GV để tải danh sách giáo viên
         private void btnXemDanhSachGV_Click(object sender, EventArgs e)
         {
             txtTimKiemGV.Clear();
@@ -236,24 +250,7 @@ namespace FINAL_DESKTOP.Modules.NhanSu
             dgNhanVien.DataSource = listnhanvien;
         }
 
-        private void TimKiem_NhanVien()
-        {
-            NhanSuDataContext db = new NhanSuDataContext();
-            string tukhoa = txtTimKiemNV.Text.Trim();
-            var listnhanvien = from nhanvien in db.NhanViens
-                               where nhanvien.MaNV.Contains(tukhoa) || nhanvien.HoTen.Contains(tukhoa)
-                               select new
-                               {
-                                   nhanvien.MaNV,
-                                   nhanvien.HoTen,
-                                   nhanvien.SDT,
-                                   nhanvien.Email,
-                                   nhanvien.DiaChi,
-                                   nhanvien.TrangThaiLamViec
-                               };
-            dgNhanVien.DataSource = listnhanvien;
-        }
-
+        // Kiểm tra dữ liệu nhập trước khi Thêm / Sửa
         private bool KiemTra_NhanVien()
         {
             if (txtMaNV.Text.Trim() == "" || txtHoTenNV.Text.Trim() == "" || txtSDTNV.Text.Trim() == "")
@@ -346,11 +343,25 @@ namespace FINAL_DESKTOP.Modules.NhanSu
             }
         }
 
+        // Tìm kiếm theo Mã NV hoặc Họ tên
         private void btnTimKiemNV_Click(object sender, EventArgs e)
         {
-            TimKiem_NhanVien();
+            NhanSuDataContext db = new NhanSuDataContext();
+            string tukhoa = txtTimKiemNV.Text.Trim();
+            var listnhanvien = from nhanvien in db.NhanViens
+                               where nhanvien.MaNV.Contains(tukhoa) || nhanvien.HoTen.Contains(tukhoa)
+                               select new
+                               {
+                                   nhanvien.MaNV,
+                                   nhanvien.HoTen,
+                                   nhanvien.SDT,
+                                   nhanvien.Email,
+                                   nhanvien.DiaChi,
+                                   nhanvien.TrangThaiLamViec
+                               };
+            dgNhanVien.DataSource = listnhanvien;
         }
-
+        // Nhấn nút Xem Danh Sách NV để tải danh sách nhân viên
         private void btnXemDanhSachNV_Click(object sender, EventArgs e)
         {
             txtTimKiemNV.Clear();
@@ -378,6 +389,7 @@ namespace FINAL_DESKTOP.Modules.NhanSu
             txtMaNV.Focus();      // đưa con trỏ về ô Mã NV
         }
 
+        // Click vào 1 dòng trên lưới -> đổ dữ liệu lên các TextBox
         private void dgNhanVien_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
