@@ -21,6 +21,20 @@ namespace FINAL_DESKTOP.Modules.GiangDay
             TaiDuLieuLich();
         }
 
+        // Tư vấn và Giáo viên chỉ được xem nên ẩn các nút tạo, sửa, xóa (FrmMain gọi trước khi mở màn này)
+        public void ChiXem()
+        {
+            btnTaoMoi.Visible = false;
+            btnSua.Visible = false;
+            btnXoa.Visible = false;
+            btnMoLop.Visible = false;
+            btnSuaLop.Visible = false;
+            btnXemTruocLich.Visible = false;
+            btnTaoLich.Visible = false;
+            btnDoiLich.Visible = false;
+            btnHuyLich.Visible = false;
+        }
+
         #region Khóa học
         private const string Ngung = "Ngưng tuyển sinh";
         // lưu mã gốc của dòng được chọn để sửa hoặc xóa đúng khóa
