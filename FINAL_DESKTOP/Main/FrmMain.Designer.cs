@@ -201,7 +201,7 @@
             this.titlepnlDoiMatKhau.Name = "titlepnlDoiMatKhau";
             this.titlepnlDoiMatKhau.Size = new System.Drawing.Size(600, 58);
             this.titlepnlDoiMatKhau.TabIndex = 1;
-            this.titlepnlDoiMatKhau.Text = "Đổi mật khẩu";
+            this.titlepnlDoiMatKhau.Text = "ĐỔI MẬT KHẨU";
             this.titlepnlDoiMatKhau.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // linepnlDoiMatKhau
@@ -391,7 +391,7 @@
             this.lblTieuDeTK.Name = "lblTieuDeTK";
             this.lblTieuDeTK.Size = new System.Drawing.Size(710, 62);
             this.lblTieuDeTK.TabIndex = 0;
-            this.lblTieuDeTK.Text = "Thông tin tài khoản";
+            this.lblTieuDeTK.Text = "THÔNG TIN TÀI KHOẢN";
             this.lblTieuDeTK.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
             // keNgang
@@ -729,10 +729,10 @@
             // icoGhiDanh
             //
             this.icoGhiDanh.Image = ((System.Drawing.Image)(resources.GetObject("icoGhiDanh.Image")));
-            this.icoGhiDanh.Location = new System.Drawing.Point(28, 30);
+            this.icoGhiDanh.Location = new System.Drawing.Point(24, 26);
             this.icoGhiDanh.Margin = new System.Windows.Forms.Padding(4);
             this.icoGhiDanh.Name = "icoGhiDanh";
-            this.icoGhiDanh.Size = new System.Drawing.Size(34, 34);
+            this.icoGhiDanh.Size = new System.Drawing.Size(42, 42);
             this.icoGhiDanh.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoGhiDanh.TabIndex = 0;
             this.icoGhiDanh.TabStop = false;
@@ -743,7 +743,7 @@
             this.btnGhiDanh.FlatAppearance.BorderSize = 0;
             this.btnGhiDanh.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnGhiDanh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGhiDanh.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnGhiDanh.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnGhiDanh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnGhiDanh.Location = new System.Drawing.Point(76, 15);
             this.btnGhiDanh.Margin = new System.Windows.Forms.Padding(4);
@@ -757,10 +757,10 @@
             // icoHocTap
             //
             this.icoHocTap.Image = ((System.Drawing.Image)(resources.GetObject("icoHocTap.Image")));
-            this.icoHocTap.Location = new System.Drawing.Point(28, 110);
+            this.icoHocTap.Location = new System.Drawing.Point(24, 106);
             this.icoHocTap.Margin = new System.Windows.Forms.Padding(4);
             this.icoHocTap.Name = "icoHocTap";
-            this.icoHocTap.Size = new System.Drawing.Size(34, 34);
+            this.icoHocTap.Size = new System.Drawing.Size(42, 42);
             this.icoHocTap.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoHocTap.TabIndex = 23;
             this.icoHocTap.TabStop = false;
@@ -771,7 +771,7 @@
             this.btnHocTap.FlatAppearance.BorderSize = 0;
             this.btnHocTap.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnHocTap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHocTap.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnHocTap.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnHocTap.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnHocTap.Location = new System.Drawing.Point(76, 95);
             this.btnHocTap.Margin = new System.Windows.Forms.Padding(4);
@@ -786,10 +786,10 @@
             // icoNhanSu
             //
             this.icoNhanSu.Image = ((System.Drawing.Image)(resources.GetObject("icoNhanSu.Image")));
-            this.icoNhanSu.Location = new System.Drawing.Point(28, 190);
+            this.icoNhanSu.Location = new System.Drawing.Point(24, 186);
             this.icoNhanSu.Margin = new System.Windows.Forms.Padding(4);
             this.icoNhanSu.Name = "icoNhanSu";
-            this.icoNhanSu.Size = new System.Drawing.Size(34, 34);
+            this.icoNhanSu.Size = new System.Drawing.Size(42, 42);
             this.icoNhanSu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoNhanSu.TabIndex = 25;
             this.icoNhanSu.TabStop = false;
@@ -800,7 +800,7 @@
             this.btnNhanSu.FlatAppearance.BorderSize = 0;
             this.btnNhanSu.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnNhanSu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNhanSu.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnNhanSu.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnNhanSu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnNhanSu.Location = new System.Drawing.Point(76, 175);
             this.btnNhanSu.Margin = new System.Windows.Forms.Padding(4);
@@ -814,10 +814,10 @@
             // icoTuyenSinh
             //
             this.icoTuyenSinh.Image = ((System.Drawing.Image)(resources.GetObject("icoTuyenSinh.Image")));
-            this.icoTuyenSinh.Location = new System.Drawing.Point(28, 270);
+            this.icoTuyenSinh.Location = new System.Drawing.Point(24, 266);
             this.icoTuyenSinh.Margin = new System.Windows.Forms.Padding(4);
             this.icoTuyenSinh.Name = "icoTuyenSinh";
-            this.icoTuyenSinh.Size = new System.Drawing.Size(34, 34);
+            this.icoTuyenSinh.Size = new System.Drawing.Size(42, 42);
             this.icoTuyenSinh.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoTuyenSinh.TabIndex = 27;
             this.icoTuyenSinh.TabStop = false;
@@ -828,7 +828,7 @@
             this.btnTuyenSinh.FlatAppearance.BorderSize = 0;
             this.btnTuyenSinh.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnTuyenSinh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTuyenSinh.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnTuyenSinh.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnTuyenSinh.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnTuyenSinh.Location = new System.Drawing.Point(76, 255);
             this.btnTuyenSinh.Margin = new System.Windows.Forms.Padding(4);
@@ -843,10 +843,10 @@
             // icoPhongHoc
             //
             this.icoPhongHoc.Image = ((System.Drawing.Image)(resources.GetObject("icoPhongHoc.Image")));
-            this.icoPhongHoc.Location = new System.Drawing.Point(28, 350);
+            this.icoPhongHoc.Location = new System.Drawing.Point(24, 346);
             this.icoPhongHoc.Margin = new System.Windows.Forms.Padding(4);
             this.icoPhongHoc.Name = "icoPhongHoc";
-            this.icoPhongHoc.Size = new System.Drawing.Size(34, 34);
+            this.icoPhongHoc.Size = new System.Drawing.Size(42, 42);
             this.icoPhongHoc.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoPhongHoc.TabIndex = 29;
             this.icoPhongHoc.TabStop = false;
@@ -857,7 +857,7 @@
             this.btnPhongHoc.FlatAppearance.BorderSize = 0;
             this.btnPhongHoc.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnPhongHoc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPhongHoc.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnPhongHoc.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnPhongHoc.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnPhongHoc.Location = new System.Drawing.Point(76, 335);
             this.btnPhongHoc.Margin = new System.Windows.Forms.Padding(4);
@@ -872,10 +872,10 @@
             // icoHocVien
             //
             this.icoHocVien.Image = ((System.Drawing.Image)(resources.GetObject("icoHocVien.Image")));
-            this.icoHocVien.Location = new System.Drawing.Point(28, 430);
+            this.icoHocVien.Location = new System.Drawing.Point(24, 426);
             this.icoHocVien.Margin = new System.Windows.Forms.Padding(4);
             this.icoHocVien.Name = "icoHocVien";
-            this.icoHocVien.Size = new System.Drawing.Size(34, 34);
+            this.icoHocVien.Size = new System.Drawing.Size(42, 42);
             this.icoHocVien.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoHocVien.TabIndex = 31;
             this.icoHocVien.TabStop = false;
@@ -886,7 +886,7 @@
             this.btnHocVien.FlatAppearance.BorderSize = 0;
             this.btnHocVien.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnHocVien.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHocVien.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnHocVien.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnHocVien.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnHocVien.Location = new System.Drawing.Point(76, 415);
             this.btnHocVien.Margin = new System.Windows.Forms.Padding(4);
@@ -901,10 +901,10 @@
             // icoGiangDay
             //
             this.icoGiangDay.Image = ((System.Drawing.Image)(resources.GetObject("icoGiangDay.Image")));
-            this.icoGiangDay.Location = new System.Drawing.Point(28, 510);
+            this.icoGiangDay.Location = new System.Drawing.Point(24, 506);
             this.icoGiangDay.Margin = new System.Windows.Forms.Padding(4);
             this.icoGiangDay.Name = "icoGiangDay";
-            this.icoGiangDay.Size = new System.Drawing.Size(34, 34);
+            this.icoGiangDay.Size = new System.Drawing.Size(42, 42);
             this.icoGiangDay.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoGiangDay.TabIndex = 33;
             this.icoGiangDay.TabStop = false;
@@ -915,7 +915,7 @@
             this.btnGiangDay.FlatAppearance.BorderSize = 0;
             this.btnGiangDay.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnGiangDay.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnGiangDay.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnGiangDay.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnGiangDay.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnGiangDay.Location = new System.Drawing.Point(76, 495);
             this.btnGiangDay.Margin = new System.Windows.Forms.Padding(4);
@@ -929,10 +929,10 @@
             // icoBaoCao
             //
             this.icoBaoCao.Image = ((System.Drawing.Image)(resources.GetObject("icoBaoCao.Image")));
-            this.icoBaoCao.Location = new System.Drawing.Point(28, 590);
+            this.icoBaoCao.Location = new System.Drawing.Point(24, 586);
             this.icoBaoCao.Margin = new System.Windows.Forms.Padding(4);
             this.icoBaoCao.Name = "icoBaoCao";
-            this.icoBaoCao.Size = new System.Drawing.Size(34, 34);
+            this.icoBaoCao.Size = new System.Drawing.Size(42, 42);
             this.icoBaoCao.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoBaoCao.TabIndex = 35;
             this.icoBaoCao.TabStop = false;
@@ -943,7 +943,7 @@
             this.btnBaoCao.FlatAppearance.BorderSize = 0;
             this.btnBaoCao.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnBaoCao.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBaoCao.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnBaoCao.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnBaoCao.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnBaoCao.Location = new System.Drawing.Point(76, 575);
             this.btnBaoCao.Margin = new System.Windows.Forms.Padding(4);
@@ -1053,10 +1053,10 @@
             //
             this.icoDangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
             this.icoDangXuat.Image = ((System.Drawing.Image)(resources.GetObject("icoDangXuat.Image")));
-            this.icoDangXuat.Location = new System.Drawing.Point(28, 18);
+            this.icoDangXuat.Location = new System.Drawing.Point(24, 14);
             this.icoDangXuat.Margin = new System.Windows.Forms.Padding(4);
             this.icoDangXuat.Name = "icoDangXuat";
-            this.icoDangXuat.Size = new System.Drawing.Size(34, 34);
+            this.icoDangXuat.Size = new System.Drawing.Size(42, 42);
             this.icoDangXuat.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.icoDangXuat.TabIndex = 0;
             this.icoDangXuat.TabStop = false;
@@ -1069,7 +1069,7 @@
             this.btnDangXuat.FlatAppearance.BorderSize = 0;
             this.btnDangXuat.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(87)))), ((int)(((byte)(143)))));
             this.btnDangXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDangXuat.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnDangXuat.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnDangXuat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnDangXuat.Location = new System.Drawing.Point(76, 6);
             this.btnDangXuat.Margin = new System.Windows.Forms.Padding(4);

@@ -88,7 +88,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             this.lblTieuDe.Padding = new System.Windows.Forms.Padding(30, 0, 30, 0);
             this.lblTieuDe.Size = new System.Drawing.Size(1100, 70);
             this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "Xuất hồ sơ học viên ra Excel";
+            this.lblTieuDe.Text = "XUẤT HỒ SƠ HỌC VIÊN RA EXCEL";
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // pnlPhamVi

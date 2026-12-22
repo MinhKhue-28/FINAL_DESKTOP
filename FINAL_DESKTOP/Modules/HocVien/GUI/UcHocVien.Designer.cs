@@ -22,7 +22,6 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             System.Windows.Forms.DataGridViewCellStyle rowStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblTieuDe = new System.Windows.Forms.Label();
-            this.lblMoTa = new System.Windows.Forms.Label();
             this.lineHeader = new System.Windows.Forms.Panel();
             this.pnlCongCu = new System.Windows.Forms.Panel();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
@@ -56,35 +55,27 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.White;
             this.pnlHeader.Controls.Add(this.lineHeader);
-            this.pnlHeader.Controls.Add(this.lblMoTa);
             this.pnlHeader.Controls.Add(this.lblTieuDe);
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(960, 72);
+            this.pnlHeader.Size = new System.Drawing.Size(960, 60);
             this.pnlHeader.TabIndex = 0;
             // 
             // lblTieuDe
             // 
-            this.lblTieuDe.AutoSize = true;
-            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.lblTieuDe.AutoSize = false;
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
             this.lblTieuDe.Location = new System.Drawing.Point(24, 14);
             this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.Size = new System.Drawing.Size(230, 28);
+            this.lblTieuDe.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblTieuDe.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(234, 240, 252);
+            this.lblTieuDe.Size = new System.Drawing.Size(912, 40);
             this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "Quản lý hồ sơ học viên";
-            // 
-            // lblMoTa
-            // 
-            this.lblMoTa.AutoSize = true;
-            this.lblMoTa.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblMoTa.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(108)))), ((int)(((byte)(138)))));
-            this.lblMoTa.Location = new System.Drawing.Point(26, 44);
-            this.lblMoTa.Name = "lblMoTa";
-            this.lblMoTa.Size = new System.Drawing.Size(344, 17);
-            this.lblMoTa.TabIndex = 1;
-            this.lblMoTa.Text = "Tra cứu, cập nhật hồ sơ học viên và nhập/xuất danh sách Excel";
+            this.lblTieuDe.Text = "QUẢN LÝ HỒ SƠ HỌC VIÊN";
             // 
             // lineHeader
             // 
@@ -93,6 +84,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
             this.lineHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(221)))), ((int)(((byte)(229)))), ((int)(((byte)(241)))));
             this.lineHeader.Location = new System.Drawing.Point(24, 70);
             this.lineHeader.Name = "lineHeader";
+            this.lineHeader.Visible = false;
             this.lineHeader.Size = new System.Drawing.Size(912, 2);
             this.lineHeader.TabIndex = 2;
             // 
@@ -439,7 +431,6 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
 
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblTieuDe;
-        private System.Windows.Forms.Label lblMoTa;
         private System.Windows.Forms.Panel lineHeader;
         private System.Windows.Forms.Panel pnlCongCu;
         private System.Windows.Forms.Label lblTimKiem;

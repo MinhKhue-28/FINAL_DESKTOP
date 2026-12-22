@@ -37,6 +37,25 @@ namespace FINAL_DESKTOP.Main
             lblLogo.Click += DongManCon;
             mnuThongTin.Click += DongManCon;
             mnuDoiMatKhau.Click += DongManCon;
+            // Thanh menu đổi chiều cao (phóng to, thu nhỏ) thì chia lại khoảng cách các nút
+            pnlDanhMuc.Resize += CanDeuMenu;
+        }
+
+        // Chia đều 8 nút theo chiều cao thanh menu: mỗi nút 1 ô bằng nhau, nút và hình nằm giữa ô
+        private void CanDeuMenu(object sender, EventArgs e)
+        {
+            Button[] nut = { btnGhiDanh, btnHocTap, btnNhanSu, btnTuyenSinh, btnPhongHoc, btnHocVien, btnGiangDay, btnBaoCao };
+            PictureBox[] hinh = { icoGhiDanh, icoHocTap, icoNhanSu, icoTuyenSinh, icoPhongHoc, icoHocVien, icoGiangDay, icoBaoCao };
+
+            // Cửa sổ quá thấp thì giữ ô bằng chiều cao nút để các nút không đè nhau, phần dư thì cuộn
+            int cao = Math.Max(pnlDanhMuc.Height / nut.Length, nut[0].Height);
+            pnlDanhMuc.AutoScroll = false;   // tắt cuộn trong lúc xếp, xong bật lại
+            for (int i = 0; i < nut.Length; i++)
+            {
+                nut[i].Top = i * cao + (cao - nut[i].Height) / 2;
+                hinh[i].Top = i * cao + (cao - hinh[i].Height) / 2;
+            }
+            pnlDanhMuc.AutoScroll = true;
         }
 
         // FrmDangNhap gọi constructor này: hiện tên, vai trò và điền sẵn thông tin tài khoản
@@ -52,7 +71,9 @@ namespace FINAL_DESKTOP.Main
         // Mở màn Giảng dạy (Băng): khóa học, lớp, lịch học. Hiện trong vùng nội dung (FrmMain.ManCon.cs)
         private void GiangDay_Click(object sender, EventArgs e)
         {
-            HienTrongTrangChu(new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay());
+            Form form = new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay();
+            DanTrai(form);
+            HienTrongTrangChu(form);
         }
 
         // Mở màn Ghi danh (Thư): ghi danh, học phí, thanh toán. Truyền tài khoản để ghi người lập, người thu
@@ -68,12 +89,11 @@ namespace FINAL_DESKTOP.Main
             HienTrongTrangChu(new FINAL_DESKTOP.Modules.NhanSu.frmNhanSu());
         }
 
-        // Mở trang Báo cáo (Thịnh) thành cửa sổ riêng: biểu đồ chung, trong đó có nút mở từng bảng R01, R02, R04, R05
+        // Mở trang Báo cáo (Thịnh) trong vùng nội dung: biểu đồ chung, trong đó có nút mở từng bảng R01, R02, R04, R05
         private void BaoCao_Click(object sender, EventArgs e)
         {
             if (taiKhoan == null) return;
-            using (var form = new FormReportMenu(taiKhoan))
-                form.ShowDialog(this);
+            HienTrongTrangChu(new FormReportMenu(taiKhoan));
         }
 
         // Bấm vào ô tài khoản thì xổ menu (Thông tin, Đổi mật khẩu) ngay bên dưới

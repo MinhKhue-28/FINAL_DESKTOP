@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace FINAL_DESKTOP.Main
 {
-    // Ghi danh, Nhân sự (Thư) và Giảng dạy (Băng) được viết thành Form riêng.
+    // Ghi danh, Nhân sự (Thư), Giảng dạy (Băng) và Báo cáo (Thịnh) được viết thành Form riêng.
     // File này đặt các Form đó vào vùng nội dung của Trang chủ, để không bật thành cửa sổ riêng.
     // Làm ở đây để không phải sửa code trong file của các bạn.
     public partial class FrmMain
@@ -32,6 +32,20 @@ namespace FINAL_DESKTOP.Main
             form.Show();
             form.BringToFront();
             manCon = form;
+        }
+
+        // Màn Giảng dạy đặt vị trí cố định nên bị dồn sang trái khi màn hình rộng.
+        // Kéo giãn cả form theo chiều ngang cho vừa vùng nội dung, chỉ đổi vị trí và độ rộng, chiều cao giữ nguyên.
+        private void DanTrai(Form form)
+        {
+            float tyLe = (float)pnlNoiDung.ClientSize.Width / form.ClientSize.Width;
+            if (tyLe > 1)
+                form.Scale(new System.Drawing.SizeF(tyLe, 1));
+
+            // Các cột trong 3 bảng chia đều cho hết chiều ngang
+            foreach (string ten in new[] { "dgvKhoaHoc", "dgvLop", "dgvLichHoc" })
+                foreach (DataGridView bang in form.Controls.Find(ten, true))
+                    bang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
         // Về Trang chủ hoặc mở Thông tin tài khoản thì đóng màn con (gắn sự kiện ở constructor)

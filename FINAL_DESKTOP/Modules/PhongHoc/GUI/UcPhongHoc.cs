@@ -48,14 +48,16 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             foreach (int cao in new[] { 52, 48, 48 })
                 khung.RowStyles.Add(new RowStyle(SizeType.Absolute, cao));
             khung.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-            khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 90));
+            khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 0));   // ẩn khung chi tiết phòng, muốn hiện lại thì để 90
             khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));
             Controls.Add(khung);
 
-            var tieuDe = GiaoDienPhong.Chu("Quản lý phòng học", true);
-            tieuDe.Font = new Font("Segoe UI", 20, FontStyle.Bold);
+            var tieuDe = GiaoDienPhong.Chu("QUẢN LÝ PHÒNG HỌC", true);
+            tieuDe.Font = new Font("Segoe UI", 13, FontStyle.Bold);
+            tieuDe.BackColor = Color.FromArgb(234, 240, 252);
+            tieuDe.Padding = new Padding(8, 0, 0, 0);
             tieuDe.Dock = DockStyle.Fill;
-            tieuDe.Margin = new Padding(3, 0, 8, 0);
+            tieuDe.Margin = new Padding(3, 0, 3, 12);
             tieuDe.TextAlign = ContentAlignment.MiddleLeft;
             khung.Controls.Add(tieuDe, 0, 0);
 
@@ -77,6 +79,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             bang.Columns[1].FillWeight = 135;
             bang.Columns[2].FillWeight = 65;
             khung.Controls.Add(bang, 0, 3);
+            chiTiet.Visible = false;
             chiTiet.Dock = DockStyle.Fill;
             chiTiet.AutoEllipsis = true;
             chiTiet.BackColor = GiaoDienPhong.XanhNhat;

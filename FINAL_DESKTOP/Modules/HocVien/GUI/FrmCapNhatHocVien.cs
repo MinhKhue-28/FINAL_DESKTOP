@@ -36,7 +36,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
                 return;
 
             hocVienHienTai = hv;
-            lblTieuDe.Text = "Cập nhật hồ sơ • " + hv.MaHV;
+            lblTieuDe.Text = "CẬP NHẬT HỒ SƠ • " + hv.MaHV;
             Text = "Cập nhật hồ sơ - " + hv.MaHV;
             cboTrangThai.Enabled = true;
 

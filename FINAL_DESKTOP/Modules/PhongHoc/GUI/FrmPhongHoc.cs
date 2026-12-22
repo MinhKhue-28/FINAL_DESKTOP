@@ -36,7 +36,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             for (int i = 1; i <= soDong; i++)
                 khung.RowStyles.Add(i == soDong ? new RowStyle(SizeType.Percent, 100) : new RowStyle(SizeType.Absolute, 42));
             khung.RowStyles.Add(new RowStyle(SizeType.Absolute, 52));
-            var tieuDe = GiaoDienPhong.Chu(Text, true);
+            var tieuDe = GiaoDienPhong.Chu(Text.ToUpper(), true);
             tieuDe.Font = new Font("Segoe UI", 16, FontStyle.Bold);
             tieuDe.Dock = DockStyle.Fill;
             khung.Controls.Add(tieuDe, 0, 0);

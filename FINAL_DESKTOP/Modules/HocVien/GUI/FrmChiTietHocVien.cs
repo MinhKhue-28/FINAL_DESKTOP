@@ -23,7 +23,7 @@ namespace FINAL_DESKTOP.Modules.HocVien.GUI
         // Đổ thông tin học viên lên các nhãn: thông tin cá nhân, học tập, phụ huynh
         private void HienThiThongTin(HocVienDTO hv)
         {
-            lblTieuDe.Text = "Hồ sơ học viên • " + hv.MaHV;
+            lblTieuDe.Text = "HỒ SƠ HỌC VIÊN • " + hv.MaHV;
             Text = "Hồ sơ học viên - " + hv.MaHV;
 
             lblHoTen.Text = GiaTriHoacTrong(hv.HoTen);
