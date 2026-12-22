@@ -32,6 +32,11 @@ namespace FINAL_DESKTOP.Main
             icoNhanSu.Click += NhanSu_Click;
             btnBaoCao.Click += BaoCao_Click;
             icoBaoCao.Click += BaoCao_Click;
+            // Về Trang chủ, xem Thông tin, Đổi mật khẩu thì đóng màn con đang mở
+            icoLogo.Click += DongManCon;
+            lblLogo.Click += DongManCon;
+            mnuThongTin.Click += DongManCon;
+            mnuDoiMatKhau.Click += DongManCon;
         }
 
         // FrmDangNhap gọi constructor này: hiện tên, vai trò và điền sẵn thông tin tài khoản
@@ -44,29 +49,26 @@ namespace FINAL_DESKTOP.Main
             DienThongTin();
         }
 
-        // Mở màn Giảng dạy (Băng): khóa học, lớp, lịch học. Mở thành cửa sổ riêng, đóng lại mới quay về form chính
+        // Mở màn Giảng dạy (Băng): khóa học, lớp, lịch học. Hiện trong vùng nội dung (FrmMain.ManCon.cs)
         private void GiangDay_Click(object sender, EventArgs e)
         {
-            using (var form = new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay())
-                form.ShowDialog(this);
+            HienTrongTrangChu(new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay());
         }
 
         // Mở màn Ghi danh (Thư): ghi danh, học phí, thanh toán. Truyền tài khoản để ghi người lập, người thu
         private void GhiDanh_Click(object sender, EventArgs e)
         {
             if (taiKhoan == null) return;
-            using (var form = new FINAL_DESKTOP.Modules.GhiDanh.frmGhiDanh(taiKhoan))
-                MoManCoMenu(form);
+            HienTrongTrangChu(new FINAL_DESKTOP.Modules.GhiDanh.frmGhiDanh(taiKhoan));
         }
 
         // Mở màn Nhân sự (Thư): giáo viên và nhân viên
         private void NhanSu_Click(object sender, EventArgs e)
         {
-            using (var form = new FINAL_DESKTOP.Modules.NhanSu.frmNhanSu())
-                MoManCoMenu(form);
+            HienTrongTrangChu(new FINAL_DESKTOP.Modules.NhanSu.frmNhanSu());
         }
 
-        // Mở trang Báo cáo (Thịnh): biểu đồ chung, trong đó có nút mở từng bảng R01, R02, R04, R05
+        // Mở trang Báo cáo (Thịnh) thành cửa sổ riêng: biểu đồ chung, trong đó có nút mở từng bảng R01, R02, R04, R05
         private void BaoCao_Click(object sender, EventArgs e)
         {
             if (taiKhoan == null) return;
