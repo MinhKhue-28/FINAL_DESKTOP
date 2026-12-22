@@ -118,9 +118,59 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
             txtSoTien.Text = ConLaiCuaDot(db).ToString();
         }
  
+        // Chuyển khoản: mở form VietQR (Thịnh), form đó tự lưu phiếu thu khi bấm "Đã nhận tiền"
         private void btnThanhToan_Click(object sender, EventArgs e)
         {
+            if (!(cboDotDong.SelectedValue is string))
+            {
+                MessageBox.Show("Không còn đợt nào cần đóng.", "Thông báo");
+                return;
+            }
+            // Phiếu thu phải có mã nhân viên thu
+            string maNV = ((frmGhiDanh)FindForm()).MaNV;
+            if (maNV == null)
+            {
+                MessageBox.Show("Bạn cần đăng nhập bằng tài khoản nhân viên để thu học phí.", "Thông báo");
+                return;
+            }
 
+            QLTTEntities db = new QLTTEntities();
+            int soTien;
+            if (!int.TryParse(txtSoTien.Text.Trim(), out soTien) || soTien <= 0 || soTien > ConLaiCuaDot(db))
+            {
+                MessageBox.Show("Số tiền phải lớn hơn 0 và không quá số còn lại của đợt.", "Thông báo");
+                txtSoTien.Focus();
+                return;
+            }
+            if (!rdoChuyenKhoan.Checked)
+            {
+                MessageBox.Show("Hiện chỉ thu được bằng Chuyển khoản (VietQR).", "Thông báo");
+                return;
+            }
+
+            DotDongHocPhi dot = db.DotDongHocPhis.Find(cboDotDong.SelectedValue.ToString());
+            GhiDanhEF gd = dot.GhiDanh;
+            using (FrmThanhToan form = new FrmThanhToan())
+            {
+                // Truyền thông tin qua các thuộc tính Thịnh đã chừa sẵn
+                form.SoTien = soTien;
+                form.MaDotDong = dot.MaDotDong;
+                form.MaNVThu = maNV;
+                form.NoiDung = "HP " + gd.MaGhiDanh + " DOT" + dot.SoThuTuDot + " " + gd.MaHV;
+                form.ThongTinHocVien = "Học viên: " + gd.MaHV + "  ·  " + gd.HocVien.HoTen
+                                     + "  ·  Lớp " + gd.MaLop + "  ·  Đợt " + dot.SoThuTuDot;
+                form.ShowDialog(this);
+                if (!form.DaThanhToan)
+                    return;
+
+                // Thu xong: tải lại số đã thu và lịch sử, có tích In biên lai thì mở phiếu vừa lưu
+                bool inBienLai = chkInBienLai.Checked;
+                LamMoi();
+                Load_ThongTin();
+                if (inBienLai)
+                    using (frmPhieuThu phieu = new frmPhieuThu(form.MaPhieuThu))
+                        phieu.ShowDialog(this);
+            }
         }
 
         // ---------------- Hủy = làm mới các ô nhập ----------------
