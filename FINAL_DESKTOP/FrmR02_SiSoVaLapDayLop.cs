@@ -9,6 +9,7 @@ using System.Text;
 using System.Windows.Forms;
 using Microsoft.Reporting.WinForms;
 using FINAL_DESKTOP.QLTTDataSetTableAdapters;   // TableAdapter do QLTTDataSet.xsd sinh ra
+using FINAL_DESKTOP.Data.EntityFramework;   // dùng bộ database chung của nhóm thay cho Model1 riêng
 
 namespace FINAL_DESKTOP
 {

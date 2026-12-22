@@ -360,7 +360,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!LapDay.Value</Value>
+                              <Value>=Val(Fields!LapDay.Value)</Value>
                               <Style>
                                 <Format>0.#%</Format>
                               </Style>
@@ -457,7 +457,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Sum(Fields!DangChiemCho.Value)</Value>
+                              <Value>=Sum(Val(Fields!DangChiemCho.Value))</Value>
                               <Style />
                             </TextRun>
                           </TextRuns>
@@ -487,7 +487,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Sum(Fields!ConCho.Value)</Value>
+                              <Value>=Sum(Val(Fields!ConCho.Value))</Value>
                               <Style />
                             </TextRun>
                           </TextRuns>
@@ -517,7 +517,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=IIf(Sum(Fields!SiSoDuyet.Value)=0, 0, Sum(Fields!DangChiemCho.Value)/Sum(Fields!SiSoDuyet.Value))</Value>
+                              <Value>=IIf(Sum(Fields!SiSoDuyet.Value)=0, 0, Sum(Val(Fields!DangChiemCho.Value))/Sum(Fields!SiSoDuyet.Value))</Value>
                               <Style>
                                 <Format>0.#%</Format>
                               </Style>

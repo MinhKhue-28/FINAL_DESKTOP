@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using VietQRHelper;   // NuGet: VietQRHelper
+using FINAL_DESKTOP.Data.EntityFramework;   // dùng bộ database chung của nhóm thay cho Model1 riêng
 
 namespace FINAL_DESKTOP
 {
@@ -21,7 +22,7 @@ namespace FINAL_DESKTOP
         // Giá trị lưu vào PhieuThu (LoaiPhieu và PhuongThuc phải đúng với CHECK của database)
         private const string LoaiThuHocPhi = "Thu học phí";
         private const string ChuyenKhoan = "Chuyển khoản";
-        private const string TrangThaiPhieuMoi = "Đã thu";            // TODO: kiểm tra giá trị nhóm dùng
+        private const string TrangThaiPhieuMoi = "Hợp lệ";            // giá trị nhóm đang dùng, bên Ghi danh chỉ cộng phiếu "Hợp lệ"
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, string lParam);
@@ -159,7 +160,7 @@ namespace FINAL_DESKTOP
             {
                 using (var db = new QLTTEntities())
                 {
-                    // Mã phiếu dạng PT000001 (TODO: sửa tiền tố nếu nhóm đặt khác)
+                    // Mã phiếu dạng PT001 giống dữ liệu có sẵn, để lần lưu sau không bị trùng mã
                     string cuoi = db.PhieuThus.Where(x => x.MaPhieuThu.StartsWith("PT"))
                                     .OrderByDescending(x => x.MaPhieuThu)
                                     .Select(x => x.MaPhieuThu).FirstOrDefault();
@@ -168,7 +169,7 @@ namespace FINAL_DESKTOP
 
                     var phieu = new PhieuThu
                     {
-                        MaPhieuThu = "PT" + (so + 1).ToString("000000"),
+                        MaPhieuThu = "PT" + (so + 1).ToString("000"),
                         SoBienLai = "BL" + DateTime.Now.ToString("yyyyMMddHHmmss"),
                         MaDotDong = MaDotDong,
                         NgayThu = DateTime.Today,
