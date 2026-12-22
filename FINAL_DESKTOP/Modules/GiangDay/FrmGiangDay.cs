@@ -130,7 +130,7 @@ namespace FINAL_DESKTOP.Modules.GiangDay
         {
             if (e.RowIndex < 0) return;
             // lấy mã từ bảng rồi dùng Find để đọc đầy đủ thông tin theo khóa chính
-            string ma = dgvKhoaHoc.Rows[e.RowIndex].Cells["colMaKhoaHoc"].Value.ToString();
+            string ma = dgvKhoaHoc.Rows[e.RowIndex].Cells["MaKhoaHoc"].Value.ToString();
             try
             {
                 using (QLTTEntities db = new QLTTEntities())
@@ -390,7 +390,7 @@ namespace FINAL_DESKTOP.Modules.GiangDay
         private void dgvLop_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            string ma = dgvLop.Rows[e.RowIndex].Cells["colLopMaLop"].Value.ToString();
+            string ma = dgvLop.Rows[e.RowIndex].Cells["MaLop"].Value.ToString();
             try
             {
                 using (QLTTEntities db = new QLTTEntities())
@@ -710,7 +710,7 @@ namespace FINAL_DESKTOP.Modules.GiangDay
         private void dgvLichHoc_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            string ma = Convert.ToString(dgvLichHoc.Rows[e.RowIndex].Cells["colLichMaBuoiHoc"].Value);
+            string ma = Convert.ToString(dgvLichHoc.Rows[e.RowIndex].Cells["MaBuoiHoc"].Value);
             if (ma == "") return; // dòng xem trước chưa được lưu
             try
             {
