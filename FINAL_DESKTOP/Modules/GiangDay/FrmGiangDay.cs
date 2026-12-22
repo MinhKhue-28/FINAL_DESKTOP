@@ -480,7 +480,8 @@ namespace FINAL_DESKTOP.Modules.GiangDay
                     lop.NgayKhaiGiang = dtpKhaiGiang.Value.Date;
                     // lưu học phí tại thời điểm mở lớp
                     lop.HocPhiApDung = kh.HocPhiNiemYet;
-                    lop.SiSoDuocDuyet = 0;
+                    // sĩ số được duyệt = sĩ số tối đa của khóa, để Ghi danh biết lớp còn chỗ (để 0 thì database báo lỗi)
+                    lop.SiSoDuocDuyet = kh.SiSoToiDa;
                     lop.TrangThaiLop = DangTuyen;
                     lop.TrangThaiBangDiem = "Chưa chốt";
 
