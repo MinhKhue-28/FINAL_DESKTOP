@@ -21,7 +21,6 @@ namespace FINAL_DESKTOP.Modules.HocTap
     {
         string maTaiKhoan;
         string vaiTro;   // AD, QL, TV, KT, GV
-        string maGV;     // chỉ có khi tài khoản là giáo viên
 
         List<BuoiHoc> dsBuoi;      // các buổi của lớp đang chọn ở tab Điểm danh
         string maLopKQ;            // lớp đang chọn ở tab Kết quả
@@ -39,48 +38,38 @@ namespace FINAL_DESKTOP.Modules.HocTap
         {
             maTaiKhoan = taiKhoan.MaTaiKhoan;
             vaiTro = taiKhoan.MaVaiTro;
-
-            QLTTEntities db = new QLTTEntities();
-            maGV = (from g in db.GiaoViens
-                    where g.MaTaiKhoan == maTaiKhoan
-                    select g.MaGV).FirstOrDefault();
         }
 
         private void ucHocTap_Load(object sender, EventArgs e)
         {
             if (maTaiKhoan == null) return;   // đang mở trong Designer
 
-            // B1. Phân quyền
-            //   Điểm danh + Chuyên cần: Giáo viên, Quản lý, Admin
-            //   Kết quả học tập: thêm Nhân viên tư vấn (để đề xuất khóa học tiếp theo)
-            bool xemDiemDanh = vaiTro == "GV" || vaiTro == "QL" || vaiTro == "AD";
-            bool xemKetQua = xemDiemDanh || vaiTro == "TV";
-            if (!xemKetQua)
+            // Tư vấn chỉ dùng tab kết quả. Giữ nguyên các tab và chặn trước khi chuyển.
+            if (!PhanQuyen.KiemTra(vaiTro, ChucNang.KetQua)) return;
+            bool xemDiemDanh = PhanQuyen.DuocPhep(vaiTro, ChucNang.ChuyenCan);
+            if (!xemDiemDanh) tabHocTap.SelectedTab = tpKetQua;
+            tabHocTap.Selecting += (s, args) =>
             {
-                tabHocTap.Visible = false;
-                MessageBox.Show("Bạn không có quyền sử dụng chức năng này.");
-                return;
-            }
-            if (!xemDiemDanh)
+                var muc = args.TabPage == tpKetQua ? ChucNang.KetQua : ChucNang.ChuyenCan;
+                args.Cancel = !PhanQuyen.KiemTra(vaiTro, muc);
+            };
+
+            if (xemDiemDanh)
             {
-                tabHocTap.TabPages.Remove(tpDiemDanh);
-                tabHocTap.TabPages.Remove(tpChuyenCan);
+                TaoCotDiemDanh();
+                TaoCotChuyenCan();
             }
-            btnLuuDiem.Visible = vaiTro != "QL";          // Quản lý không nhập điểm, chỉ mở khóa
-            btnChotBangDiem.Visible = vaiTro != "QL";
-            btnMoKhoa.Visible = vaiTro == "QL";
 
-            // B2. Tạo cột cho lưới điểm danh và chuyên cần
-            TaoCotDiemDanh();
-            TaoCotChuyenCan();
-
-            // B3. Đổ dữ liệu vào các ComboBox
+            // Đổ dữ liệu vào các ComboBox
             try
             {
                 Load_KhoaHoc();
                 XoaNhanXet();
-                Load_Lop(cboLopDD);
-                Load_Lop(cboLopCC);
+                if (xemDiemDanh)
+                {
+                    Load_Lop(cboLopDD);
+                    Load_Lop(cboLopCC);
+                }
                 Load_Lop(cboLopKQ);
             }
             catch (Exception ex)
@@ -89,16 +78,12 @@ namespace FINAL_DESKTOP.Modules.HocTap
             }
         }
 
-        // Danh sách lớp. Giáo viên chỉ thấy lớp mình phụ trách hoặc có dạy buổi nào đó (dạy thay).
+        // Các vai trò được cấp UC09 có thể thao tác trên tất cả lớp.
         // Gán DataSource xong, ComboBox tự chọn lớp đầu tiên nên sự kiện SelectedIndexChanged chạy và tải dữ liệu.
         private void Load_Lop(ComboBox cbo)
         {
             QLTTEntities db = new QLTTEntities();
-            bool laGV = vaiTro == "GV";
             var listlop = from l in db.LopHocs
-                          where !laGV
-                             || l.MaGVPhuTrach == maGV
-                             || (from b in l.BuoiHocs where b.MaGV == maGV select b).Count() > 0
                           orderby l.NgayKhaiGiang descending
                           select new
                           {
@@ -237,29 +222,13 @@ namespace FINAL_DESKTOP.Modules.HocTap
         }
 
         // Trả về lý do KHÔNG được lưu điểm danh; trả về "" nghĩa là được lưu.
-        private string LyDoKhongDuocDiemDanh(QLTTEntities db, BuoiHoc buoi, int soHocVien)
+        private string LyDoKhongDuocDiemDanh(BuoiHoc buoi, int soHocVien)
         {
             if (buoi.TrangThaiBuoiHoc == "Đã hủy") return "Buổi học đã hủy.";
             if (soHocVien == 0) return "Lớp chưa có học viên.";
             if (buoi.NgayHoc.Date > DateTime.Today) return "Buổi học chưa diễn ra.";
-            if (vaiTro == "QL") return "";   // Quản lý được sửa bất cứ lúc nào
-
-            if (vaiTro == "GV")
-            {
-                // giáo viên phải là người dạy buổi này hoặc phụ trách lớp
-                string gvPhuTrach = (from l in db.LopHocs
-                                     where l.MaLop == buoi.MaLop
-                                     select l.MaGVPhuTrach).FirstOrDefault();
-                if (buoi.MaGV != maGV && gvPhuTrach != maGV)
-                    return "Bạn không phụ trách buổi học này.";
-
-                // giáo viên chỉ được sửa trong 24 giờ kể từ lần điểm danh đầu tiên
-                DateTime? lanDau = LanDiemDanhDau(db, buoi.MaBuoiHoc);
-                if (lanDau != null && lanDau.Value.AddHours(24) < DateTime.Now)
-                    return "Đã quá 24 giờ, chỉ Quản lý được sửa điểm danh.";
-                return "";
-            }
-            return "Bạn chỉ được xem điểm danh.";
+            return PhanQuyen.DuocPhep(vaiTro, ChucNang.ChuyenCan)
+                ? "" : "Bạn không có quyền truy cập chức năng này.";
         }
 
         // Tải danh sách điểm danh của buổi đang chọn và bật / tắt quyền sửa
@@ -288,7 +257,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 }
 
                 // Được sửa hay không ("" = được sửa)
-                string lyDo = LyDoKhongDuocDiemDanh(db, buoi, dgvDiemDanh.Rows.Count);
+                string lyDo = LyDoKhongDuocDiemDanh(buoi, dgvDiemDanh.Rows.Count);
                 bool duocSua = (lyDo == "");
                 dgvDiemDanh.ReadOnly = !duocSua;
                 dgvDiemDanh.Columns["MaHV"].ReadOnly = true;
@@ -382,7 +351,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 BuoiHoc buoi = db.BuoiHocs.Find(maBuoi);
 
                 // B1. Kiểm tra lại quyền (không tin vào việc nút đã bị khóa)
-                string lyDo = LyDoKhongDuocDiemDanh(db, buoi, dgvDiemDanh.Rows.Count);
+                string lyDo = LyDoKhongDuocDiemDanh(buoi, dgvDiemDanh.Rows.Count);
                 if (lyDo != "")
                 {
                     GiaoDien.BaoLoi(lyDo);
@@ -617,9 +586,9 @@ namespace FINAL_DESKTOP.Modules.HocTap
                          orderby b.MaBaiKiemTra
                          select b).ToList();
 
-                // Chỉ giáo viên phụ trách lớp được nhập điểm, và bảng điểm chưa chốt
+                // Bảng đã chốt phải được mở khóa trước khi sửa.
                 bool daChot = lop.TrangThaiBangDiem == "Đã chốt";
-                bool duocNhap = vaiTro == "GV" && lop.MaGVPhuTrach == maGV && !daChot;
+                bool duocNhap = !daChot;
 
                 // B1. Tạo cột: Mã HV, Họ tên, mỗi bài kiểm tra một cột, Tổng kết, Xếp loại, Chuyên cần
                 dgvDiem.Rows.Clear();
@@ -667,7 +636,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 txtKhoaKQ.Text = lop.MaKhoaHoc.Trim() + " - đạt từ " + nguongDat.ToString("0.#");
                 GiaoDien.BatNut(btnLuuDiem, duocNhap);
                 GiaoDien.BatNut(btnChotBangDiem, duocNhap);
-                btnMoKhoa.Enabled = vaiTro == "QL" && daChot;   // chỉ Quản lý mở khóa, và bảng đang chốt
+                btnMoKhoa.Enabled = daChot;
                 XoaNhanXet();
             }
             catch (Exception ex)
@@ -689,11 +658,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 GiaoDien.BaoLoi("Bảng điểm đã chốt, không thể sửa điểm.");
                 return false;
             }
-            if (vaiTro != "GV" || lop.MaGVPhuTrach != maGV)
-            {
-                GiaoDien.BaoLoi("Bạn không có quyền nhập điểm lớp này.");
-                return false;
-            }
+            if (!PhanQuyen.KiemTra(vaiTro, ChucNang.KetQua)) return false;
 
             // B2. Từng học viên: đọc và kiểm tra điểm trên lưới, ghi điểm, tính tổng kết
             List<string> maKetQuaDaCo = (from k in db.KetQuaHocTaps select k.MaKetQua).ToList();
@@ -836,7 +801,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             Load_BangDiem();
         }
 
-        // 9.1 Mở khóa bảng điểm (chỉ Quản lý)
+        // 9.1 Mở khóa bảng điểm
         private void btnMoKhoa_Click(object sender, EventArgs e)
         {
             if (maLopKQ == null) return;
@@ -845,11 +810,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
             {
                 QLTTEntities db = new QLTTEntities();
                 LopHoc lop = db.LopHocs.Find(maLopKQ);
-                if (vaiTro != "QL")
-                {
-                    GiaoDien.BaoLoi("Bạn không có quyền mở khóa bảng điểm.");
-                    return;
-                }
+                if (!PhanQuyen.KiemTra(vaiTro, ChucNang.KetQua)) return;
                 if (lop.TrangThaiBangDiem != "Đã chốt")
                 {
                     GiaoDien.BaoLoi("Bảng điểm chưa được chốt.");
@@ -869,8 +830,7 @@ namespace FINAL_DESKTOP.Modules.HocTap
 
         // ---------------------------------------------------------------------
         // 9.5 Nhận xét + 9.2 Đề xuất khóa học: bấm vào một học viên trên lưới điểm
-        //   Nhận xét điểm mạnh / yếu: giáo viên phụ trách lớp
-        //   Đề xuất khóa học tiếp theo: giáo viên phụ trách lớp hoặc nhân viên tư vấn
+        // UC09 bao gồm cả nhận xét và đề xuất khóa học.
         // ---------------------------------------------------------------------
 
         // Xóa trắng phần Nhận xét học viên
@@ -914,12 +874,9 @@ namespace FINAL_DESKTOP.Modules.HocTap
                 txtDiemYeu.Text = kq.NhanXetDiemYeu;
                 if (kq.MaKhoaHocDeXuat != null) cboKhoaDeXuat.SelectedValue = kq.MaKhoaHocDeXuat.Trim();
 
-                bool duocNhanXet = vaiTro == "GV" && g.LopHoc.MaGVPhuTrach == maGV;
-                bool duocDeXuat = duocNhanXet || vaiTro == "TV";
-                txtDiemManh.ReadOnly = !duocNhanXet;
-                txtDiemYeu.ReadOnly = !duocNhanXet;
-                cboKhoaDeXuat.Enabled = duocDeXuat;
-                GiaoDien.BatNut(btnLuuNhanXet, duocDeXuat);
+                txtDiemManh.ReadOnly = txtDiemYeu.ReadOnly = false;
+                cboKhoaDeXuat.Enabled = true;
+                GiaoDien.BatNut(btnLuuNhanXet, true);
             }
             catch (Exception ex)
             {
@@ -942,20 +899,9 @@ namespace FINAL_DESKTOP.Modules.HocTap
                                    where k.MaGhiDanh == maGhiDanhNX
                                    select k).FirstOrDefault();
 
-                // Kiểm tra lại quyền
-                bool duocNhanXet = vaiTro == "GV" && g.LopHoc.MaGVPhuTrach == maGV;
-                bool duocDeXuat = duocNhanXet || vaiTro == "TV";
-                if (!duocDeXuat)
-                {
-                    GiaoDien.BaoLoi("Bạn không có quyền nhận xét học viên này.");
-                    return;
-                }
-
-                if (duocNhanXet)   // nhân viên tư vấn chỉ lưu khóa đề xuất, giữ nguyên nhận xét
-                {
-                    kq.NhanXetDiemManh = TrongThanhNull(txtDiemManh.Text);
-                    kq.NhanXetDiemYeu = TrongThanhNull(txtDiemYeu.Text);
-                }
+                if (!PhanQuyen.KiemTra(vaiTro, ChucNang.KetQua)) return;
+                kq.NhanXetDiemManh = TrongThanhNull(txtDiemManh.Text);
+                kq.NhanXetDiemYeu = TrongThanhNull(txtDiemYeu.Text);
                 kq.MaKhoaHocDeXuat = TrongThanhNull(cboKhoaDeXuat.SelectedValue);
                 kq.NgayCapNhat = DateTime.Today;
                 db.SaveChanges();

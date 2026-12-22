@@ -1,4 +1,5 @@
 ﻿using System;
+using FINAL_DESKTOP.Common;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -13,10 +14,29 @@ namespace FINAL_DESKTOP.Modules.GiangDay
             InitializeComponent();
         }
 
+        private readonly string vaiTro;
+
+        public FrmGiangDay(string maVaiTro) : this()
+        {
+            vaiTro = maVaiTro;
+            if (!PhanQuyen.DuocPhep(vaiTro, ChucNang.KhoaHoc))
+                tabGiangDay.SelectedTab = tabLopHoc;
+
+            tabGiangDay.Selecting += (s, e) =>
+            {
+                var muc = e.TabPage == tabKhoaHoc ? ChucNang.KhoaHoc :
+                    e.TabPage == tabLopHoc ? ChucNang.LopHoc : ChucNang.LichHoc;
+                e.Cancel = !PhanQuyen.KiemTra(vaiTro, muc);
+            };
+        }
+
         private void FrmGiangDay_Load(object sender, EventArgs e)
         {
-            cboLoc.SelectedIndex = 0; // bộ lọc mặc định hiển thị tất cả khóa học
-            LoadKhoaHoc();
+            if (PhanQuyen.DuocPhep(vaiTro, ChucNang.KhoaHoc))
+            {
+                cboLoc.SelectedIndex = 0;
+                LoadKhoaHoc();
+            }
             TaiDuLieuLop();
             TaiDuLieuLich();
         }

@@ -15,6 +15,8 @@ namespace FINAL_DESKTOP.Main
     {
         // Tài khoản đang đăng nhập, FrmDangNhap truyền qua
         private TaiKhoan taiKhoan;
+        private readonly Button btnPhanQuyen = new Button();
+        private readonly PictureBox icoPhanQuyen = new PictureBox();
         // Giữ lại UserControl đã mở để lần sau bấm lại khỏi tạo mới
         private UcHocVien ucHocVien;
         private UcPhongHoc ucPhongHoc;
@@ -24,6 +26,30 @@ namespace FINAL_DESKTOP.Main
         {
             InitializeComponent();
             pnlTaiKhoan.Enabled = false;
+            btnPhanQuyen.Name = "btnPhanQuyen";
+            btnPhanQuyen.Text = "Phân quyền";
+            btnPhanQuyen.Font = btnBaoCao.Font;
+            btnPhanQuyen.Size = btnBaoCao.Size;
+            btnPhanQuyen.Left = btnBaoCao.Left;
+            btnPhanQuyen.TextAlign = btnBaoCao.TextAlign;
+            btnPhanQuyen.BackColor = btnBaoCao.BackColor;
+            btnPhanQuyen.ForeColor = btnBaoCao.ForeColor;
+            btnPhanQuyen.FlatStyle = FlatStyle.Flat;
+            btnPhanQuyen.FlatAppearance.BorderSize = 0;
+            btnPhanQuyen.FlatAppearance.MouseOverBackColor = btnBaoCao.FlatAppearance.MouseOverBackColor;
+            btnPhanQuyen.Click += PhanQuyen_Click;
+            pnlDanhMuc.Controls.Add(btnPhanQuyen);
+            icoPhanQuyen.Name = "icoPhanQuyen";
+            icoPhanQuyen.Size = icoBaoCao.Size;
+            icoPhanQuyen.Left = icoBaoCao.Left;
+            icoPhanQuyen.Cursor = Cursors.Hand;
+            icoPhanQuyen.Paint += VeOKhoa;
+            icoPhanQuyen.Click += PhanQuyen_Click;
+            pnlDanhMuc.Controls.Add(icoPhanQuyen);
+            icoHocVien.Click += HocVien_Click;
+            icoPhongHoc.Click += PhongHoc_Click;
+            icoTuyenSinh.Click += TuyenSinh_Click;
+            icoHocTap.Click += HocTap_Click;
             btnGiangDay.Click += GiangDay_Click;
             icoGiangDay.Click += GiangDay_Click;
             btnGhiDanh.Click += GhiDanh_Click;
@@ -39,13 +65,39 @@ namespace FINAL_DESKTOP.Main
             mnuDoiMatKhau.Click += DongManCon;
             // Thanh menu đổi chiều cao (phóng to, thu nhỏ) thì chia lại khoảng cách các nút
             pnlDanhMuc.Resize += CanDeuMenu;
+            CanDeuMenu(null, EventArgs.Empty);
         }
 
-        // Chia đều 8 nút theo chiều cao thanh menu: mỗi nút 1 ô bằng nhau, nút và hình nằm giữa ô
+        // Vẽ ổ khóa theo kích thước icon để giữ đúng tỷ lệ khi đổi DPI.
+        private void VeOKhoa(object sender, PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            g.ScaleTransform(icoPhanQuyen.Width / 32f, icoPhanQuyen.Height / 32f);
+            using (var quai = new System.Drawing.Pen(System.Drawing.Color.White, 3))
+            using (var loKhoa = new System.Drawing.SolidBrush(pnlDanhMuc.BackColor))
+            {
+                g.DrawArc(quai, 9, 3, 14, 16, 180, 180);
+                g.DrawLine(quai, 9, 11, 9, 15);
+                g.DrawLine(quai, 23, 11, 23, 15);
+                g.FillRectangle(System.Drawing.Brushes.White, 5, 13, 22, 16);
+                g.FillEllipse(loKhoa, 13.5f, 17, 5, 5);
+                g.FillRectangle(loKhoa, 15, 21, 2, 4);
+            }
+        }
+
+        private void PhanQuyen_Click(object sender, EventArgs e)
+        {
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.PhanQuyen)) return;
+            using (var form = new FrmPhanQuyen(taiKhoan.MaTaiKhoan))
+                form.ShowDialog(this);
+        }
+
+        // Chia đều 9 nút theo chiều cao thanh menu: mỗi nút 1 ô bằng nhau, nút và hình nằm giữa ô
         private void CanDeuMenu(object sender, EventArgs e)
         {
-            Button[] nut = { btnGhiDanh, btnHocTap, btnNhanSu, btnTuyenSinh, btnPhongHoc, btnHocVien, btnGiangDay, btnBaoCao };
-            PictureBox[] hinh = { icoGhiDanh, icoHocTap, icoNhanSu, icoTuyenSinh, icoPhongHoc, icoHocVien, icoGiangDay, icoBaoCao };
+            Button[] nut = { btnGhiDanh, btnHocTap, btnNhanSu, btnTuyenSinh, btnPhongHoc, btnHocVien, btnGiangDay, btnBaoCao, btnPhanQuyen };
+            PictureBox[] hinh = { icoGhiDanh, icoHocTap, icoNhanSu, icoTuyenSinh, icoPhongHoc, icoHocVien, icoGiangDay, icoBaoCao, icoPhanQuyen };
 
             // Cửa sổ quá thấp thì giữ ô bằng chiều cao nút để các nút không đè nhau, phần dư thì cuộn
             int cao = Math.Max(pnlDanhMuc.Height / nut.Length, nut[0].Height);
@@ -64,14 +116,15 @@ namespace FINAL_DESKTOP.Main
             taiKhoan = tk;
             pnlTaiKhoan.Enabled = true;
             lblTen.Text = tk.HoTen;
-            lblVaiTro.Text = tk.VaiTro.TenVaiTro;
+            lblVaiTro.Text = tk.VaiTro?.TenVaiTro ?? "Chưa phân quyền";
             DienThongTin();
         }
 
         // Mở màn Giảng dạy (Băng): khóa học, lớp, lịch học. Hiện trong vùng nội dung (FrmMain.ManCon.cs)
         private void GiangDay_Click(object sender, EventArgs e)
         {
-            Form form = new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay();
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.LopHoc)) return;
+            Form form = new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay(taiKhoan.MaVaiTro);
             DanTrai(form);
             HienTrongTrangChu(form);
         }
@@ -79,20 +132,21 @@ namespace FINAL_DESKTOP.Main
         // Mở màn Ghi danh (Thư): ghi danh, học phí, thanh toán. Truyền tài khoản để ghi người lập, người thu
         private void GhiDanh_Click(object sender, EventArgs e)
         {
-            if (taiKhoan == null) return;
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.GhiDanh)) return;
             HienTrongTrangChu(new FINAL_DESKTOP.Modules.GhiDanh.frmGhiDanh(taiKhoan));
         }
 
         // Mở màn Nhân sự (Thư): giáo viên và nhân viên
         private void NhanSu_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.NhanSu)) return;
             HienTrongTrangChu(new FINAL_DESKTOP.Modules.NhanSu.frmNhanSu());
         }
 
         // Mở trang Báo cáo (Thịnh) trong vùng nội dung: biểu đồ chung, trong đó có nút mở từng bảng R01, R02, R04, R05
         private void BaoCao_Click(object sender, EventArgs e)
         {
-            if (taiKhoan == null) return;
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.BaoCao)) return;
             HienTrongTrangChu(new FormReportMenu(taiKhoan));
         }
 
@@ -114,6 +168,7 @@ namespace FINAL_DESKTOP.Main
         // Mở màn Học viên (Khuê). Truyền mã nhân viên đang đăng nhập để ghi người lập hồ sơ
         private void HocVien_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.HocVien)) return;
             DongDoiMatKhau();
             pnlThongTin.Hide();
             if (ucHocVien == null)
@@ -129,6 +184,7 @@ namespace FINAL_DESKTOP.Main
         // Mở màn Phòng học (Khuê). Truyền tài khoản để phân quyền trong màn
         private void PhongHoc_Click(object sender, EventArgs e)
         {
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.PhongHoc)) return;
             DongDoiMatKhau();
             pnlThongTin.Hide();
             if (ucPhongHoc == null)

@@ -12,7 +12,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
 {
     // Màn Quản lý phòng học (Khuê), gắn vào form chính qua nút Phòng học
     // Giao diện tạo bằng code trong constructor (không kéo thả Designer), mọi nút đều nằm ở đây
-    // Ai cũng xem được danh sách và lịch phòng; chỉ Admin (AD) và kỹ thuật (KT) mới thấy nút Thêm, Sửa, Bảo trì
+    // Chỉ kỹ thuật được mở màn Phòng học từ menu chính.
     public sealed class UcPhongHoc : UserControl
     {
         // Các ô, nút trên màn hình. GiaoDienPhong ở cuối file lo phần màu và cỡ chữ chung
@@ -37,7 +37,6 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
         public UcPhongHoc(TaiKhoan taiKhoan)
         {
             this.taiKhoan = taiKhoan;
-            bool duocSua = taiKhoan?.MaVaiTro == "AD" || taiKhoan?.MaVaiTro == "KT";
             BackColor = Color.White;
             Font = new Font("Segoe UI", 10);
             Padding = new Padding(24, 16, 24, 16);
@@ -64,7 +63,6 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             // Hàng 2: tìm theo mã/tên phòng, lọc tình trạng, nút Thêm phòng
             var tim = GiaoDienPhong.Nut("Tìm");
             var them = GiaoDienPhong.Nut("+ Thêm phòng");
-            them.Visible = duocSua;
             trangThai.Items.AddRange(new object[] { "Tất cả", "Trống", "Đã xếp lớp", "Bảo trì" });
             trangThai.SelectedIndex = 0;
             khung.Controls.Add(GiaoDienPhong.Hang(GiaoDienPhong.Chu("Mã hoặc tên phòng", false), tuKhoa, trangThai, tim, them), 0, 1);
@@ -85,7 +83,6 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.GUI
             chiTiet.BackColor = GiaoDienPhong.XanhNhat;
             chiTiet.Padding = new Padding(12, 9, 12, 9);
             khung.Controls.Add(chiTiet, 0, 4);
-            sua.Visible = baoTri.Visible = duocSua;
             khung.Controls.Add(GiaoDienPhong.Hang(sua, lich, baoTri), 0, 5);
 
             // Gắn sự kiện: bấm Tìm, Xem tình trạng, đổi ngày hoặc Enter trong ô tìm đều tải lại bảng

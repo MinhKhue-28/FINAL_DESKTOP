@@ -19,7 +19,6 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
     {
         string maTaiKhoan;
         string vaiTro;   // AD, QL, TV, KT, GV
-        string maGV;     // chỉ có khi tài khoản là giáo viên
 
         // Constructor rỗng để mở được trong Designer
         public ucR05ChuyenCan()
@@ -32,26 +31,13 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
         {
             maTaiKhoan = taiKhoan.MaTaiKhoan;
             vaiTro = taiKhoan.MaVaiTro;
-
-            QLTTEntities db = new QLTTEntities();
-            maGV = (from g in db.GiaoViens
-                    where g.MaTaiKhoan == maTaiKhoan
-                    select g.MaGV).FirstOrDefault();
         }
 
         private void ucR05ChuyenCan_Load(object sender, EventArgs e)
         {
             if (maTaiKhoan == null) return;   // đang mở trong Designer
 
-            // Quản lý, Admin, Giáo viên được xem (giống tab Theo dõi chuyên cần)
-            if (vaiTro != "GV" && vaiTro != "QL" && vaiTro != "AD")
-            {
-                grpLoc.Visible = false;
-                grpNangCao.Visible = false;
-                rvBaoCao.Visible = false;
-                MessageBox.Show("Bạn không có quyền xem báo cáo này.");
-                return;
-            }
+            if (!PhanQuyen.KiemTra(vaiTro, ChucNang.BaoCao)) return;
 
             try
             {
@@ -66,15 +52,11 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
             }
         }
 
-        // Danh sách lớp. Giáo viên chỉ thấy lớp mình phụ trách hoặc có dạy buổi nào đó.
+        // Quản lý xem báo cáo của tất cả lớp.
         private void Load_Lop()
         {
             QLTTEntities db = new QLTTEntities();
-            bool laGV = vaiTro == "GV";
             var listlop = from l in db.LopHocs
-                          where !laGV
-                             || l.MaGVPhuTrach == maGV
-                             || (from b in l.BuoiHocs where b.MaGV == maGV select b).Count() > 0
                           orderby l.NgayKhaiGiang descending
                           select new
                           {

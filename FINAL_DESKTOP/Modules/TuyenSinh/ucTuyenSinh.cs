@@ -14,7 +14,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
     // Màn hình Tuyển sinh (UC10, LINQ to Entities), gồm 3 tab:
     //   Khách hàng tiềm năng: 10.2 Thêm khách, 10.3 Sửa thông tin / trạng thái tư vấn, chuyển thành học viên
     //   Gợi ý lớp:            10.4 Gợi ý lớp đang tuyển sinh
-    //   Thống kê:             10.1 Báo cáo chuyển đổi (chỉ Quản lý)
+    //   Thống kê:             10.1 Báo cáo chuyển đổi
     // Mỗi chức năng tự mở QLTTEntities, truy vấn bằng from ... where ... select rồi hiện lên form.
     public partial class ucTuyenSinh : UserControl
     {
@@ -44,15 +44,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
         {
             if (maTaiKhoan == null) return;   // đang mở trong Designer
 
-            // Phân quyền: chỉ Nhân viên tư vấn và Quản lý được dùng; tab Thống kê chỉ Quản lý
-            if (vaiTro != "TV" && vaiTro != "QL")
-            {
-                tabTuyenSinh.Visible = false;
-                MessageBox.Show("Bạn không có quyền sử dụng chức năng này.");
-                return;
-            }
-            if (vaiTro != "QL")
-                tabTuyenSinh.TabPages.Remove(tpThongKe);
+            if (!PhanQuyen.KiemTra(vaiTro, ChucNang.TuyenSinh)) return;
 
             try
             {
@@ -554,7 +546,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
         }
 
         // =====================================================================
-        //                       TAB 3: THỐNG KÊ (10.1, chỉ Quản lý)
+        //                       TAB 3: THỐNG KÊ (10.1)
         // Tỷ lệ chuyển đổi = số khách Đã đăng ký / tổng số khách được ghi nhận trong khoảng ngày
         // =====================================================================
 
@@ -566,11 +558,7 @@ namespace FINAL_DESKTOP.Modules.TuyenSinh
 
         private void btnXemTK_Click(object sender, EventArgs e)
         {
-            if (vaiTro != "QL")
-            {
-                GiaoDien.BaoLoi("Bạn không có quyền xem báo cáo này.");
-                return;
-            }
+            if (!PhanQuyen.KiemTra(vaiTro, ChucNang.TuyenSinh)) return;
             DateTime tuNgay = dtpTuNgay.Value.Date;
             DateTime denNgay = dtpDenNgay.Value.Date;
             if (tuNgay > denNgay)

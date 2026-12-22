@@ -1,4 +1,5 @@
 ﻿using System;
+using FINAL_DESKTOP.Common;
 using System.Windows.Forms;
 using FINAL_DESKTOP.Modules.HocTap;
 
@@ -13,7 +14,7 @@ namespace FINAL_DESKTOP.Main
         // Designer gắn sự kiện Click của nút Học tập vào hàm này
         private void HocTap_Click(object sender, EventArgs e)
         {
-            if (taiKhoan == null) return;
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.KetQua)) return;
             DongDoiMatKhau();
             pnlThongTin.Hide();
 

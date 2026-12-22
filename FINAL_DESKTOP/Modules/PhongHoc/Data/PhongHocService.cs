@@ -107,7 +107,7 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.Data
             }
         }
 
-        // Ghi 1 phiếu bảo trì cho phòng. Chỉ Admin hoặc nhân viên kỹ thuật được ghi
+        // Ghi 1 phiếu bảo trì cho phòng. Chỉ nhân viên kỹ thuật được ghi
         public void GhiNhanBaoTri(BaoTriPhongHoc phieu)
         {
             using (var db = new QLTTEntities())
@@ -136,12 +136,12 @@ namespace FINAL_DESKTOP.Modules.PhongHoc.Data
             }
         }
 
-        // Chỉ tài khoản đang hoạt động có vai trò KT (kỹ thuật) hoặc AD (Admin) mới được sửa phòng, ghi bảo trì
+        // Chỉ tài khoản đang hoạt động có vai trò KT (kỹ thuật) mới được sửa phòng, ghi bảo trì
         private static void KiemTraQuyenSua(QLTTEntities db, string maTaiKhoan)
         {
             if (!db.TaiKhoans.Any(t => t.MaTaiKhoan == maTaiKhoan && t.TrangThai == "Hoạt động" &&
-                (t.MaVaiTro == "KT" || t.MaVaiTro == "AD")))
-                throw new InvalidOperationException("Chức năng này dành cho Admin hoặc nhân viên kỹ thuật.");
+                t.MaVaiTro == "KT"))
+                throw new InvalidOperationException("Chức năng này dành cho nhân viên kỹ thuật.");
         }
     }
 

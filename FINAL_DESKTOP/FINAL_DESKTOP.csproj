@@ -72,6 +72,7 @@
     </EmbeddedResource>
     <EntityDeploy Include="Data\EntityFramework\QLTT.edmx" />
     <Compile Include="Common\MatKhau.cs" />
+    <Compile Include="Common\PhanQuyen.cs" />
     <Compile Include="Modules\DangNhap\FrmDangNhap.Designer.cs">
       <DependentUpon>FrmDangNhap.cs</DependentUpon>
     </Compile>
@@ -125,6 +126,7 @@
       <DependentUpon>DataSetKetQua.xsd</DependentUpon>
     </None>
     <Compile Include="Program.cs" />
+    <Compile Include="Main\FrmPhanQuyen.cs" />
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>

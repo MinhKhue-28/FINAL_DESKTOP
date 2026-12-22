@@ -1,4 +1,5 @@
 ﻿using System;
+using FINAL_DESKTOP.Common;
 using System.Windows.Forms;
 using FINAL_DESKTOP.Modules.TuyenSinh;
 
@@ -13,7 +14,7 @@ namespace FINAL_DESKTOP.Main
         // Designer gắn sự kiện Click của nút Tuyển sinh vào hàm này
         private void TuyenSinh_Click(object sender, EventArgs e)
         {
-            if (taiKhoan == null) return;
+            if (!PhanQuyen.KiemTra(taiKhoan?.MaVaiTro, ChucNang.TuyenSinh)) return;
             DongDoiMatKhau();
             pnlThongTin.Hide();
 
