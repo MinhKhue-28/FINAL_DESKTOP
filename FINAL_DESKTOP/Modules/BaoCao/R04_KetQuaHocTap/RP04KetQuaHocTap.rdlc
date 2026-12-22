@@ -24,10 +24,10 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>BẢNG KẾT QUẢ HỌC TẬP</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontSize>16pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -86,7 +86,7 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>STT</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
                                                   <Color>White</Color>
                                                 </Style>
@@ -97,8 +97,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>#204967</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>#213E73</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -117,7 +117,7 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>Mã HV</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontSize>9pt</FontSize>
                                                   <FontWeight>Bold</FontWeight>
                                                   <Color>White</Color>
@@ -129,8 +129,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>#204967</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>#213E73</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -149,7 +149,7 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>Họ tên</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
                                                   <Color>White</Color>
                                                 </Style>
@@ -160,8 +160,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>#204967</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>#213E73</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -180,7 +180,7 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>Tiến độ (30%)</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
                                                   <Color>White</Color>
                                                 </Style>
@@ -191,8 +191,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>#204967</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>#213E73</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -211,7 +211,7 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>Thi thử (70%)</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
                                                   <Color>White</Color>
                                                 </Style>
@@ -222,8 +222,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>#204967</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>#213E73</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -242,7 +242,7 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>Tổng kết</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
                                                   <Color>White</Color>
                                                 </Style>
@@ -253,8 +253,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>#204967</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>#213E73</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -273,7 +273,7 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>Kết quả</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
                                                   <Color>White</Color>
                                                 </Style>
@@ -284,8 +284,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>#204967</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>#213E73</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -309,9 +309,9 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=RowNumber("NhomLop")</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Normal</FontWeight>
-                                                  <Color>Black</Color>
+                                                  <Color>#213E73</Color>
                                                 </Style>
                                               </TextRun>
                                             </TextRuns>
@@ -320,8 +320,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>=IIF(RowNumber("NhomLop") Mod 2 = 0, "#F3F6F9", "White")</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>White</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -340,10 +340,10 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=Fields!MaHV.Value</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontSize>9pt</FontSize>
                                                   <FontWeight>Normal</FontWeight>
-                                                  <Color>Black</Color>
+                                                  <Color>#213E73</Color>
                                                 </Style>
                                               </TextRun>
                                             </TextRuns>
@@ -352,8 +352,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>=IIF(RowNumber("NhomLop") Mod 2 = 0, "#F3F6F9", "White")</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>White</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -372,9 +372,9 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=Fields!HoTen.Value</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Normal</FontWeight>
-                                                  <Color>Black</Color>
+                                                  <Color>#213E73</Color>
                                                 </Style>
                                               </TextRun>
                                             </TextRuns>
@@ -383,8 +383,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>=IIF(RowNumber("NhomLop") Mod 2 = 0, "#F3F6F9", "White")</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>White</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -403,9 +403,9 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=IIF(IsNothing(Fields!DiemTienDo.Value), "—", Format(Fields!DiemTienDo.Value, "0.0"))</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Normal</FontWeight>
-                                                  <Color>Black</Color>
+                                                  <Color>#213E73</Color>
                                                 </Style>
                                               </TextRun>
                                             </TextRuns>
@@ -414,8 +414,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>=IIF(RowNumber("NhomLop") Mod 2 = 0, "#F3F6F9", "White")</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>White</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -434,9 +434,9 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=IIF(IsNothing(Fields!DiemThiThu.Value), "—", Format(Fields!DiemThiThu.Value, "0.0"))</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Normal</FontWeight>
-                                                  <Color>Black</Color>
+                                                  <Color>#213E73</Color>
                                                 </Style>
                                               </TextRun>
                                             </TextRuns>
@@ -445,8 +445,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>=IIF(RowNumber("NhomLop") Mod 2 = 0, "#F3F6F9", "White")</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>White</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -465,9 +465,9 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=IIF(IsNothing(Fields!DiemTongKet.Value), "—", Format(Fields!DiemTongKet.Value, "0.0"))</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
-                                                  <Color>Black</Color>
+                                                  <Color>#213E73</Color>
                                                 </Style>
                                               </TextRun>
                                             </TextRuns>
@@ -476,8 +476,8 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
-                                          <BackgroundColor>=IIF(RowNumber("NhomLop") Mod 2 = 0, "#F3F6F9", "White")</BackgroundColor>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
+                                          <BackgroundColor>White</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
                                           <PaddingRight>3pt</PaddingRight>
@@ -496,9 +496,9 @@
                                             <TextRuns>
                                               <TextRun>
                                                 <Value>=Fields!KetQua.Value</Value>
-                                                <Style>
+                                                <Style><FontFamily>Segoe UI</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
-                                                  <Color>Black</Color>
+                                                  <Color>#213E73</Color>
                                                 </Style>
                                               </TextRun>
                                             </TextRuns>
@@ -507,7 +507,7 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <Style>
+                                        <Style><Border><Color>#D4DDEB</Color><Style>Solid</Style></Border>
                                           <BackgroundColor>=Switch(Fields!KetQua.Value = "Đạt", "#E0F3E7", Fields!KetQua.Value = "Chưa đạt", "#FCE2DE", True, "#FFF2CF")</BackgroundColor>
                                           <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>3pt</PaddingLeft>
@@ -559,9 +559,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Khóa học: " &amp; First(Fields!TenKhoaHoc.Value, "NhomLop")</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Normal</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -590,9 +590,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Giáo viên: " &amp; First(Fields!TenGiaoVien.Value, "NhomLop")</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Normal</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -621,9 +621,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Điểm hoàn thành: " &amp; First(Fields!NguongDiemHoanThanh.Value, "NhomLop")</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Normal</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -652,9 +652,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Lớp: " &amp; First(Fields!TenLop.Value, "NhomLop")</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Normal</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -683,9 +683,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Bảng điểm: " &amp; First(Fields!TrangThaiBangDiem.Value, "NhomLop") &amp; IIF(IsNothing(First(Fields!NgayChotDiem.Value, "NhomLop")), "", " " &amp; Format(First(Fields!NgayChotDiem.Value, "NhomLop"), "dd/MM/yyyy"))</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Normal</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -714,9 +714,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Số học viên: " &amp; CountRows("NhomLop")</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Bold</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -731,7 +731,7 @@
                           <Width>4.3cm</Width>
                           <ZIndex>4</ZIndex>
                           <Style>
-                            <BackgroundColor>#E9F1FA</BackgroundColor>
+                            <BackgroundColor>#DFE9FC</BackgroundColor>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>6pt</PaddingLeft>
                             <PaddingRight>3pt</PaddingRight>
@@ -746,9 +746,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Có điểm: " &amp; Count(Fields!DiemTongKet.Value, "NhomLop")</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Bold</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -763,7 +763,7 @@
                           <Width>4.1cm</Width>
                           <ZIndex>4</ZIndex>
                           <Style>
-                            <BackgroundColor>#E9F1FA</BackgroundColor>
+                            <BackgroundColor>#DFE9FC</BackgroundColor>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>6pt</PaddingLeft>
                             <PaddingRight>3pt</PaddingRight>
@@ -778,9 +778,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Điểm TB: " &amp; IIF(Count(Fields!DiemTongKet.Value, "NhomLop") = 0, "—", Format(Avg(Fields!DiemTongKet.Value, "NhomLop"), "0.0"))</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Bold</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -795,7 +795,7 @@
                           <Width>4.7cm</Width>
                           <ZIndex>4</ZIndex>
                           <Style>
-                            <BackgroundColor>#FFF1CC</BackgroundColor>
+                            <BackgroundColor>#DFE9FC</BackgroundColor>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>6pt</PaddingLeft>
                             <PaddingRight>3pt</PaddingRight>
@@ -810,9 +810,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>="Đạt: " &amp; Sum(IIF(Fields!KetQua.Value = "Đạt", 1, 0), "NhomLop") &amp; "/" &amp; Count(Fields!DiemTongKet.Value, "NhomLop") &amp; " (" &amp; IIF(Count(Fields!DiemTongKet.Value, "NhomLop") = 0, "—", Format(Sum(IIF(Fields!KetQua.Value = "Đạt", 1, 0), "NhomLop") / IIF(Count(Fields!DiemTongKet.Value, "NhomLop") = 0, 1, Count(Fields!DiemTongKet.Value, "NhomLop")), "0.#%")) &amp; ")"</Value>
-                                  <Style>
+                                  <Style><FontFamily>Segoe UI</FontFamily>
                                     <FontWeight>Bold</FontWeight>
-                                    <Color>Black</Color>
+                                    <Color>#213E73</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -827,7 +827,7 @@
                           <Width>5.5cm</Width>
                           <ZIndex>4</ZIndex>
                           <Style>
-                            <BackgroundColor>#DFF3E8</BackgroundColor>
+                            <BackgroundColor>#DFE9FC</BackgroundColor>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>6pt</PaddingLeft>
                             <PaddingRight>3pt</PaddingRight>

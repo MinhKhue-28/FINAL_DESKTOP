@@ -86,17 +86,25 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
             cboLop.DataSource = listlop.ToList();
         }
 
-        // Đưa phần Lọc nâng cao về mặc định: không lọc
+        // ---------------------------------------------------------------------
+        // LỌC NÂNG CAO (Advanced Search): chọn Cột - Toán tử - Giá trị, chọn VÀ/HOẶC rồi bấm Thêm điều kiện.
+        // Mỗi lần thêm thì câu truy vấn được nối dài ra, ví dụ:
+        //     (Họ tên like '%An%') and (Số buổi vắng between 1 and 3)
+        // ---------------------------------------------------------------------
+        string cauHien = "";   // câu truy vấn hiện cho người dùng xem
+        string cauLoc = "";    // cùng câu đó nhưng dùng tên cột trong bảng, để đưa vào RowFilter
+
         private void XoaLoc()
         {
             chkChiCanhBao.Checked = false;
-            cboChiTieu1.SelectedIndex = 0;
-            cboChiTieu2.SelectedIndex = 0;
-            cboToanTu1.SelectedIndex = 0;
-            cboToanTu2.SelectedIndex = 0;
-            cboKetHop.SelectedIndex = 0;
-            txtGiaTri1.Text = "";
+            cboCot.SelectedIndex = 0;
+            cboToanTu.SelectedIndex = 0;
+            rdoVa.Checked = true;
+            txtGiaTri.Text = "";
             txtGiaTri2.Text = "";
+            cauHien = "";
+            cauLoc = "";
+            lblCauTruyVan.Text = "";
         }
 
         private void btnXoaLoc_Click(object sender, EventArgs e)
@@ -104,10 +112,11 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
             XoaLoc();
         }
 
-        // ---------------------------------------------------------------------
-        // LỌC NÂNG CAO: mỗi dòng gồm Chỉ tiêu - Toán tử - Giá trị, ví dụ "Tỷ lệ có mặt (%)  <  80".
-        // Chỉ tiêu "(Không lọc)" nghĩa là bỏ qua dòng đó.
-        // ---------------------------------------------------------------------
+        // between cần 2 giá trị nên mới hiện ô thứ hai
+        private void cboToanTu_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            txtGiaTri2.Visible = cboToanTu.Text == "between";
+        }
 
         // Đọc chữ thành số, chấp nhận cả 7,5 lẫn 7.5
         private bool DocSo(string chu, out double so)
@@ -115,96 +124,95 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
             return double.TryParse(chu.Trim().Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out so);
         }
 
-        // Kiểm tra một dòng điều kiện. Trả về câu báo lỗi, hoặc "" nếu hợp lệ.
-        private string KiemTraDieuKien(ComboBox cboChiTieu, ComboBox cboToanTu, TextBox txtGiaTri)
+        private void btnThemDK_Click(object sender, EventArgs e)
         {
-            if (cboChiTieu.SelectedIndex <= 0) return "";
-            if (txtGiaTri.Text.Trim() == "")
-                return "Vui lòng nhập giá trị cho điều kiện " + cboChiTieu.Text + ".";
-
-            if (cboChiTieu.Text == "Họ tên")   // chỉ tiêu dạng chữ
-            {
-                if (cboToanTu.Text != "=" && cboToanTu.Text != "chứa")
-                    return "Họ tên chỉ dùng toán tử = hoặc chứa.";
-                return "";
-            }
-
-            // chỉ tiêu dạng số
-            if (cboToanTu.Text == "chứa")
-                return cboChiTieu.Text + " không dùng được toán tử \"chứa\".";
-            double so;
-            if (!DocSo(txtGiaTri.Text, out so))
-                return cboChiTieu.Text + ": giá trị phải là số.";
-            return "";
-        }
-
-        // Một học viên có thỏa một dòng điều kiện không (đã kiểm tra hợp lệ trước đó)
-        private bool ThoaDieuKien(ComboBox cboChiTieu, ComboBox cboToanTu, TextBox txtGiaTri,
-            string hoTen, int soBuoi, double tyLe, int vang, int vangLienTiep)
-        {
+            string cot = cboCot.Text;
             string toanTu = cboToanTu.Text;
+            string dkHien = "";
+            string dkLoc = "";
 
-            // Chưa điểm danh buổi nào thì chưa có tỷ lệ: không khớp điều kiện tỷ lệ nào
-            if (cboChiTieu.Text == "Tỷ lệ có mặt (%)" && soBuoi == 0) return false;
-
-            if (cboChiTieu.Text == "Họ tên")   // không phân biệt hoa thường
+            if (cot == "Họ tên")   // cột chữ
             {
-                string tim = txtGiaTri.Text.Trim().ToLower();
-                if (toanTu == "=") return hoTen.ToLower() == tim;
-                return hoTen.ToLower().Contains(tim);
+                // Bỏ các ký tự đại diện, dấu % sẽ được tự thêm ở hai đầu
+                string chu = txtGiaTri.Text.Replace("%", "").Replace("*", "").Replace("[", "").Replace("]", "").Trim();
+                if (chu == "")
+                {
+                    GiaoDien.BaoLoi("Vui lòng nhập giá trị cần tìm.");
+                    return;
+                }
+                if (toanTu != "like" && toanTu != "=")
+                {
+                    GiaoDien.BaoLoi("Họ tên chỉ dùng toán tử like hoặc =.");
+                    return;
+                }
+                if (toanTu == "like") chu = "%" + chu + "%";
+                dkHien = "(Họ tên " + toanTu + " '" + chu + "')";
+                dkLoc = "(HoTen " + toanTu + " '" + chu.Replace("'", "''") + "')";
+            }
+            else   // cột số
+            {
+                double so1;
+                double so2 = 0;
+                if (toanTu == "like")
+                {
+                    GiaoDien.BaoLoi(cot + " là số nên không dùng được like.");
+                    return;
+                }
+                if (!DocSo(txtGiaTri.Text, out so1) || (toanTu == "between" && !DocSo(txtGiaTri2.Text, out so2)))
+                {
+                    GiaoDien.BaoLoi(cot + ": giá trị phải là số.");
+                    return;
+                }
+                if (toanTu == "between" && so1 > so2)
+                {
+                    GiaoDien.BaoLoi("Giá trị đầu không được lớn hơn giá trị sau.");
+                    return;
+                }
+
+                string tenCot = "VangLienTiep";
+                if (cot == "Tỷ lệ có mặt (%)") tenCot = "TyLeSo";
+                if (cot == "Số buổi vắng") tenCot = "Vang";
+                string chu1 = so1.ToString(CultureInfo.InvariantCulture);   // RowFilter cần số viết dạng 7.5
+                string chu2 = so2.ToString(CultureInfo.InvariantCulture);
+
+                if (toanTu == "between")   // RowFilter không có between nên đổi thành >= và <=
+                {
+                    dkHien = "(" + cot + " between " + chu1 + " and " + chu2 + ")";
+                    dkLoc = "(" + tenCot + " >= " + chu1 + " and " + tenCot + " <= " + chu2 + ")";
+                }
+                else
+                {
+                    dkHien = "(" + cot + " " + toanTu + " " + chu1 + ")";
+                    dkLoc = "(" + tenCot + " " + toanTu + " " + chu1 + ")";
+                }
+                // Chưa điểm danh buổi nào thì chưa có tỷ lệ, không tính là khớp
+                if (tenCot == "TyLeSo") dkLoc = "(SoBuoi > 0 and " + dkLoc + ")";
             }
 
-            double giaTri;
-            DocSo(txtGiaTri.Text, out giaTri);
-            double cuaHV;
-            if (cboChiTieu.Text == "Tỷ lệ có mặt (%)") cuaHV = tyLe;
-            else if (cboChiTieu.Text == "Số buổi vắng") cuaHV = vang;
-            else cuaHV = vangLienTiep;
-
-            if (toanTu == "=") return cuaHV == giaTri;
-            if (toanTu == ">") return cuaHV > giaTri;
-            if (toanTu == ">=") return cuaHV >= giaTri;
-            if (toanTu == "<") return cuaHV < giaTri;
-            return cuaHV <= giaTri;
+            // Nối vào câu truy vấn. Điều kiện đầu tiên thì không cần and / or
+            if (cauLoc != "")
+            {
+                string noi = " and ";
+                if (rdoHoac.Checked) noi = " or ";
+                cauHien += noi;
+                cauLoc += noi;
+            }
+            cauHien += dkHien;
+            cauLoc += dkLoc;
+            lblCauTruyVan.Text = cauHien;
+            txtGiaTri.Text = "";
+            txtGiaTri2.Text = "";
         }
 
-        // Ghép 2 dòng điều kiện bằng VÀ / HOẶC. Dòng nào "(Không lọc)" thì bỏ qua.
-        private bool ThoaLocNangCao(string hoTen, int soBuoi, double tyLe, int vang, int vangLienTiep)
-        {
-            bool co1 = cboChiTieu1.SelectedIndex > 0;
-            bool co2 = cboChiTieu2.SelectedIndex > 0;
-            if (!co1 && !co2) return true;
-
-            bool thoa1 = co1 && ThoaDieuKien(cboChiTieu1, cboToanTu1, txtGiaTri1, hoTen, soBuoi, tyLe, vang, vangLienTiep);
-            bool thoa2 = co2 && ThoaDieuKien(cboChiTieu2, cboToanTu2, txtGiaTri2, hoTen, soBuoi, tyLe, vang, vangLienTiep);
-            if (!co2) return thoa1;
-            if (!co1) return thoa2;
-            if (cboKetHop.Text == "HOẶC") return thoa1 || thoa2;
-            return thoa1 && thoa2;
-        }
-
-        // Câu mô tả điều kiện lọc, in trên đầu báo cáo
+        // Dòng điều kiện in trên đầu báo cáo. Không lọc gì thì để trống
         private string MoTaDieuKien()
         {
-            string dk1 = cboChiTieu1.Text + " " + cboToanTu1.Text + " " + txtGiaTri1.Text.Trim();
-            string dk2 = cboChiTieu2.Text + " " + cboToanTu2.Text + " " + txtGiaTri2.Text.Trim();
-            bool co1 = cboChiTieu1.SelectedIndex > 0;
-            bool co2 = cboChiTieu2.SelectedIndex > 0;
-
-            string nangCao = "";
-            if (co1 && co2) nangCao = dk1 + " " + cboKetHop.Text + " " + dk2;
-            else if (co1) nangCao = dk1;
-            else if (co2) nangCao = dk2;
-
             string moTa = "";
             if (chkChiCanhBao.Checked) moTa = "Chỉ học viên bị cảnh báo";
-            if (nangCao != "")
-            {
-                if (moTa != "") moTa += "; ";
-                moTa += nangCao;
-            }
-            if (moTa == "") return "Tất cả học viên";
-            return moTa;
+            if (moTa != "" && cauHien != "") moTa += "; ";
+            moTa += cauHien;
+            if (moTa == "") return " ";
+            return "Điều kiện lọc: " + moTa;
         }
 
         // ---------------------------------------------------------------------
@@ -226,11 +234,9 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
                 GiaoDien.BaoLoi("Từ ngày không được lớn hơn Đến ngày.");
                 return;
             }
-            string loi = KiemTraDieuKien(cboChiTieu1, cboToanTu1, txtGiaTri1);
-            if (loi == "") loi = KiemTraDieuKien(cboChiTieu2, cboToanTu2, txtGiaTri2);
-            if (loi != "")
+            if (txtGiaTri.Text.Trim() != "")
             {
-                GiaoDien.BaoLoi(loi);
+                GiaoDien.BaoLoi("Bạn chưa bấm Thêm điều kiện cho giá trị vừa nhập.");
                 return;
             }
 
@@ -302,12 +308,14 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao
                         canhBao += "Vắng " + chuoiDaiNhat + " buổi liên tiếp";
                     }
 
-                    // B4. Lọc: chỉ học viên bị cảnh báo, rồi Lọc nâng cao
                     if (chkChiCanhBao.Checked && canhBao == "") continue;
-                    if (!ThoaLocNangCao(hv.HoTen, lichSu.Count, tyLe, vang, chuoiDaiNhat)) continue;
 
                     bang.Rows.Add(hv.MaHV, hv.HoTen, lichSu.Count, coMat, vang, tyLeChu, tyLe, chuoiDaiNhat, canhBao);
                 }
+
+                // B4. Lọc nâng cao: đưa câu truy vấn vào RowFilter, để trống là lấy hết
+                bang.DefaultView.RowFilter = cauLoc;
+                bang = bang.DefaultView.ToTable();
 
                 // B5. Gắn file báo cáo và dữ liệu. "dsChuyenCan" phải trùng tên DataSet trong file .rdlc
                 rvBaoCao.LocalReport.ReportEmbeddedResource =

@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
-using System.Drawing;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using FINAL_DESKTOP.Data.EntityFramework;
@@ -11,186 +9,96 @@ using Microsoft.Reporting.WinForms;
 
 namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
 {
-    // Khi dùng menu Báo cáo, đăng ký QuayLai để hiển thị lại màn chính.
-    // Báo cáo R01 (Khuê): số học viên mới, đang học và nghỉ học theo từng tháng, in hoặc xuất PDF/Excel
+    // Báo cáo R01 (Khuê): số học viên mới, đang học và nghỉ học theo từng tháng
     // Mẫu báo cáo ở R01_HocVienTheoThang.rdlc, ReportViewer (viewer) kéo sẵn trong Designer
     public sealed partial class UcBaoCaoHocVienTheoThang : UserControl
     {
-        private static readonly Color Xanh = Color.FromArgb(33, 62, 115);
         private static readonly CultureInfo VanHoa = CultureInfo.GetCultureInfo("vi-VN");
-        // Các ô, nút trên màn hình. dieuKiens là các dòng điều kiện của Bộ lọc nâng cao
-        private readonly DateTimePicker tuThang = TaoChonThang();
-        private readonly DateTimePicker denThang = TaoChonThang();
-        private readonly FlowLayoutPanel danhSachLoc = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Fill, AutoScroll = true, WrapContents = false,
-            FlowDirection = FlowDirection.TopDown
-        };
+        // Các điều kiện đã thêm ở phần Lọc nâng cao
         private readonly List<DieuKien> dieuKiens = new List<DieuKien>();
-        private readonly Button btnIn = Nut("In");
-        private readonly Button btnExcel = Nut("Xuất Excel");
-        private readonly Button btnPdf = Nut("Xuất PDF");
-        private readonly Label trangThai = Chu("Chọn khoảng tháng rồi bấm Xem.");
-        private readonly Button btnNangCao = Nut("Bộ lọc nâng cao");
-        private readonly TableLayoutPanel boLoc;
-        private readonly Button xoa = Nut("Xóa bộ lọc");
-        // true khi báo cáo đã hiện xong, lúc đó mới cho In/Xuất
+        // true khi báo cáo đã hiện xong
         private bool coKetQua;
 
-        public event EventHandler QuayLai;
-
-        // Dựng giao diện: hàng tiêu đề, hàng chọn tháng, khung bộ lọc nâng cao, dòng trạng thái, báo cáo, hàng nút In/Xuất
-        // Mặc định xem 3 tháng gần nhất
+        // Các ô, nút nằm trong Designer, xếp giống R02 và R05. Mặc định xem 3 tháng gần nhất
         public UcBaoCaoHocVienTheoThang()
         {
             InitializeComponent();
+            cboCot.SelectedIndex = 0;
+            cboToanTu.SelectedIndex = 0;
             tuThang.Value = DateTime.Today.AddMonths(-2);
             denThang.Value = DateTime.Today;
             tuThang.ValueChanged += ThayDoiBoLoc;
             denThang.ValueChanged += ThayDoiBoLoc;
 
-
-            var quayLai = Nut("← Quay lại");
-            quayLai.Click += (s, e) => QuayLai?.Invoke(this, EventArgs.Empty);
-            var tieuDe = Chu("Học viên theo tháng");
-            tieuDe.Font = new Font("Segoe UI", 18, FontStyle.Bold);
-            tieuDe.ForeColor = Xanh;
-            tieuDe.Margin = new Padding(12, 0, 0, 0);
-            quayLai.Anchor = tieuDe.Anchor = AnchorStyles.Left;
-            khung.Controls.Add(Hang(quayLai, tieuDe), 0, 0);
-
-            // Hàng chọn khoảng tháng, nút mở bộ lọc nâng cao và nút Xem
-            var xem = Nut("Xem");
-            xem.BackColor = Xanh;
-            xem.ForeColor = Color.White;
-            xem.UseVisualStyleBackColor = false;
-            xem.Click += (s, e) => XemBaoCao();
-            btnNangCao.Click += (s, e) => HienBoLoc(!boLoc.Visible);
-            var thanhLoc = Hang(Chu("Từ tháng"), tuThang, Chu("Đến tháng"), denThang, btnNangCao, xem);
-            foreach (Control item in thanhLoc.Controls)
-            {
-                item.Anchor = AnchorStyles.Left;
-                item.Margin = new Padding(3, 3, item is DateTimePicker ? 16 : 7, 3);
-            }
-            khung.Controls.Add(thanhLoc, 0, 1);
-
-            // Khung bộ lọc nâng cao: dòng tiêu đề cột, các dòng điều kiện, nút Thêm/Xóa điều kiện
-            var loc = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3,
-                BackColor = Color.FromArgb(235, 240, 248), Padding = new Padding(6) };
-            loc.RowStyles.Add(new RowStyle(SizeType.Absolute, 31));
-            loc.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-            loc.RowStyles.Add(new RowStyle(SizeType.Absolute, 46));
-            loc.Controls.Add(Hang(NhanCot("Kết hợp", 78), NhanCot("Chỉ tiêu", 204),
-                NhanCot("Toán tử", 112), NhanCot("Giá trị", 176)), 0, 0);
-            loc.Controls.Add(danhSachLoc, 0, 1);
-            var them = Nut("+ Thêm điều kiện");
-            them.Click += (s, e) => ThemDieuKien();
-            xoa.Click += (s, e) =>
-            {
-                foreach (DieuKien item in dieuKiens.ToArray())
-                    item.Hang.Dispose();
-                dieuKiens.Clear();
-                CapNhatKetHop();
-            };
-            loc.Controls.Add(Hang(them, xoa), 0, 2);
-            boLoc = loc;
-            khung.Controls.Add(boLoc, 0, 2);
-            HienBoLoc(false);
-            khung.Controls.Add(trangThai, 0, 3);
-            viewer.Visible = false;
-
-            // Hàng nút In, Xuất Excel, Xuất PDF (chưa xem báo cáo thì khóa)
-            btnIn.Click += (s, e) => ThucHien(() => viewer.PrintDialog());
-            btnExcel.Click += (s, e) => Xuat("EXCELOPENXML", "xlsx", "Excel");
-            btnPdf.Click += (s, e) => Xuat("PDF", "pdf", "PDF");
-            var chan = Hang(btnPdf, btnExcel, btnIn);
-            chan.FlowDirection = FlowDirection.RightToLeft;
-            khung.Controls.Add(chan, 0, 5);
-            ChoPhepXuat(false);
-            // Báo cáo vẽ xong mà không lỗi thì mới mở nút In/Xuất
+            // Báo cáo vẽ xong mà không lỗi thì ghi nhận đã có kết quả
             viewer.RenderingComplete += (s, e) =>
             {
                 if (!viewer.Visible) return;
-                ChoPhepXuat(e.Exception == null);
+                coKetQua = e.Exception == null;
                 if (e.Exception != null)
                     trangThai.Text = "Không thể hiển thị báo cáo. Vui lòng thử lại.";
             };
         }
 
-        // Đổi tháng hoặc điều kiện lọc thì ẩn báo cáo cũ, nhắc bấm Xem lại cho đúng số liệu
+        // Đổi tháng hoặc điều kiện lọc thì ẩn báo cáo cũ, bấm Xem lại cho đúng số liệu
         private void ThayDoiBoLoc(object sender, EventArgs e)
         {
-            ChoPhepXuat(false);
+            coKetQua = false;
             viewer.Visible = false;
-            trangThai.Text = "Bấm Xem để cập nhật báo cáo.";
+            trangThai.Text = "";
         }
 
-        // Mở/đóng khung bộ lọc nâng cao, tự chỉnh chiều cao theo số điều kiện
-        private void HienBoLoc(bool hien)
+        // between cần 2 giá trị nên mới hiện ô thứ hai
+        private void cboToanTu_SelectedIndexChanged(object sender, EventArgs e)
         {
-            boLoc.Visible = hien;
-            // Hiện tối đa 3 dòng, các dòng còn lại xem bằng thanh cuộn.
-            int soDong = Math.Min(3, dieuKiens.Count);
-            boLoc.GetControlFromPosition(0, 0).Visible = soDong > 0;
-            boLoc.RowStyles[0].Height = soDong > 0 ? 30 : 0;
-            danhSachLoc.Visible = xoa.Visible = soDong > 0;
-            khung.RowStyles[2].Height = hien ? 64 + boLoc.RowStyles[0].Height +
-                (soDong > 0 ? 6 + 43 * soDong : 0) : 0;
-            btnNangCao.Text = hien ? "Bộ lọc nâng cao ▲" :
-                (dieuKiens.Count == 0 ? "Bộ lọc nâng cao ▼" : "Bộ lọc nâng cao (" + dieuKiens.Count + ") ▼");
+            txtGiaTri2.Visible = cboToanTu.Text == "between";
         }
 
-        // Thêm 1 dòng điều kiện: VÀ/HOẶC, chỉ tiêu, toán tử, giá trị (Trong khoảng thì hiện thêm ô giá trị thứ 2), nút × để xóa dòng
-        private void ThemDieuKien()
+        // Thêm 1 điều kiện: cột, toán tử, giá trị, nối với điều kiện trước bằng VÀ/HOẶC
+        // Câu truy vấn hiện ra bên cạnh nút, ví dụ: (Học viên mới >= 3) and (Nghỉ trong tháng = 0)
+        private void btnThemDK_Click(object sender, EventArgs e)
         {
-            var loc = new DieuKien
+            int so1, so2 = 0;
+            bool trongKhoang = cboToanTu.Text == "between";
+            if (!DocSo(txtGiaTri.Text, out so1) || (trongKhoang && !DocSo(txtGiaTri2.Text, out so2)))
             {
-                KetHop = Chon(78, "VÀ", "HOẶC"),
-                Cot = Chon(204, "Học viên mới", "Đang học cuối tháng", "Nghỉ trong tháng"),
-                ToanTu = Chon(112, "=", ">", "≥", "<", "≤", "Trong khoảng"),
-                GiaTri = GiaTri(), GiaTriDen = GiaTri()
-            };
-            loc.Cot.Font = Font;
-            int canh = loc.Cot.Height;
-            var bo = new Button
+                BaoLoi("Giá trị phải là số nguyên từ 0 trở lên.");
+                return;
+            }
+            if (trongKhoang && so1 > so2)
             {
-                Text = "×", AccessibleName = "Xóa điều kiện",
-                Size = new Size(canh, canh), FlatStyle = FlatStyle.Flat,
-                BackColor = Color.White, ForeColor = Xanh
-            };
-            var hang = Hang(loc.KetHop, loc.Cot, loc.ToanTu, loc.GiaTri, loc.GiaTriDen, bo);
-            foreach (Control item in hang.Controls)
-                item.Anchor = AnchorStyles.Left;
-            hang.Dock = DockStyle.None;
-            hang.AutoSize = true;
-            hang.AutoScroll = false;
-            hang.Padding = System.Windows.Forms.Padding.Empty;
-            loc.Hang = hang;
-            loc.GiaTriDen.Visible = false;
-            loc.KetHop.SelectedIndexChanged += ThayDoiBoLoc;
-            loc.Cot.SelectedIndexChanged += ThayDoiBoLoc;
-            loc.ToanTu.SelectedIndexChanged += ThayDoiBoLoc;
-            loc.GiaTri.ValueChanged += ThayDoiBoLoc;
-            loc.GiaTriDen.ValueChanged += ThayDoiBoLoc;
-            loc.ToanTu.SelectedIndexChanged += (s, e) => loc.GiaTriDen.Visible = loc.ToanTu.SelectedIndex == 5;
-            bo.Click += (s, e) =>
+                BaoLoi("Giá trị đầu không được lớn hơn giá trị sau.");
+                return;
+            }
+
+            if (dieuKiens.Count > 0)
+                lblCauTruyVan.Text += rdoHoac.Checked ? " or " : " and ";
+            lblCauTruyVan.Text += "(" + cboCot.Text + " " + cboToanTu.Text + " " + so1 + (trongKhoang ? " and " + so2 : "") + ")";
+            dieuKiens.Add(new DieuKien
             {
-                dieuKiens.Remove(loc);
-                hang.Dispose();
-                CapNhatKetHop();
-            };
-            dieuKiens.Add(loc);
-            danhSachLoc.Controls.Add(hang);
-            CapNhatKetHop();
+                Hoac = rdoHoac.Checked, Cot = cboCot.SelectedIndex, ToanTu = cboToanTu.Text,
+                GiaTri = so1, GiaTriDen = so2
+            });
+            txtGiaTri.Clear();
+            txtGiaTri2.Clear();
+            ThayDoiBoLoc(sender, e);
         }
 
-        // Dòng điều kiện đầu tiên không có VÀ/HOẶC nên khóa ô Kết hợp của dòng đó
-        private void CapNhatKetHop()
+        private void btnXoaLoc_Click(object sender, EventArgs e)
         {
-            HienBoLoc(true);
-            ThayDoiBoLoc(this, EventArgs.Empty);
-            for (int i = 0; i < dieuKiens.Count; i++)
-                dieuKiens[i].KetHop.Enabled = i > 0;
+            dieuKiens.Clear();
+            lblCauTruyVan.Text = "";
+            cboCot.SelectedIndex = 0;
+            cboToanTu.SelectedIndex = 0;
+            rdoVa.Checked = true;
+            txtGiaTri.Clear();
+            txtGiaTri2.Clear();
+            ThayDoiBoLoc(sender, e);
+        }
+
+        private void btnXem_Click(object sender, EventArgs e)
+        {
+            XemBaoCao();
         }
 
         // Nút Xem: kiểm tra khoảng tháng, tính số liệu từng tháng, lọc theo điều kiện, thêm dòng tổng rồi đổ vào báo cáo
@@ -204,10 +112,10 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                     throw new InvalidOperationException("Từ tháng phải nhỏ hơn hoặc bằng Đến tháng.");
                 if (den.Year == 9999 && den.Month == 12)
                     throw new InvalidOperationException("Đến tháng vượt ngoài khoảng có thể tính báo cáo.");
-                if (dieuKiens.Any(d => d.ToanTu.SelectedIndex == 5 && d.GiaTri.Value > d.GiaTriDen.Value))
-                    throw new InvalidOperationException("Trong khoảng yêu cầu giá trị đầu không lớn hơn giá trị cuối.");
+                if (txtGiaTri.Text.Trim() != "")
+                    throw new InvalidOperationException("Bạn chưa bấm Thêm điều kiện cho giá trị vừa nhập.");
 
-                ChoPhepXuat(false);
+                coKetQua = false;
                 viewer.Visible = false;
                 trangThai.Text = "Đang tải báo cáo…";
                 // Tính số liệu tất cả các tháng rồi giữ lại tháng thỏa bộ lọc
@@ -235,13 +143,13 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                 // Đổ danh sách vào báo cáo RDLC (nguồn dữ liệu tên BaoCaoR01) và hiện lên
                 viewer.Reset();
                 viewer.ProcessingMode = ProcessingMode.Local;
-                viewer.ShowToolBar = false;
+                viewer.ShowToolBar = true;
+                viewer.ZoomMode = ZoomMode.PageWidth;   // phóng vừa khung
                 viewer.LocalReport.ReportEmbeddedResource = "FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang.R01_HocVienTheoThang.rdlc";
                 viewer.LocalReport.DataSources.Add(new ReportDataSource("BaoCaoR01", ketQua));
                 viewer.Visible = true;
                 viewer.RefreshReport();
-                trangThai.Text = string.Format(VanHoa, "Hiển thị {0}/{1} tháng  ·  {2:MM/yyyy} – {3:MM/yyyy}",
-                    soThang, cacThang.Count, tu, den);
+                trangThai.Text = "";
             });
         }
 
@@ -301,7 +209,7 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             for (int i = 0; i < dieuKiens.Count; i++)
             {
                 DieuKien dk = dieuKiens[i];
-                if (i > 0 && dk.KetHop.SelectedIndex == 1)
+                if (i > 0 && dk.Hoac)
                 {
                     if (nhomVa) return true;
                     nhomVa = true;
@@ -309,32 +217,6 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
                 nhomVa = nhomVa && dk.Khop(dong);
             }
             return nhomVa;
-        }
-
-        // Xuất báo cáo đang xem ra file PDF hoặc Excel
-        private void Xuat(string dinhDang, string duoi, string ten)
-        {
-            if (!coKetQua) return;
-            ThucHien(() =>
-            {
-                using (var save = new SaveFileDialog
-                {
-                    Filter = ten + " (*." + duoi + ")|*." + duoi,
-                    FileName = "R01_HocVienTheoThang." + duoi, DefaultExt = duoi
-                })
-                {
-                    if (save.ShowDialog(this) != DialogResult.OK) return;
-                    File.WriteAllBytes(save.FileName, viewer.LocalReport.Render(dinhDang));
-                    MessageBox.Show(this, "Đã lưu báo cáo.", "Báo cáo R01");
-                }
-            });
-        }
-
-        // Bật/tắt 3 nút In, Excel, PDF
-        private void ChoPhepXuat(bool bat)
-        {
-            coKetQua = bat;
-            btnIn.Enabled = btnExcel.Enabled = btnPdf.Enabled = bat;
         }
 
         // Chạy 1 việc, lỗi thì báo bằng hộp thoại thay vì làm văng app
@@ -345,75 +227,42 @@ namespace FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang
             {
                 if (!coKetQua)
                     trangThai.Text = "Chưa tải được báo cáo. Kiểm tra điều kiện và bấm Xem lại.";
-                MessageBox.Show(this, ex.GetBaseException().Message, "Báo cáo R01",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                BaoLoi(ex.GetBaseException().Message);
             }
         }
 
-        // Các hàm nhỏ tạo ô chọn tháng, nhãn, nút, combo... cùng 1 kiểu
+        private void BaoLoi(string noiDung)
+        {
+            MessageBox.Show(this, noiDung, "Báo cáo R01", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        // Đọc số nguyên không âm
+        private static bool DocSo(string chu, out int so)
+        {
+            return int.TryParse(chu.Trim(), out so) && so >= 0;
+        }
+
         private static DateTime DauThang(DateTime d) => new DateTime(d.Year, d.Month, 1);
 
-        private static DateTimePicker TaoChonThang() => new DateTimePicker
-        {
-            CustomFormat = "MM/yyyy", Format = DateTimePickerFormat.Custom, ShowUpDown = true, Width = 98,
-            Margin = new Padding(3, 7, 8, 3)
-        };
-
-        private static Label Chu(string text) => new Label
-        {
-            Text = text, AutoSize = true, Margin = new Padding(4, 9, 8, 3)
-        };
-
-        private static Label NhanCot(string text, int rong) => new Label
-        {
-            Text = text, Width = rong, ForeColor = Xanh, Margin = new Padding(3, 3, 3, 0)
-        };
-
-        private static Button Nut(string text) => new Button
-        {
-            Text = text, AutoSize = true, MinimumSize = new Size(45, 31), FlatStyle = FlatStyle.Flat,
-            BackColor = Color.White, ForeColor = Xanh
-        };
-
-        private static FlowLayoutPanel Hang(params Control[] controls)
-        {
-            var hang = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
-            hang.Controls.AddRange(controls);
-            return hang;
-        }
-
-        private static ComboBox Chon(int rong, params string[] items)
-        {
-            var c = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = rong };
-            c.Items.AddRange(items);
-            c.SelectedIndex = 0;
-            return c;
-        }
-
-        private static NumericUpDown GiaTri() => new NumericUpDown
-        {
-            Width = 85, Minimum = 0, Maximum = int.MaxValue, ThousandsSeparator = true
-        };
-
-        // 1 dòng điều kiện lọc. Khop kiểm tra 1 tháng có thỏa điều kiện này không
+        // 1 điều kiện lọc. Khop kiểm tra 1 tháng có thỏa điều kiện này không
         private sealed class DieuKien
         {
-            public FlowLayoutPanel Hang;
-            public ComboBox KetHop, Cot, ToanTu;
-            public NumericUpDown GiaTri, GiaTriDen;
+            public bool Hoac;          // true: nối với điều kiện trước bằng HOẶC
+            public int Cot;            // 0: học viên mới, 1: đang học, 2: nghỉ
+            public string ToanTu;
+            public int GiaTri, GiaTriDen;
 
             public bool Khop(DongR01 dong)
             {
-                int so = Cot.SelectedIndex == 0 ? dong.HocVienMoi : (Cot.SelectedIndex == 1 ? dong.DangHoc : dong.NghiHoc);
-                int a = (int)GiaTri.Value;
-                switch (ToanTu.SelectedIndex)
+                int so = Cot == 0 ? dong.HocVienMoi : (Cot == 1 ? dong.DangHoc : dong.NghiHoc);
+                switch (ToanTu)
                 {
-                    case 0: return so == a;
-                    case 1: return so > a;
-                    case 2: return so >= a;
-                    case 3: return so < a;
-                    case 4: return so <= a;
-                    case 5: return so >= a && so <= (int)GiaTriDen.Value;
+                    case "=": return so == GiaTri;
+                    case ">": return so > GiaTri;
+                    case ">=": return so >= GiaTri;
+                    case "<": return so < GiaTri;
+                    case "<=": return so <= GiaTri;
+                    case "between": return so >= GiaTri && so <= GiaTriDen;
                     default: throw new InvalidOperationException("Toán tử lọc chưa hợp lệ.");
                 }
             }

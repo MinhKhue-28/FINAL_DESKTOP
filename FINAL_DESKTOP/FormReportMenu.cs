@@ -171,7 +171,6 @@ namespace FINAL_DESKTOP
         private void btnBangHocVien_Click(object sender, EventArgs e)
         {
             var bang = new FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang.UcBaoCaoHocVienTheoThang();
-            bang.QuayLai += (s, a) => bang.FindForm().Close();   // nút "← Quay lại" có sẵn trong R01
             MoBang(bang, "Học viên theo tháng");
         }
 

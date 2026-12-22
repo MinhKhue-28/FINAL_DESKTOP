@@ -26,16 +26,16 @@
             this.dtpDenNgay = new System.Windows.Forms.DateTimePicker();
             this.chkChiCanhBao = new System.Windows.Forms.CheckBox();
             this.grpNangCao = new System.Windows.Forms.GroupBox();
-            this.lblDieuKien1 = new System.Windows.Forms.Label();
-            this.cboChiTieu1 = new System.Windows.Forms.ComboBox();
-            this.cboToanTu1 = new System.Windows.Forms.ComboBox();
-            this.txtGiaTri1 = new System.Windows.Forms.TextBox();
-            this.lblKetHop = new System.Windows.Forms.Label();
-            this.cboKetHop = new System.Windows.Forms.ComboBox();
-            this.lblDieuKien2 = new System.Windows.Forms.Label();
-            this.cboChiTieu2 = new System.Windows.Forms.ComboBox();
-            this.cboToanTu2 = new System.Windows.Forms.ComboBox();
+            this.lblDieuKien = new System.Windows.Forms.Label();
+            this.cboCot = new System.Windows.Forms.ComboBox();
+            this.cboToanTu = new System.Windows.Forms.ComboBox();
+            this.txtGiaTri = new System.Windows.Forms.TextBox();
             this.txtGiaTri2 = new System.Windows.Forms.TextBox();
+            this.lblKetHop = new System.Windows.Forms.Label();
+            this.rdoVa = new System.Windows.Forms.RadioButton();
+            this.rdoHoac = new System.Windows.Forms.RadioButton();
+            this.btnThemDK = new System.Windows.Forms.Button();
+            this.lblCauTruyVan = new System.Windows.Forms.Label();
             this.btnXem = new System.Windows.Forms.Button();
             this.btnXoaLoc = new System.Windows.Forms.Button();
             this.rvBaoCao = new Microsoft.Reporting.WinForms.ReportViewer();
@@ -116,16 +116,16 @@
             // 
             // grpNangCao
             // 
-            this.grpNangCao.Controls.Add(this.lblDieuKien1);
-            this.grpNangCao.Controls.Add(this.cboChiTieu1);
-            this.grpNangCao.Controls.Add(this.cboToanTu1);
-            this.grpNangCao.Controls.Add(this.txtGiaTri1);
-            this.grpNangCao.Controls.Add(this.lblKetHop);
-            this.grpNangCao.Controls.Add(this.cboKetHop);
-            this.grpNangCao.Controls.Add(this.lblDieuKien2);
-            this.grpNangCao.Controls.Add(this.cboChiTieu2);
-            this.grpNangCao.Controls.Add(this.cboToanTu2);
+            this.grpNangCao.Controls.Add(this.lblDieuKien);
+            this.grpNangCao.Controls.Add(this.cboCot);
+            this.grpNangCao.Controls.Add(this.cboToanTu);
+            this.grpNangCao.Controls.Add(this.txtGiaTri);
             this.grpNangCao.Controls.Add(this.txtGiaTri2);
+            this.grpNangCao.Controls.Add(this.lblKetHop);
+            this.grpNangCao.Controls.Add(this.rdoVa);
+            this.grpNangCao.Controls.Add(this.rdoHoac);
+            this.grpNangCao.Controls.Add(this.btnThemDK);
+            this.grpNangCao.Controls.Add(this.lblCauTruyVan);
             this.grpNangCao.Controls.Add(this.btnXem);
             this.grpNangCao.Controls.Add(this.btnXoaLoc);
             this.grpNangCao.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -137,107 +137,99 @@
             this.grpNangCao.Text = "Lọc nâng cao";
             this.grpNangCao.Name = "grpNangCao";
             // 
-            // lblDieuKien1
+            // lblDieuKien
             // 
-            this.lblDieuKien1.AutoSize = true;
-            this.lblDieuKien1.Location = new System.Drawing.Point(12, 30);
-            this.lblDieuKien1.Text = "Điều kiện 1:";
-            this.lblDieuKien1.Name = "lblDieuKien1";
+            this.lblDieuKien.AutoSize = true;
+            this.lblDieuKien.Location = new System.Drawing.Point(12, 30);
+            this.lblDieuKien.Text = "Điều kiện:";
+            this.lblDieuKien.Name = "lblDieuKien";
             // 
-            // cboChiTieu1
+            // cboCot
             // 
-            this.cboChiTieu1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboChiTieu1.FormattingEnabled = true;
-            this.cboChiTieu1.Items.AddRange(new object[] {
-            "(Không lọc)",
+            this.cboCot.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboCot.FormattingEnabled = true;
+            this.cboCot.Items.AddRange(new object[] {
             "Họ tên",
             "Tỷ lệ có mặt (%)",
             "Số buổi vắng",
             "Vắng liên tiếp"});
-            this.cboChiTieu1.Location = new System.Drawing.Point(100, 27);
-            this.cboChiTieu1.Size = new System.Drawing.Size(170, 25);
-            this.cboChiTieu1.Name = "cboChiTieu1";
+            this.cboCot.Location = new System.Drawing.Point(100, 27);
+            this.cboCot.Size = new System.Drawing.Size(170, 25);
+            this.cboCot.Name = "cboCot";
             // 
-            // cboToanTu1
+            // cboToanTu
             // 
-            this.cboToanTu1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboToanTu1.FormattingEnabled = true;
-            this.cboToanTu1.Items.AddRange(new object[] {
+            this.cboToanTu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboToanTu.FormattingEnabled = true;
+            this.cboToanTu.Items.AddRange(new object[] {
+            "like",
             "=",
-            ">",
             ">=",
-            "<",
             "<=",
-            "chứa"});
-            this.cboToanTu1.Location = new System.Drawing.Point(280, 27);
-            this.cboToanTu1.Size = new System.Drawing.Size(70, 25);
-            this.cboToanTu1.Name = "cboToanTu1";
+            ">",
+            "<",
+            "between"});
+            this.cboToanTu.Location = new System.Drawing.Point(280, 27);
+            this.cboToanTu.Size = new System.Drawing.Size(80, 25);
+            this.cboToanTu.SelectedIndexChanged += new System.EventHandler(this.cboToanTu_SelectedIndexChanged);
+            this.cboToanTu.Name = "cboToanTu";
             // 
-            // txtGiaTri1
+            // txtGiaTri
             // 
-            this.txtGiaTri1.Location = new System.Drawing.Point(360, 27);
-            this.txtGiaTri1.Size = new System.Drawing.Size(150, 25);
-            this.txtGiaTri1.Name = "txtGiaTri1";
+            this.txtGiaTri.Location = new System.Drawing.Point(370, 27);
+            this.txtGiaTri.Size = new System.Drawing.Size(110, 25);
+            this.txtGiaTri.Name = "txtGiaTri";
+            // 
+            // txtGiaTri2
+            // 
+            this.txtGiaTri2.Location = new System.Drawing.Point(486, 27);
+            this.txtGiaTri2.Size = new System.Drawing.Size(90, 25);
+            this.txtGiaTri2.Visible = false;
+            this.txtGiaTri2.Name = "txtGiaTri2";
             // 
             // lblKetHop
             // 
             this.lblKetHop.AutoSize = true;
-            this.lblKetHop.Location = new System.Drawing.Point(530, 30);
+            this.lblKetHop.Location = new System.Drawing.Point(590, 30);
             this.lblKetHop.Text = "Kết hợp:";
             this.lblKetHop.Name = "lblKetHop";
             // 
-            // cboKetHop
+            // rdoVa
             // 
-            this.cboKetHop.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboKetHop.FormattingEnabled = true;
-            this.cboKetHop.Items.AddRange(new object[] {
-            "VÀ",
-            "HOẶC"});
-            this.cboKetHop.Location = new System.Drawing.Point(595, 27);
-            this.cboKetHop.Size = new System.Drawing.Size(80, 25);
-            this.cboKetHop.Name = "cboKetHop";
+            this.rdoVa.Checked = true;
+            this.rdoVa.Location = new System.Drawing.Point(655, 28);
+            this.rdoVa.Size = new System.Drawing.Size(50, 24);
+            this.rdoVa.TabStop = true;
+            this.rdoVa.Text = "VÀ";
+            this.rdoVa.Name = "rdoVa";
             // 
-            // lblDieuKien2
+            // rdoHoac
             // 
-            this.lblDieuKien2.AutoSize = true;
-            this.lblDieuKien2.Location = new System.Drawing.Point(12, 64);
-            this.lblDieuKien2.Text = "Điều kiện 2:";
-            this.lblDieuKien2.Name = "lblDieuKien2";
+            this.rdoHoac.Location = new System.Drawing.Point(710, 28);
+            this.rdoHoac.Size = new System.Drawing.Size(75, 24);
+            this.rdoHoac.Text = "HOẶC";
+            this.rdoHoac.Name = "rdoHoac";
             // 
-            // cboChiTieu2
+            // btnThemDK
             // 
-            this.cboChiTieu2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboChiTieu2.FormattingEnabled = true;
-            this.cboChiTieu2.Items.AddRange(new object[] {
-            "(Không lọc)",
-            "Họ tên",
-            "Tỷ lệ có mặt (%)",
-            "Số buổi vắng",
-            "Vắng liên tiếp"});
-            this.cboChiTieu2.Location = new System.Drawing.Point(100, 61);
-            this.cboChiTieu2.Size = new System.Drawing.Size(170, 25);
-            this.cboChiTieu2.Name = "cboChiTieu2";
+            this.btnThemDK.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(240)))), ((int)(((byte)(252)))));
+            this.btnThemDK.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnThemDK.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(62)))), ((int)(((byte)(115)))));
+            this.btnThemDK.Location = new System.Drawing.Point(100, 59);
+            this.btnThemDK.Size = new System.Drawing.Size(150, 32);
+            this.btnThemDK.Text = "+ Thêm điều kiện";
+            this.btnThemDK.UseVisualStyleBackColor = false;
+            this.btnThemDK.Click += new System.EventHandler(this.btnThemDK_Click);
+            this.btnThemDK.Name = "btnThemDK";
             // 
-            // cboToanTu2
+            // lblCauTruyVan
             // 
-            this.cboToanTu2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboToanTu2.FormattingEnabled = true;
-            this.cboToanTu2.Items.AddRange(new object[] {
-            "=",
-            ">",
-            ">=",
-            "<",
-            "<=",
-            "chứa"});
-            this.cboToanTu2.Location = new System.Drawing.Point(280, 61);
-            this.cboToanTu2.Size = new System.Drawing.Size(70, 25);
-            this.cboToanTu2.Name = "cboToanTu2";
-            // 
-            // txtGiaTri2
-            // 
-            this.txtGiaTri2.Location = new System.Drawing.Point(360, 61);
-            this.txtGiaTri2.Size = new System.Drawing.Size(150, 25);
-            this.txtGiaTri2.Name = "txtGiaTri2";
+            this.lblCauTruyVan.AutoEllipsis = true;
+            this.lblCauTruyVan.Location = new System.Drawing.Point(260, 58);
+            this.lblCauTruyVan.Size = new System.Drawing.Size(545, 36);
+            this.lblCauTruyVan.Text = "";
+            this.lblCauTruyVan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblCauTruyVan.Name = "lblCauTruyVan";
             // 
             // btnXem
             // 
@@ -269,6 +261,7 @@
             this.rvBaoCao.Location = new System.Drawing.Point(6, 182);
             this.rvBaoCao.Size = new System.Drawing.Size(1048, 532);
             this.rvBaoCao.Name = "rvBaoCao";
+            this.rvBaoCao.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth;
             // 
             // ucR05ChuyenCan
             // 
@@ -302,16 +295,16 @@
         private System.Windows.Forms.DateTimePicker dtpDenNgay;
         private System.Windows.Forms.CheckBox chkChiCanhBao;
         private System.Windows.Forms.GroupBox grpNangCao;
-        private System.Windows.Forms.Label lblDieuKien1;
-        private System.Windows.Forms.ComboBox cboChiTieu1;
-        private System.Windows.Forms.ComboBox cboToanTu1;
-        private System.Windows.Forms.TextBox txtGiaTri1;
-        private System.Windows.Forms.Label lblKetHop;
-        private System.Windows.Forms.ComboBox cboKetHop;
-        private System.Windows.Forms.Label lblDieuKien2;
-        private System.Windows.Forms.ComboBox cboChiTieu2;
-        private System.Windows.Forms.ComboBox cboToanTu2;
+        private System.Windows.Forms.Label lblDieuKien;
+        private System.Windows.Forms.ComboBox cboCot;
+        private System.Windows.Forms.ComboBox cboToanTu;
+        private System.Windows.Forms.TextBox txtGiaTri;
         private System.Windows.Forms.TextBox txtGiaTri2;
+        private System.Windows.Forms.Label lblKetHop;
+        private System.Windows.Forms.RadioButton rdoVa;
+        private System.Windows.Forms.RadioButton rdoHoac;
+        private System.Windows.Forms.Button btnThemDK;
+        private System.Windows.Forms.Label lblCauTruyVan;
         private System.Windows.Forms.Button btnXem;
         private System.Windows.Forms.Button btnXoaLoc;
         private Microsoft.Reporting.WinForms.ReportViewer rvBaoCao;

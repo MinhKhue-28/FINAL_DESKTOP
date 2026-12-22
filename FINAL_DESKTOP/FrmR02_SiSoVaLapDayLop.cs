@@ -41,7 +41,7 @@ namespace FINAL_DESKTOP
         {
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
 
-            reportViewer1.ShowToolBar = false;          // dùng nút In / Xuất của mình
+            reportViewer1.ShowToolBar = true;           // in và xuất Excel, PDF bằng thanh công cụ này
             cboCot.SelectedIndex = 0;
             cboToanTu.SelectedIndex = 0;
             txtGiaTri2.Visible = false;
@@ -181,7 +181,7 @@ namespace FINAL_DESKTOP
         // Hiện điều kiện dạng chữ: (Lớp like 'A1') and (Sĩ số duyệt between 20 and 25)
         private void CapNhatNhanDieuKien()
         {
-            if (_dieuKien.Count == 0) { lblDieuKien.Text = "(chưa có điều kiện)"; return; }
+            if (_dieuKien.Count == 0) { lblDieuKien.Text = ""; return; }
             var sb = new StringBuilder();
             for (int i = 0; i < _dieuKien.Count; i++)
             {
@@ -223,41 +223,6 @@ namespace FINAL_DESKTOP
                     sb.Append("(" + c + " " + d.ToanTu + " " + So(d.Gt1, phanTram) + ")");
             }
             return sb.ToString();
-        }
-
-        // ================= In / Xuất =================
-        private void btnIn_Click(object sender, EventArgs e)
-        {
-            reportViewer1.PrintDialog();
-        }
-
-        private void btnPdf_Click(object sender, EventArgs e)
-        {
-            Xuat("PDF", "pdf", "PDF (*.pdf)|*.pdf");
-        }
-
-        private void btnExcel_Click(object sender, EventArgs e)
-        {
-            Xuat("EXCELOPENXML", "xlsx", "Excel (*.xlsx)|*.xlsx");
-        }
-
-        private void Xuat(string dinhDang, string duoi, string boLoc)
-        {
-            try
-            {
-                byte[] data = reportViewer1.LocalReport.Render(dinhDang);
-                using (var dlg = new SaveFileDialog { Filter = boLoc, FileName = "SiSoLapDayLop." + duoi })
-                {
-                    if (dlg.ShowDialog() != DialogResult.OK) return;
-                    File.WriteAllBytes(dlg.FileName, data);
-                    MessageBox.Show("Đã lưu file.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Không xuất được file: " + ex.Message, "Lỗi",
-                                MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
 
         private void btnQuayLai_Click(object sender, EventArgs e)
