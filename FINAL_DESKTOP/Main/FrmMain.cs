@@ -47,53 +47,12 @@ namespace FINAL_DESKTOP.Main
             lblTen.Text = tk.HoTen;
             lblVaiTro.Text = tk.VaiTro.TenVaiTro;
             DienThongTin();
-            PhanQuyen();
-        }
-
-        // Khoảng cách phải dời lên khi có nút phía trên bị ẩn
-        private int doiLen = 0;
-
-        // Phân quyền: vai trò nào thấy nút menu nào. Gọi theo đúng thứ tự nút từ trên xuống
-        // QL: Quản lý, TV: Tư vấn, GV: Giáo viên, KT: Kỹ thuật, AD: Admin
-        private void PhanQuyen()
-        {
-            string vt = taiKhoan.MaVaiTro;
-            int buoc = btnHocTap.Top - btnGhiDanh.Top;   // khoảng cách giữa 2 nút liền nhau
-
-            XepNut(btnGhiDanh, icoGhiDanh, vt == "QL" || vt == "TV", buoc);
-            XepNut(btnHocTap, icoHocTap, vt == "QL" || vt == "TV" || vt == "GV", buoc);
-            XepNut(btnNhanSu, icoNhanSu, vt == "QL", buoc);
-            XepNut(btnTuyenSinh, icoTuyenSinh, vt == "QL" || vt == "TV", buoc);
-            XepNut(btnPhongHoc, icoPhongHoc, vt == "QL" || vt == "KT" || vt == "AD", buoc);
-            XepNut(btnHocVien, icoHocVien, vt == "QL" || vt == "TV", buoc);
-            XepNut(btnGiangDay, icoGiangDay, vt == "QL" || vt == "TV" || vt == "GV", buoc);
-            XepNut(btnBaoCao, icoBaoCao, vt == "QL", buoc);
-        }
-
-        // Được dùng thì dời nút lên cho liền nhau, không được dùng thì ẩn đi
-        private void XepNut(Button nut, PictureBox hinh, bool duocDung, int buoc)
-        {
-            if (duocDung)
-            {
-                nut.Top = nut.Top - doiLen;
-                hinh.Top = hinh.Top - doiLen;
-            }
-            else
-            {
-                nut.Visible = false;
-                hinh.Visible = false;
-                doiLen = doiLen + buoc;
-            }
         }
 
         // Mở màn Giảng dạy (Băng): khóa học, lớp, lịch học. Hiện trong vùng nội dung (FrmMain.ManCon.cs)
         private void GiangDay_Click(object sender, EventArgs e)
         {
-            if (taiKhoan == null) return;
-            FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay form = new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay();
-            if (taiKhoan.MaVaiTro != "QL")
-                form.ChiXem();   // Tư vấn, Giáo viên chỉ được xem
-            HienTrongTrangChu(form);
+            HienTrongTrangChu(new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay());
         }
 
         // Mở màn Ghi danh (Thư): ghi danh, học phí, thanh toán. Truyền tài khoản để ghi người lập, người thu
