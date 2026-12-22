@@ -28,14 +28,6 @@ namespace FINAL_DESKTOP
             Load += UcBaoCao_Load;
         }
 
-        // Tài khoản đang đăng nhập, FrmMain truyền qua để R05 biết vai trò
-        private TaiKhoan taiKhoan;
-
-        public FormReportMenu(TaiKhoan tk) : this()
-        {
-            taiKhoan = tk;
-        }
-
         private void UcBaoCao_Load(object sender, EventArgs e)
         {
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
@@ -166,49 +158,10 @@ namespace FINAL_DESKTOP
         }
 
         private void btnLoc_Click(object sender, EventArgs e) { NapBieuDo(); }
-
-        // Bảng học viên: R01 (Khuê)
-        private void btnBangHocVien_Click(object sender, EventArgs e)
-        {
-            var bang = new FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang.UcBaoCaoHocVienTheoThang();
-            bang.QuayLai += (s, a) => bang.FindForm().Close();   // nút "← Quay lại" có sẵn trong R01
-            MoBang(bang, "Học viên theo tháng");
-        }
-
-        // Bảng sĩ số lớp: R02 (Thịnh)
-        private void btnBangSiSo_Click(object sender, EventArgs e)
-        {
-            using (var form = new FrmR02_SiSoVaLapDayLop())
-                form.ShowDialog(this);
-        }
-
-        // Bảng kết quả: R04 (Băng)
-        private void btnBangKetQua_Click(object sender, EventArgs e)
-        {
-            using (var form = new FINAL_DESKTOP.Modules.BaoCao.R04_KetQuaHocTap.frmRP04KetQuaHocTap())
-                form.ShowDialog(this);
-        }
-
-        // Bảng chuyên cần: R05 (Nam)
-        private void btnBangChuyenCan_Click(object sender, EventArgs e)
-        {
-            if (taiKhoan == null) return;
-            MoBang(new FINAL_DESKTOP.Modules.BaoCao.R05_ChuyenCanVaCanhBao.ucR05ChuyenCan(taiKhoan), "Chuyên cần và cảnh báo");
-        }
-
-        // R01 và R05 là UserControl nên đặt vào 1 cửa sổ rồi mở lên
-        private void MoBang(UserControl bang, string tieuDe)
-        {
-            using (var form = new Form())
-            {
-                form.Text = tieuDe;
-                form.ClientSize = new Size(1250, 800);
-                form.StartPosition = FormStartPosition.CenterParent;
-                bang.Dock = DockStyle.Fill;
-                form.Controls.Add(bang);
-                form.ShowDialog(this);
-            }
-        }
+        private void btnBangHocVien_Click(object sender, EventArgs e) { }
+        private void btnBangSiSo_Click(object sender, EventArgs e) { }
+        private void btnBangKetQua_Click(object sender, EventArgs e) { }
+        private void btnBangChuyenCan_Click(object sender, EventArgs e) { }
 
         
     }

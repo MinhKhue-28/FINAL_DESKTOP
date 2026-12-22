@@ -26,12 +26,6 @@ namespace FINAL_DESKTOP.Main
             pnlTaiKhoan.Enabled = false;
             btnGiangDay.Click += GiangDay_Click;
             icoGiangDay.Click += GiangDay_Click;
-            btnGhiDanh.Click += GhiDanh_Click;
-            icoGhiDanh.Click += GhiDanh_Click;
-            btnNhanSu.Click += NhanSu_Click;
-            icoNhanSu.Click += NhanSu_Click;
-            btnBaoCao.Click += BaoCao_Click;
-            icoBaoCao.Click += BaoCao_Click;
         }
 
         // FrmDangNhap gọi constructor này: hiện tên, vai trò và điền sẵn thông tin tài khoản
@@ -48,29 +42,6 @@ namespace FINAL_DESKTOP.Main
         private void GiangDay_Click(object sender, EventArgs e)
         {
             using (var form = new FINAL_DESKTOP.Modules.GiangDay.FrmGiangDay())
-                form.ShowDialog(this);
-        }
-
-        // Mở màn Ghi danh (Thư): ghi danh, học phí, thanh toán. Truyền tài khoản để ghi người lập, người thu
-        private void GhiDanh_Click(object sender, EventArgs e)
-        {
-            if (taiKhoan == null) return;
-            using (var form = new FINAL_DESKTOP.Modules.GhiDanh.frmGhiDanh(taiKhoan))
-                form.ShowDialog(this);
-        }
-
-        // Mở màn Nhân sự (Thư): giáo viên và nhân viên
-        private void NhanSu_Click(object sender, EventArgs e)
-        {
-            using (var form = new FINAL_DESKTOP.Modules.NhanSu.frmNhanSu())
-                form.ShowDialog(this);
-        }
-
-        // Mở trang Báo cáo (Thịnh): biểu đồ chung, trong đó có nút mở từng bảng R01, R02, R04, R05
-        private void BaoCao_Click(object sender, EventArgs e)
-        {
-            if (taiKhoan == null) return;
-            using (var form = new FormReportMenu(taiKhoan))
                 form.ShowDialog(this);
         }
 
