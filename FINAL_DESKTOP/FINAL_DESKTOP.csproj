@@ -1,5 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
     <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
@@ -7,7 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>FINAL_DESKTOP</RootNamespace>
     <AssemblyName>FINAL_DESKTOP</AssemblyName>
-    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <OutputPath>bin\$(Configuration)\</OutputPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
@@ -18,17 +19,379 @@
     <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Xml" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\EntityFramework\BaiKiemTra.cs" />
+    <Compile Include="Data\EntityFramework\BuoiHoc.cs" />
+    <Compile Include="Data\EntityFramework\ChiTietKhoaQuanTam.cs" />
+    <Compile Include="Data\EntityFramework\ChungNhan.cs" />
+    <Compile Include="Data\EntityFramework\ChuyenCan.cs" />
+    <Compile Include="Data\EntityFramework\DiemBaiKiemTra.cs" />
+    <Compile Include="Data\EntityFramework\DotDongHocPhi.cs" />
+    <Compile Include="Data\EntityFramework\GhiDanh.cs" />
+    <Compile Include="Data\EntityFramework\GiaoVien.cs" />
+    <Compile Include="Data\EntityFramework\HocVien.cs" />
+    <Compile Include="Data\EntityFramework\KetQuaHocTap.cs" />
+    <Compile Include="Data\EntityFramework\KhachHangTiemNang.cs" />
+    <Compile Include="Data\EntityFramework\KhoaHoc.cs" />
+    <Compile Include="Data\EntityFramework\LopHoc.cs" />
+    <Compile Include="Data\EntityFramework\NhanVien.cs" />
+    <Compile Include="Data\EntityFramework\PhieuThu.cs" />
+    <Compile Include="Data\EntityFramework\PhongHoc.cs" />
+    <Compile Include="Data\EntityFramework\QLTT.Context.cs" />
+    <Compile Include="Data\EntityFramework\TaiKhoan.cs" />
+    <Compile Include="Data\EntityFramework\VaiTro.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\NhanSu\frmNhanSu.resx">
+      <DependentUpon>frmNhanSu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GiangDay\FrmGiangDay.resx">
+      <DependentUpon>FrmGiangDay.cs</DependentUpon>
+    </EmbeddedResource>
+    <EntityDeploy Include="Data\EntityFramework\QLTT.edmx" />
+    <Compile Include="Common\MatKhau.cs" />
+    <Compile Include="Common\PhanQuyen.cs" />
+    <Compile Include="Modules\DangNhap\FrmDangNhap.Designer.cs">
+      <DependentUpon>FrmDangNhap.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\DangNhap\FrmDangNhap.resx">
+      <DependentUpon>FrmDangNhap.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Modules\DangNhap\FrmDangNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\NhanSu\frmNhanSu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\NhanSu\frmNhanSu.Designer.cs">
+      <DependentUpon>frmNhanSu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.cs"><SubType>UserControl</SubType></Compile>
+    <Compile Include="Modules\BaoCao\R01_HocVienTheoThang\UcBaoCaoHocVienTheoThang.Designer.cs">
+      <DependentUpon>UcBaoCaoHocVienTheoThang.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\BaoCao\R01_HocVienTheoThang\R01_HocVienTheoThang.rdlc">
+      <LogicalName>FINAL_DESKTOP.Modules.BaoCao.R01_HocVienTheoThang.R01_HocVienTheoThang.rdlc</LogicalName>
+    </EmbeddedResource>
+    <Compile Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.cs">
+      <DependentUpon>DataSetKetQua.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetKetQua.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R04_KetQuaHocTap\frmRP04KetQuaHocTap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R04_KetQuaHocTap\frmRP04KetQuaHocTap.Designer.cs">
+      <DependentUpon>frmRP04KetQuaHocTap.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\BaoCao\R04_KetQuaHocTap\frmRP04KetQuaHocTap.resx">
+      <DependentUpon>frmRP04KetQuaHocTap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\BaoCao\R04_KetQuaHocTap\RP04KetQuaHocTap.rdlc" />
+    <None Include="Modules\BaoCao\R04_KetQuaHocTap\.gitkeep" />
+    <None Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.xsc">
+      <DependentUpon>DataSetKetQua.xsd</DependentUpon>
+    </None>
+    <None Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetKetQua.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Modules\BaoCao\R04_KetQuaHocTap\DataSetKetQua.xss">
+      <DependentUpon>DataSetKetQua.xsd</DependentUpon>
+    </None>
     <Compile Include="Program.cs" />
+    <Compile Include="Main\FrmPhanQuyen.cs" />
     <Compile Include="Main\FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>
     <None Include="App.config" />
+    <Compile Include="Main\FrmMain.Designer.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Main\FrmMain.resx">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Modules\NhanSu\Data\.gitkeep" />
+    <None Include="Modules\NhanSu\Data\NhanSu.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>NhanSu.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <Compile Include="Modules\NhanSu\Data\NhanSu.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NhanSu.dbml</DependentUpon>
+    </Compile>
+    <None Include="Modules\NhanSu\Data\NhanSu.dbml.layout">
+      <DependentUpon>NhanSu.dbml</DependentUpon>
+    </None>
+    <None Include="Modules\NhanSu\GUI\.gitkeep" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1652.0" />
+    <EmbeddedResource Include="Modules\GhiDanh\frmGhiDanh.resx">
+      <DependentUpon>frmGhiDanh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GhiDanh\GUI\ucBaoLuu.resx">
+      <DependentUpon>ucBaoLuu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GhiDanh\GUI\ucDanhSachGhiDanh.resx">
+      <DependentUpon>ucDanhSachGhiDanh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GhiDanh\GUI\ucThanhToan.resx">
+      <DependentUpon>ucThanhToan.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Modules\GhiDanh\frmGhiDanh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\frmGhiDanh.Designer.cs">
+      <DependentUpon>frmGhiDanh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucDanhSachGhiDanh.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucDanhSachGhiDanh.Designer.cs">
+      <DependentUpon>ucDanhSachGhiDanh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucTheoDoiHocPhi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucTheoDoiHocPhi.Designer.cs">
+      <DependentUpon>ucTheoDoiHocPhi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucBaoLuu.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucBaoLuu.Designer.cs">
+      <DependentUpon>ucBaoLuu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucThanhToan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\GUI\ucThanhToan.Designer.cs">
+      <DependentUpon>ucThanhToan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\PhieuThu\frmPhieuThu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\GhiDanh\PhieuThu\frmPhieuThu.Designer.cs">
+      <DependentUpon>frmPhieuThu.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Modules\GhiDanh\PhieuThu\frmPhieuThu.resx">
+      <DependentUpon>frmPhieuThu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\GhiDanh\PhieuThu\rptPhieuThu.rdlc" />
+    <None Include="Modules\GhiDanh\PhieuThu\dsPhieuThu.xsc">
+      <DependentUpon>dsPhieuThu.xsd</DependentUpon>
+    </None>
+    <None Include="Modules\GhiDanh\PhieuThu\dsPhieuThu.xsd" />
+    <None Include="Modules\GhiDanh\GUI\.gitkeep" />
+    <None Include="Modules\GhiDanh\PhieuThu\.gitkeep" />
+    <None Include="Modules\GhiDanh\PhieuThu\dsPhieuThu.xss">
+      <DependentUpon>dsPhieuThu.xsd</DependentUpon>
+    </None>
+    <None Include="Modules\GhiDanh\Services\.gitkeep" />
+    <None Include="Modules\GhiDanh\ThanhToan\VietQR\.gitkeep" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Xml.Linq" />
+    <EmbeddedResource Include="Modules\HocVien\GUI\FrmXuatExcelHocVien.resx">
+      <DependentUpon>FrmXuatExcelHocVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Modules\HocVien\BLL\ExcelHocVienHelper.cs" />
+    <Compile Include="Modules\HocVien\BLL\HocVienBLL.cs" />
+    <Compile Include="Modules\HocVien\DAL\HocVienDAL.cs" />
+    <Compile Include="Modules\HocVien\DTO\DongNhapExcelHocVien.cs" />
+    <Compile Include="Modules\HocVien\DTO\HocVienDTO.cs" />
+    <Compile Include="Modules\HocVien\GUI\FrmCapNhatHocVien.Designer.cs">
+      <DependentUpon>FrmCapNhatHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmCapNhatHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmChiTietHocVien.Designer.cs">
+      <DependentUpon>FrmChiTietHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmChiTietHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmNhapExcelHocVien.Designer.cs">
+      <DependentUpon>FrmNhapExcelHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmNhapExcelHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmXuatExcelHocVien.Designer.cs">
+      <DependentUpon>FrmXuatExcelHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\FrmXuatExcelHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\UcHocVien.Designer.cs">
+      <DependentUpon>UcHocVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HocVien\GUI\UcHocVien.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\PhongHoc\Data\PhongHocService.cs" />
+    <Compile Include="Modules\PhongHoc\GUI\UcPhongHoc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\PhongHoc\GUI\FrmPhongHoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\DangKy\FrmDangKy.Designer.cs"><DependentUpon>FrmDangKy.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="Modules\DangKy\FrmDangKy.resx"><DependentUpon>FrmDangKy.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="Modules\DangKy\FrmDangKy.cs"><SubType>Form</SubType></Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\GiaoDien.cs" />
+    <Compile Include="Main\FrmMain.HocTap.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\HocTap\ucHocTap.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\HocTap\ucHocTap.Designer.cs">
+      <DependentUpon>ucHocTap.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SqlServer.Types" Version="14.0.314.76" />
+    <EmbeddedResource Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\R05_ChuyenCan.rdlc" />
+    <Compile Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\ucR05ChuyenCan.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\BaoCao\R05_ChuyenCanVaCanhBao\ucR05ChuyenCan.Designer.cs">
+      <DependentUpon>ucR05ChuyenCan.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Main\FrmMain.ManCon.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\FrmMain.TuyenSinh.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\ucTuyenSinh.Designer.cs">
+      <DependentUpon>ucTuyenSinh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\TuyenSinh\FrmChuyenHocVien.Designer.cs">
+      <DependentUpon>FrmChuyenHocVien.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\GiangDay\FrmGiangDay.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\GiangDay\FrmGiangDay.Designer.cs">
+      <DependentUpon>FrmGiangDay.cs</DependentUpon>
+    </Compile>
+    <None Include="Modules\GiangDay\.gitkeep" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="VietQRHelper" Version="1.0.2" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Compile Include="FormReportMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormReportMenu.Designer.cs">
+      <DependentUpon>FormReportMenu.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="FormReportMenu.resx">
+      <DependentUpon>FormReportMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="FrmR02_SiSoVaLapDayLop.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmR02_SiSoVaLapDayLop.Designer.cs">
+      <DependentUpon>FrmR02_SiSoVaLapDayLop.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="FrmR02_SiSoVaLapDayLop.resx">
+      <DependentUpon>FrmR02_SiSoVaLapDayLop.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report_R02_SiSoVaLapDayLop.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <Compile Include="QLTTDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLTTDataSet.xsd</DependentUpon>
+    </Compile>
+    <None Include="QLTTDataSet.xsc">
+      <DependentUpon>QLTTDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="QLTTDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>QLTTDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="QLTTDataSet.xss">
+      <DependentUpon>QLTTDataSet.xsd</DependentUpon>
+    </None>
+    <Compile Include="FrmThanhToan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmThanhToan.Designer.cs">
+      <DependentUpon>FrmThanhToan.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="FrmThanhToan.resx">
+      <DependentUpon>FrmThanhToan.cs</DependentUpon>
+    </EmbeddedResource>
+    <Content Include="logo_napas.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="logo_vcb_vuong.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

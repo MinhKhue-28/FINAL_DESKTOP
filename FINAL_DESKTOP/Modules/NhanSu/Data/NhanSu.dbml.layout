@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="NhanSu">
+  <DataContextMoniker Name="/NhanSuDataContext" />
+  <nestedChildShapes>
+    <classShape Id="c12198eb-81e8-4b91-90da-5148f5d6949e" absoluteBounds="0.5, 0.875, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/NhanSuDataContext/NhanVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="51979db1-a242-4cc6-8da8-d710ad35c9c3" absoluteBounds="0.51500000000000012, 1.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9d63992c-bd76-4c0f-b247-daa1ec00089f" absoluteBounds="4.25, 0.5, 2, 3.1170068359375">
+      <DataClassMoniker Name="/NhanSuDataContext/TaiKhoan" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6c322d27-4807-481e-96d2-82123c1f4244" absoluteBounds="4.2650000000000006, 0.96, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(4.25 : 1.95274983723958); (2.5 : 1.95274983723958)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/NhanSuDataContext/TaiKhoan/TaiKhoan_NhanVien" />
+      <nodes>
+        <classShapeMoniker Id="9d63992c-bd76-4c0f-b247-daa1ec00089f" />
+        <classShapeMoniker Id="c12198eb-81e8-4b91-90da-5148f5d6949e" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="872a448c-3508-4c4d-9902-8048fbd6afa5" absoluteBounds="1.75, 3.625, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/NhanSuDataContext/GiaoVien" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8a13b2e2-6a73-4ae3-acbb-44ab4aa59b12" absoluteBounds="1.7650000000000001, 4.085, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.25 : 3.6170068359375); (5.25 : 4.99120198567708); (3.75 : 4.99120198567708)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/NhanSuDataContext/TaiKhoan/TaiKhoan_GiaoVien" />
+      <nodes>
+        <classShapeMoniker Id="9d63992c-bd76-4c0f-b247-daa1ec00089f" />
+        <classShapeMoniker Id="872a448c-3508-4c4d-9902-8048fbd6afa5" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

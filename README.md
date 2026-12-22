@@ -8,11 +8,9 @@ Nhóm dùng **.NET Framework 4.8** để phát triển. Bản chung trên [`deve
 
 Một số nhánh tạo trước vẫn có mã nguồn đặt ở **4.7**. Trước khi làm chức năng, hãy Pull `develop`, quay lại nhánh được giao và merge `develop` vào nhánh đang làm. Bước này đưa cấu hình 4.8 và code dùng chung về cùng nhau. Nếu Visual Studio thiếu bộ công cụ build 4.8, hãy cài **.NET Framework 4.8 Developer Pack**.
 
-**Để bắt đầu lập trình, dùng nhánh [`develop`](https://github.com/MinhKhue-28/FINAL_DESKTOP/tree/develop).** Bản dùng chung trên `develop` chạy .NET Framework 4.8. Mã nguồn khởi tạo hiện tại trên `main` vẫn dùng .NET Framework 4.7.
-
 ## Bắt đầu làm việc
 
-Bản dùng chung trên `develop` đã tích hợp Đăng nhập và Điều hướng (`FrmMain`).
+Nhánh `main` chứa bản hoàn thiện dùng .NET Framework 4.8. Nhóm tiếp tục phát triển trên `develop`.
 
 1. Sau khi clone, mở `FINAL_DESKTOP.sln` trong Visual Studio, chuyển sang `develop` và bấm **Git → Pull** để lấy bản mới nhất. Bấm **F5** để chạy thử.
 2. Khi làm chức năng riêng, chuyển sang nhánh đã được giao, rồi merge `develop` vào nhánh đang làm để nhận `FrmMain` và code dùng chung mới nhất.
@@ -20,7 +18,7 @@ Bản dùng chung trên `develop` đã tích hợp Đăng nhập và Điều hư
 
 ## Tổ chức mã nguồn
 
-- `Database/` dành cho script SQL Server. Hai file SQL hiện được chia sẻ trong Docs của nhóm.
+- `Database/` chứa script bổ sung cho chức năng bảo trì phòng học.
 - `FINAL_DESKTOP/Main/` chứa cửa sổ chính và điều hướng.
 - `FINAL_DESKTOP/Common/` chứa các thành phần giao diện dùng chung.
 - `FINAL_DESKTOP/Modules/HocVien/` dùng ADO.NET theo GUI → BLL → DAL. DTO hỗ trợ truyền dữ liệu.
@@ -42,4 +40,4 @@ Bản dùng chung trên `develop` đã tích hợp Đăng nhập và Điều hư
 
 Mở `FINAL_DESKTOP.sln` trong Visual Studio trên Windows với workload .NET desktop development và bộ tham chiếu .NET Framework 4.8.
 
-Trên `develop`, dự án dùng Entity Framework 6.5.2 và SQL Server. Nếu chưa có cơ sở dữ liệu `QLTT`, lấy hai file SQL trong Docs của nhóm, chạy script tạo cơ sở dữ liệu trước rồi chạy script nạp dữ liệu mẫu. Cấu hình mặc định kết nối cơ sở dữ liệu QLTT trên máy cục bộ bằng Windows Authentication. Nếu dùng instance khác, chỉnh data source trong FINAL_DESKTOP/App.config trước khi chạy.
+Dự án dùng Entity Framework 6.5.2 và SQL Server. Nếu chưa có cơ sở dữ liệu `QLTT`, lấy hai file SQL trong Docs của nhóm, chạy script tạo cơ sở dữ liệu trước rồi chạy script nạp dữ liệu mẫu. Xem thêm `Database/03_BaoTriPhongHoc.sql` cho chức năng bảo trì phòng học. Cấu hình mặc định kết nối cơ sở dữ liệu QLTT trên máy cục bộ bằng Windows Authentication. Nếu dùng instance khác, chỉnh data source trong FINAL_DESKTOP/App.config trước khi chạy.
