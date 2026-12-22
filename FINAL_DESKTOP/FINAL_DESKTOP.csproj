@@ -305,6 +305,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Main\FrmMain.MenuTrai.cs">
+      <DependentUpon>FrmMain.cs</DependentUpon>
+    </Compile>
     <Compile Include="Main\FrmMain.TuyenSinh.cs">
       <DependentUpon>FrmMain.cs</DependentUpon>
       <SubType>Form</SubType>

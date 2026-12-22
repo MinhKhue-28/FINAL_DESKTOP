@@ -56,14 +56,14 @@ namespace FINAL_DESKTOP.Main
         {
             if (taiKhoan == null) return;
             using (var form = new FINAL_DESKTOP.Modules.GhiDanh.frmGhiDanh(taiKhoan))
-                form.ShowDialog(this);
+                MoManCoMenu(form);
         }
 
         // Mở màn Nhân sự (Thư): giáo viên và nhân viên
         private void NhanSu_Click(object sender, EventArgs e)
         {
             using (var form = new FINAL_DESKTOP.Modules.NhanSu.frmNhanSu())
-                form.ShowDialog(this);
+                MoManCoMenu(form);
         }
 
         // Mở trang Báo cáo (Thịnh): biểu đồ chung, trong đó có nút mở từng bảng R01, R02, R04, R05
