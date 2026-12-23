@@ -1,14 +1,13 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Drawing;
-using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using VietQRHelper;   // NuGet: VietQRHelper
 using FINAL_DESKTOP.Data.EntityFramework;   // dùng bộ database chung của nhóm thay cho Model1 riêng
 
-namespace FINAL_DESKTOP
+namespace FINAL_DESKTOP.Modules.GhiDanh.ThanhToan.VietQR
 {
     // Một form, hai trạng thái: chờ thanh toán / đã thanh toán
     public partial class FrmThanhToan : Form
@@ -58,7 +57,7 @@ namespace FINAL_DESKTOP
             HienThongTin();
 
             SendMessage(txtMaGD.Handle, 0x1501, (IntPtr)1, "Nhập sau khi kiểm tra tài khoản");  // chữ mờ gợi ý
-            // Logo: đặt file trong thư mục bin
+            // Logo được nhúng vào ứng dụng cùng với form VietQR.
             var logoNganHang = DocAnh("logo_vcb_vuong.jpg");
             picNapas.Image = DocAnh("logo_napas.png");
             picLogoNganHang.Image = logoNganHang;
@@ -83,9 +82,11 @@ namespace FINAL_DESKTOP
 
         private static Image DocAnh(string tenFile)
         {
-            string duongDan = Path.Combine(Application.StartupPath, tenFile);
-            if (!File.Exists(duongDan)) return null;
-            using (var img = Image.FromFile(duongDan)) return new Bitmap(img);
+            using (var stream = typeof(FrmThanhToan).Assembly.GetManifestResourceStream(typeof(FrmThanhToan), tenFile))
+            {
+                if (stream == null) return null;
+                using (var img = Image.FromStream(stream)) return new Bitmap(img);
+            }
         }
 
         // Vẽ logo nhỏ vào giữa mã QR (khoảng 1/5 bề rộng, để app ngân hàng vẫn quét được)
@@ -144,8 +145,12 @@ namespace FINAL_DESKTOP
                 return;
             }
 
-            // Có mã đợt đóng và mã nhân viên thì lưu phiếu thu, lỗi thì giữ nguyên trạng thái chờ
-            if (!string.IsNullOrEmpty(MaDotDong) && !string.IsNullOrEmpty(MaNVThu) && !LuuPhieuThu()) return;
+            if (string.IsNullOrWhiteSpace(MaDotDong) || string.IsNullOrWhiteSpace(MaNVThu))
+            {
+                MessageBox.Show("Thiếu mã đợt đóng hoặc nhân viên thu. Vui lòng kiểm tra lại.");
+                return;
+            }
+            if (!LuuPhieuThu()) return;
 
             _timer.Stop();
             DaThanhToan = true;
@@ -167,7 +172,7 @@ namespace FINAL_DESKTOP
                     int so = 0;
                     if (cuoi != null) int.TryParse(cuoi.Substring(2), out so);
 
-                    var phieu = new PhieuThu
+                    var phieu = new FINAL_DESKTOP.Data.EntityFramework.PhieuThu
                     {
                         MaPhieuThu = "PT" + (so + 1).ToString("000"),
                         SoBienLai = "BL" + DateTime.Now.ToString("yyyyMMddHHmmss"),
@@ -220,6 +225,11 @@ namespace FINAL_DESKTOP
 
         private void btnPhuongThucKhac_Click(object sender, EventArgs e) { /* TODO */ }
         private void btnDaThanhToan_Click(object sender, EventArgs e) { }
-        private void btnXuatHoaDon_Click(object sender, EventArgs e) { /* TODO: xuất hoá đơn theo MaPhieuThu */ }
+        private void btnXuatHoaDon_Click(object sender, EventArgs e)
+        {
+            // Đóng cửa sổ QR và yêu cầu màn thanh toán mở phiếu vừa lưu.
+            if (DaThanhToan && !string.IsNullOrWhiteSpace(MaPhieuThu))
+                DialogResult = DialogResult.OK;
+        }
     }
 }
