@@ -1,5 +1,8 @@
-USE [QLTT];
+﻿USE [QLTT];
 GO
+
+IF DB_NAME() <> N'QLTT' OR OBJECT_ID(N'dbo.PhongHoc', N'U') IS NULL OR OBJECT_ID(N'dbo.TaiKhoan', N'U') IS NULL
+    THROW 51003, N'Hãy chạy 01_CreateDatabase.sql trước.', 1;
 
 IF OBJECT_ID(N'dbo.BaoTriPhongHoc', N'U') IS NULL
 BEGIN
