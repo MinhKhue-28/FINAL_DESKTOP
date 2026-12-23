@@ -1,24 +1,51 @@
 # FINAL_DESKTOP
 
-Đồ án WinForms quản lý trung tâm Anh ngữ.
+Ứng dụng WinForms quản lý trung tâm Anh ngữ. Bản nộp trên `main` đã kèm bộ SQL demo trong thư mục [Database](Database).
 
-## Phiên bản dùng chung
+## Chạy thử trên Windows
 
-Nhóm dùng **.NET Framework 4.8** để phát triển. Bản chung trên [`develop`](https://github.com/MinhKhue-28/FINAL_DESKTOP/tree/develop) đã có Đăng nhập và Điều hướng (`FrmMain`).
+Cài Visual Studio với **.NET desktop development**, **.NET Framework 4.8 Developer Pack**, SQL Server Database Engine (có thể dùng Express) và SQL Server Management Studio (SSMS).
 
-Một số nhánh tạo trước vẫn có mã nguồn đặt ở **4.7**. Trước khi làm chức năng, hãy Pull `develop`, quay lại nhánh được giao và merge `develop` vào nhánh đang làm. Bước này đưa cấu hình 4.8 và code dùng chung về cùng nhau. Nếu Visual Studio thiếu bộ công cụ build 4.8, hãy cài **.NET Framework 4.8 Developer Pack**.
+```powershell
+git clone -b main https://github.com/MinhKhue-28/FINAL_DESKTOP.git
+cd FINAL_DESKTOP
+```
 
-## Bắt đầu làm việc
+### 1. Tạo dữ liệu demo
 
-Nhánh `main` chứa bản hoàn thiện dùng .NET Framework 4.8. Nhóm tiếp tục phát triển trên `develop`.
+Trong SSMS, dùng Windows Authentication kết nối tới SQL Server cục bộ với quyền tạo database. Chọn instance chưa có `QLTT`. Nếu đã có `QLTT` của nhóm, hãy dùng instance riêng để thử demo và giữ nguyên dữ liệu cũ.
 
-1. Sau khi clone, mở `FINAL_DESKTOP.sln` trong Visual Studio, chuyển sang `develop` và bấm **Git → Pull** để lấy bản mới nhất. Bấm **F5** để chạy thử.
-2. Khi làm chức năng riêng, chuyển sang nhánh đã được giao, rồi merge `develop` vào nhánh đang làm để nhận `FrmMain` và code dùng chung mới nhất.
-3. Khi phần việc đã chạy thử, commit và push lên nhánh của mình, rồi mở Pull Request với **base = `develop`** và **compare = nhánh của mình**.
+Mở lần lượt từng file dưới đây trong SSMS, nhấn **Execute** và kiểm tra thành công trước khi chạy file tiếp theo trên cùng instance.
+
+1. [01_CreateDatabase.sql](Database/01_CreateDatabase.sql) tạo `QLTT` và 19 bảng nghiệp vụ.
+2. [02_SeedDemo.sql](Database/02_SeedDemo.sql) nạp dữ liệu và tài khoản demo một lần trên database trống vừa tạo.
+3. [03_BaoTriPhongHoc.sql](Database/03_BaoTriPhongHoc.sql) bổ sung bảng bảo trì phòng học.
+
+Chỉ cần thiết lập một lần. Nếu gặp lỗi 51001 hoặc 51002, kiểm tra lại instance và trạng thái database. Không xóa database đang có để chạy lại.
+
+### 2. Kết nối và chạy
+
+1. Mở `FINAL_DESKTOP.sln` trong Visual Studio. Nhấp phải vào solution và chọn **Restore NuGet Packages** để tải các thư viện, gồm Entity Framework 6.5.2.
+2. Trong [App.config](FINAL_DESKTOP/App.config), kiểm tra cả **3** giá trị `Data Source` (kể cả `data source` viết thường). Giữ `.` nếu dùng instance mặc định. Nếu SSMS kết nối tới `.\SQLEXPRESS`, đổi cả ba thành `.\SQLEXPRESS`. Giữ nguyên `Initial Catalog=QLTT` và Windows Authentication.
+3. Nhấn **F5**. Nếu kết nối lỗi, kiểm tra dịch vụ SQL Server và quyền truy cập `QLTT` của tài khoản Windows đang chạy Visual Studio.
+
+### 3. Đăng nhập thử
+
+Mật khẩu chung là `Demo@2026!`. Chỉ dùng trên máy demo cục bộ. Không triển khai các tài khoản công khai này trên hệ thống thật và không chuyển tiền thật khi thử VietQR.
+
+| Vai trò | Tên đăng nhập | Chức năng gợi ý |
+| --- | --- | --- |
+| Quản lý | `demo_quanly` | Báo cáo R01 |
+| Nhân viên tư vấn | `demo_tuvan` | Hồ sơ học viên, ghi danh |
+| Giáo viên | `demo_giaovien` | Điểm danh, nhập điểm |
+| Nhân viên kỹ thuật | `demo_kythuat` | Phòng học, bảo trì |
+| Admin | `demo_admin` | Phân quyền |
+
+Bộ mẫu dựa trên dữ liệu gốc của nhóm, đã thay thông tin nhận dạng và thông tin giao dịch. Có 36 học viên, 6 lớp, 25 ghi danh và 34 phiếu thu. Để kiểm tra nhanh, đăng nhập bằng `demo_quanly`, mở **Báo cáo → Học viên theo tháng**, chọn **04/2026 đến 07/2026** và bấm **Xem**. Số học viên mới dự kiến lần lượt là **5, 5, 3, 23**.
 
 ## Tổ chức mã nguồn
 
-- `Database/` chứa script bổ sung cho chức năng bảo trì phòng học.
+- `Database/` chứa script SQL Server và dữ liệu mẫu.
 - `FINAL_DESKTOP/Main/` chứa cửa sổ chính và điều hướng.
 - `FINAL_DESKTOP/Common/` chứa các thành phần giao diện dùng chung.
 - `FINAL_DESKTOP/Modules/HocVien/` dùng ADO.NET theo GUI → BLL → DAL. DTO hỗ trợ truyền dữ liệu.
@@ -37,7 +64,3 @@ Nhánh `main` chứa bản hoàn thiện dùng .NET Framework 4.8. Nhóm tiếp 
 - Màn hình Báo cáo dùng `feature/bao-cao`. Bốn report con và phiếu thu dùng nhánh riêng.
 - `feature/vietqr-thanh-toan` dành cho phần VietQR.
 - Khi di chuyển file hoặc đổi thư mục, tạo commit riêng và cập nhật đường dẫn trong project. Báo nhóm để cập nhật nhánh trước khi tiếp tục sửa các file đó.
-
-Mở `FINAL_DESKTOP.sln` trong Visual Studio trên Windows với workload .NET desktop development và bộ tham chiếu .NET Framework 4.8.
-
-Dự án dùng Entity Framework 6.5.2 và SQL Server. Nếu chưa có cơ sở dữ liệu `QLTT`, lấy hai file SQL trong Docs của nhóm, chạy script tạo cơ sở dữ liệu trước rồi chạy script nạp dữ liệu mẫu. Xem thêm `Database/03_BaoTriPhongHoc.sql` cho chức năng bảo trì phòng học. Cấu hình mặc định kết nối cơ sở dữ liệu QLTT trên máy cục bộ bằng Windows Authentication. Nếu dùng instance khác, chỉnh data source trong FINAL_DESKTOP/App.config trước khi chạy.
