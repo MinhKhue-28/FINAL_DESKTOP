@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -11,7 +10,7 @@ using Microsoft.Reporting.WinForms;
 using FINAL_DESKTOP.QLTTDataSetTableAdapters;   // TableAdapter do QLTTDataSet.xsd sinh ra
 using FINAL_DESKTOP.Data.EntityFramework;   // dùng bộ database chung của nhóm thay cho Model1 riêng
 
-namespace FINAL_DESKTOP
+namespace FINAL_DESKTOP.Modules.BaoCao.RP02_SisovaLapdaylop
 {
     public partial class FrmR02_SiSoVaLapDayLop : Form
     {
@@ -111,7 +110,7 @@ namespace FINAL_DESKTOP
                 var bang = view.ToTable();
                 bang.Columns["SiSoDuocDuyet"].ColumnName = "SiSoDuyet";
 
-                reportViewer1.LocalReport.ReportPath = Path.Combine(Application.StartupPath, "Report_R02_SiSoVaLapDayLop.rdlc");
+                reportViewer1.LocalReport.ReportEmbeddedResource = typeof(FrmR02_SiSoVaLapDayLop).Namespace + ".Report_R02_SiSoVaLapDayLop.rdlc";
                 reportViewer1.LocalReport.DataSources.Clear();
                 reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("dsSiSoLop", bang));
                 reportViewer1.RefreshReport();

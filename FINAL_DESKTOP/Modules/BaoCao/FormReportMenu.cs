@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using FINAL_DESKTOP.Data.EntityFramework;   // dùng bộ database chung của nhóm thay cho Model1 riêng
 
-namespace FINAL_DESKTOP
+namespace FINAL_DESKTOP.Modules.BaoCao
 {
     public partial class FormReportMenu : Form
     {
@@ -177,14 +177,14 @@ namespace FINAL_DESKTOP
         // Bảng sĩ số lớp: R02 (Thịnh)
         private void btnBangSiSo_Click(object sender, EventArgs e)
         {
-            using (var form = new FrmR02_SiSoVaLapDayLop())
+            using (var form = new RP02_SisovaLapdaylop.FrmR02_SiSoVaLapDayLop())
                 form.ShowDialog(this);
         }
 
         // Bảng kết quả: R04 (Băng)
         private void btnBangKetQua_Click(object sender, EventArgs e)
         {
-            using (var form = new Modules.BaoCao.R04_KetQuaHocTap.frmRP04KetQuaHocTap())
+            using (var form = new R04_KetQuaHocTap.frmRP04KetQuaHocTap())
                 form.ShowDialog(this);
         }
 

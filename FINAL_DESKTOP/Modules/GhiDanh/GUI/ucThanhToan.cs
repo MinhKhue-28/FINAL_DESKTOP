@@ -1,4 +1,5 @@
 ﻿using System;
+using FINAL_DESKTOP.Modules.GhiDanh.ThanhToan.VietQR;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -159,12 +160,12 @@ namespace FINAL_DESKTOP.Modules.GhiDanh.GUI
                 form.NoiDung = "HP " + gd.MaGhiDanh + " DOT" + dot.SoThuTuDot + " " + gd.MaHV;
                 form.ThongTinHocVien = "Học viên: " + gd.MaHV + "  ·  " + gd.HocVien.HoTen
                                      + "  ·  Lớp " + gd.MaLop + "  ·  Đợt " + dot.SoThuTuDot;
-                form.ShowDialog(this);
-                if (!form.DaThanhToan)
+                bool xuatHoaDon = form.ShowDialog(this) == DialogResult.OK;
+                if (!form.DaThanhToan || string.IsNullOrWhiteSpace(form.MaPhieuThu))
                     return;
 
-                // Thu xong: tải lại số đã thu và lịch sử, có tích In biên lai thì mở phiếu vừa lưu
-                bool inBienLai = chkInBienLai.Checked;
+                // Hai cách yêu cầu biên lai cùng mở một phiếu duy nhất.
+                bool inBienLai = xuatHoaDon || chkInBienLai.Checked;
                 LamMoi();
                 Load_ThongTin();
                 if (inBienLai)

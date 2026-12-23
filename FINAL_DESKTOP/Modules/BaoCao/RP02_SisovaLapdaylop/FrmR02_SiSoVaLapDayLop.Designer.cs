@@ -1,4 +1,4 @@
-﻿namespace FINAL_DESKTOP
+﻿namespace FINAL_DESKTOP.Modules.BaoCao.RP02_SisovaLapdaylop
 {
     partial class FrmR02_SiSoVaLapDayLop
     {

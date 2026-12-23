@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using FINAL_DESKTOP.Common;
+using FINAL_DESKTOP.Modules.BaoCao;
 using FINAL_DESKTOP.Data.EntityFramework;
 using FINAL_DESKTOP.Modules.HocVien.GUI;
 using FINAL_DESKTOP.Modules.PhongHoc.GUI;

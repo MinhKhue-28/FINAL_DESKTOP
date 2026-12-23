@@ -1,4 +1,4 @@
-﻿namespace FINAL_DESKTOP
+﻿namespace FINAL_DESKTOP.Modules.GhiDanh.ThanhToan.VietQR
 {
     partial class FrmThanhToan
     {
